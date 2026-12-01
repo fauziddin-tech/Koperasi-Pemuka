@@ -1,0 +1,6 @@
+---
+# Dijalankan oleh cPanel » Git Version Control » "Deploy HEAD Commit".
+# Repo cPanel harus menunjuk ke branch `production` (berisi folder vendor siap pakai).
+deployment:
+  tasks:
+    - /bin/bash deploy/cpanel-deploy.sh
