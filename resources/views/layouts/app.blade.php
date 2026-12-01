@@ -40,6 +40,7 @@
                 <a href="{{ route('anggota.pinjaman') }}" @class(['on' => request()->routeIs('anggota.pinjaman', 'anggota.pinjaman.show')])>Pinjaman Saya</a>
                 <a href="{{ route('anggota.pinjaman.ajukan') }}" @class(['on' => request()->routeIs('anggota.pinjaman.ajukan')])>Ajukan Pinjaman</a>
                 <a href="{{ route('anggota.shu') }}" @class(['on' => request()->routeIs('anggota.shu')])>SHU Saya</a>
+                <a href="{{ route('anggota.kartu') }}" @class(['on' => request()->routeIs('anggota.kartu')])>Kartu Anggota</a>
             @endif
             <div class="sep">Akun</div>
             <a href="{{ route('password.edit') }}" @class(['on' => request()->routeIs('password.edit')])>Ganti Password</a>
