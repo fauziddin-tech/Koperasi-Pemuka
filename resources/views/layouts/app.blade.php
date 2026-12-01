@@ -18,6 +18,8 @@
             @if ($u->isPengurus())
                 <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>Beranda</a>
                 <a href="{{ route('admin.members.index') }}" @class(['on' => request()->routeIs('admin.members.*')])>Anggota</a>
+                @php($dfMenunggu = \App\Models\Registration::where('status', 'menunggu')->count())
+                <a href="{{ route('admin.registrations.index') }}" @class(['on' => request()->routeIs('admin.registrations.*')])>Pendaftaran Online @if ($dfMenunggu)<span class="badge warn" style="margin-left:4px">{{ $dfMenunggu }}</span>@endif</a>
                 <div class="sep">Transaksi</div>
                 <a href="{{ route('admin.savings.index') }}" @class(['on' => request()->routeIs('admin.savings.index', 'admin.savings.create')])>Simpanan</a>
                 <a href="{{ route('admin.savings.massal') }}" @class(['on' => request()->routeIs('admin.savings.massal')])>Setor Wajib Massal</a>

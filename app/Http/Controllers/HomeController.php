@@ -26,6 +26,7 @@ class HomeController extends Controller
             'maksPinjaman' => (int) Setting::get('maks_pinjaman'),
             'maksTenor' => (int) Setting::get('maks_tenor'),
             'anggota' => Member::aktif()->count(),
+            'daftarOnline' => (bool) (int) Setting::get('pendaftaran_online'),
             'waDaftar' => wa_link($noWa, 'Assalamualaikum, saya ingin bergabung menjadi anggota '.Setting::get('nama_koperasi').'. Mohon info caranya. Terima kasih.'),
         ]);
     }

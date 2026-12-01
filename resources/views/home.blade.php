@@ -12,25 +12,11 @@
     @include('partials.favicon')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="{{ asset('css/home.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}?v=4">
 </head>
 <body>
 
-<header class="nav">
-    <div class="wrap">
-        <a class="brand" href="{{ url('/') }}">
-            @if ($logo = logo_url())<span class="logo has-img"><img src="{{ $logo }}" alt=""></span>@else<span class="logo">🤝</span>@endif
-            <span>{{ $nama }}</span>
-        </a>
-        <nav class="nav-links">
-            <a href="#cara-kerja">Cara Kerja</a>
-            <a href="#simpanan">Simpanan</a>
-            <a href="#simulasi">Simulasi</a>
-            <a href="#bergabung">Bergabung</a>
-            <a class="btn btn-gold btn-sm" href="{{ route('login') }}">Masuk</a>
-        </nav>
-    </div>
-</header>
+@include('partials.pub-nav')
 
 <section class="hero">
     <div class="wrap">
@@ -39,8 +25,13 @@
             <h1>Menabung bersama, <span>saling menolong.</span></h1>
             <p class="lead">Simpanan warga dikelola bersama untuk membantu sesama warga dengan pinjaman berjasa ringan. Hasil usahanya kembali ke anggota, dan semuanya tercatat rapi.</p>
             <div class="cta">
+                @if ($daftarOnline)
+                <a class="btn btn-gold" href="{{ route('daftar.create') }}">Daftar Jadi Anggota</a>
+                <a class="btn btn-ghost" href="{{ route('login') }}">Masuk ke Portal</a>
+                @else
                 <a class="btn btn-gold" href="{{ route('login') }}">Masuk ke Portal Anggota</a>
                 <a class="btn btn-ghost" href="#simulasi">Hitung Simulasi Pinjaman</a>
+                @endif
             </div>
             <div class="trust">
                 @if ($anggota > 0)<div><b>{{ number_format($anggota, 0, ',', '.') }}</b>anggota aktif</div>@endif
@@ -155,9 +146,10 @@
         <div class="cta-band reveal">
             <div>
                 <h2>Mari bergabung menjadi anggota</h2>
-                <p>Daftar ke pengurus, setor simpanan pokok, dan dapatkan akses portal dengan No. HP + PIN.</p>
+                <p>{{ $daftarOnline ? 'Isi formulir online, setor simpanan pokok, lalu dapatkan akses portal dengan No. HP + PIN.' : 'Daftar ke pengurus, setor simpanan pokok, dan dapatkan akses portal dengan No. HP + PIN.' }}</p>
             </div>
             <div class="actions">
+                @if ($daftarOnline)<a class="btn btn-green" style="background:#1f7a55" href="{{ route('daftar.create') }}">Daftar Online Sekarang</a>@endif
                 @if ($waDaftar)<a class="btn btn-wa" href="{{ $waDaftar }}" target="_blank" rel="noopener">Hubungi Pengurus via WhatsApp</a>@endif
                 <a class="btn btn-green" href="{{ route('login') }}">Sudah anggota? Masuk</a>
             </div>
@@ -165,12 +157,7 @@
     </div>
 </section>
 
-<footer>
-    <div class="wrap">
-        <div><strong style="color:#eef5f0">{{ $nama }}</strong>@if ($alamat)<br>{{ $alamat }}@endif</div>
-        <div><a href="{{ route('login') }}">Masuk</a> · &copy; {{ date('Y') }}</div>
-    </div>
-</footer>
+@include('partials.pub-footer')
 
 <script>
 (function () {
