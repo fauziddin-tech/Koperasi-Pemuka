@@ -29,6 +29,8 @@ class ReportController extends Controller
             'rekap' => $finance->rekap($awal->toDateString(), $akhir->toDateString()),
             'saldoAwal' => $finance->saldoKas($awal->subDay()->toDateString()),
             'saldoAkhir' => $finance->saldoKas($akhir->toDateString()),
+            'akunAwal' => $finance->saldoAkun($awal->subDay()->toDateString()),
+            'akunAkhir' => $finance->saldoAkun($akhir->toDateString()),
             'totalSimpanan' => $finance->totalSimpanan($akhir->toDateString()),
             'anggotaAktif' => Member::where('tanggal_masuk', '<=', $akhir->toDateString())
                 ->where(fn ($q) => $q->whereNull('tanggal_keluar')->orWhere('tanggal_keluar', '>', $akhir->toDateString()))->count(),

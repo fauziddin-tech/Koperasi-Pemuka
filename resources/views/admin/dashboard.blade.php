@@ -11,7 +11,7 @@
 </div>
 
 <div class="grid g4" style="margin-bottom:18px">
-    <div class="stat brand"><div class="label">Saldo Kas</div><div class="value">{{ rp($saldoKas) }}</div><div class="sub">uang tunai/bank koperasi</div></div>
+    <a class="stat brand" href="{{ route('admin.kas.index') }}" style="text-decoration:none"><div class="label">Saldo Kas &amp; Bank</div><div class="value">{{ rp($saldoKas) }}</div><div class="sub">💵 Tunai {{ rp($kasRingkas['tunai']) }} · 🏦 Bank {{ rp($kasRingkas['bank']) }}</div></a>
     <div class="stat"><div class="label">Total Simpanan Anggota</div><div class="value">{{ rp($totalSimpanan) }}</div></div>
     <div class="stat"><div class="label">Pinjaman Beredar</div><div class="value">{{ rp($piutang) }}</div><div class="sub">sisa pokok belum kembali</div></div>
     <div class="stat"><div class="label">Anggota Aktif</div><div class="value">{{ $anggotaAktif }}</div>

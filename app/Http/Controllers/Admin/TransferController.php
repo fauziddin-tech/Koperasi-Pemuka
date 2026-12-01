@@ -40,9 +40,10 @@ class TransferController extends Controller
         $data = $request->validate([
             'jumlah_angsuran' => ['required', 'integer', 'min:1'],
             'denda' => ['nullable', 'integer', 'min:0'],
+            'kas_account_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)],
         ]);
         try {
-            $svc->terima($paymentConfirmation, $data['jumlah_angsuran'], $data['denda'] ?? 0, $request->user()->id);
+            $svc->terima($paymentConfirmation, $data['jumlah_angsuran'], $data['denda'] ?? 0, $request->user()->id, $data['kas_account_id'] ?? null);
         } catch (InvalidArgumentException $e) {
             return back()->with('error', $e->getMessage());
         }

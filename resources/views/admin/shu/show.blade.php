@@ -30,6 +30,7 @@
         @csrf
         <label class="check"><input type="radio" name="metode" value="sukarela" checked> Masukkan ke <strong>simpanan sukarela</strong> masing-masing anggota (uang tetap di koperasi)</label>
         <label class="check"><input type="radio" name="metode" value="tunai"> Dibayar <strong>tunai</strong> ke anggota</label>
+        @include('partials.kas-select', ['name' => 'kas_account_id', 'label' => 'Akun kas', 'hint' => 'Untuk metode tunai: akun asal pembayaran SHU.'])
         <div><button class="btn primary">Finalkan</button></div>
     </form>
 </div>

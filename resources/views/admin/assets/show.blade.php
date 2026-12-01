@@ -44,7 +44,10 @@
                 <div class="field"><label>Cara</label><select name="cara_dilepas" id="cara">@foreach (\App\Models\Asset::CARA_DILEPAS as $k => $v)<option value="{{ $k }}">{{ $v }}</option>@endforeach</select></div>
                 <div class="field"><label>Tanggal</label><input type="date" name="tanggal_dilepas" value="{{ today()->toDateString() }}" min="{{ $asset->tanggal_perolehan->toDateString() }}" max="{{ today()->toDateString() }}" required></div>
             </div>
-            <div class="field" id="nilai-wrap"><label>Nilai jual (Rp)</label><input type="text" name="nilai_jual" value="0" data-rupiah inputmode="numeric"><div class="hint">Uang hasil penjualan otomatis masuk kas.</div></div>
+            <div id="nilai-wrap" class="grid g2">
+                <div class="field"><label>Nilai jual (Rp)</label><input type="text" name="nilai_jual" value="0" data-rupiah inputmode="numeric"><div class="hint">Uang hasil penjualan otomatis masuk kas.</div></div>
+                @include('partials.kas-select', ['name' => 'kas_jual_id', 'label' => 'Uang diterima di'])
+            </div>
             <div class="field"><label>Catatan</label><input type="text" name="catatan" maxlength="255"></div>
             <div><button class="btn danger">Lepas Inventaris</button></div>
         </form>

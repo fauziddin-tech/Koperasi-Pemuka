@@ -38,7 +38,7 @@ class Asset extends Model
 
     protected $fillable = [
         'kode', 'nama', 'kategori', 'jumlah', 'satuan', 'tanggal_perolehan', 'harga_perolehan', 'sumber', 'umur_bulan',
-        'nilai_residu', 'lokasi', 'kondisi', 'status', 'tanggal_dilepas', 'cara_dilepas', 'nilai_jual', 'keterangan', 'created_by',
+        'nilai_residu', 'lokasi', 'kondisi', 'status', 'tanggal_dilepas', 'cara_dilepas', 'nilai_jual', 'keterangan', 'created_by', 'kas_beli_id', 'kas_jual_id',
     ];
 
     protected function casts(): array

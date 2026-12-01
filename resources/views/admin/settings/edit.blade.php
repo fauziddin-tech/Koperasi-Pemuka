@@ -54,15 +54,7 @@
     </div>
     <div class="card">
         <h2>Rekening Bank Koperasi</h2>
-        <p class="muted" style="margin-top:-6px">Ditampilkan kepada anggota saat membayar angsuran via transfer. Kosongkan baris yang tidak dipakai.</p>
-        @php($rek = array_pad(\App\Models\PaymentConfirmation::rekeningKoperasi(), 3, ['bank' => '', 'nomor' => '', 'nama' => '']))
-        @foreach ($rek as $i => $r)
-            <div class="grid g3" style="margin-bottom:8px">
-                <div class="field"><label>Bank / e-wallet {{ $i + 1 }}</label><input type="text" name="rekening[{{ $i }}][bank]" value="{{ old("rekening.$i.bank", $r['bank']) }}" placeholder="mis. BRI"></div>
-                <div class="field"><label>Nomor rekening</label><input type="text" name="rekening[{{ $i }}][nomor]" value="{{ old("rekening.$i.nomor", $r['nomor']) }}" inputmode="numeric" placeholder="0123-01-000123-56-7"></div>
-                <div class="field"><label>Atas nama</label><input type="text" name="rekening[{{ $i }}][nama]" value="{{ old("rekening.$i.nama", $r['nama']) }}" placeholder="Koperasi Warga Pemuka"></div>
-            </div>
-        @endforeach
+        <p class="muted" style="margin:0">Rekening bank & e-wallet sekarang dikelola di menu <a href="{{ route('admin.kas.index') }}">Kas &amp; Bank</a> (sekaligus untuk memisahkan saldo tunai dan bank).</p>
     </div>
     <div class="card">
         <h2>Simpanan</h2>

@@ -38,7 +38,7 @@ class TransferPaymentTest extends TestCase
         $this->andi->update(['user_id' => $this->userAndi->id]);
         $this->loan = $this->andi->loans()->create(['pokok' => 1200000, 'bunga_persen' => 1, 'tenor' => 3, 'biaya_admin' => 0, 'status' => 'pengajuan', 'tanggal_pengajuan' => today()->subMonth()]);
         app(LoanService::class)->setujui($this->loan, today()->subMonth()->toDateString(), $this->admin->id); // 412.000/bln
-        Setting::put(['rekening' => json_encode([['bank' => 'BRI', 'nomor' => '0123-01-000123-56-7', 'nama' => 'Koperasi Pemuka']])]);
+        \App\Models\KasAccount::create(['nama' => 'BRI', 'jenis' => 'bank', 'bank' => 'BRI', 'nomor' => '0123-01-000123-56-7', 'atas_nama' => 'Koperasi Pemuka', 'tampil_transfer' => true, 'aktif' => true]);
     }
 
     protected function tearDown(): void
@@ -148,19 +148,15 @@ class TransferPaymentTest extends TestCase
         $this->kirim(['bukti' => UploadedFile::fake()->createWithContent('bukti.pdf', "%PDF-1.4\n%test")])->assertSessionHasNoErrors();
         $this->assertTrue(PaymentConfirmation::first()->buktiIsPdf());
 
-        Setting::put(['rekening' => '[]']);
+        \App\Models\KasAccount::where('jenis', 'bank')->update(['tampil_transfer' => false]);
         $this->actingAs($this->userAndi)->get(route('anggota.transfer.create', $this->loan))->assertSee('menunggu pengecekan');
     }
 
     public function test_pengaturan_rekening_dan_metode_bayar_tunai(): void
     {
-        $this->actingAs($this->admin)->put(route('admin.settings.update'), [
-            'nama_koperasi' => 'KSP', 'simpanan_pokok' => '100.000', 'simpanan_wajib' => '50.000', 'bunga_pinjaman' => 1.5,
-            'biaya_admin_persen' => 1, 'maks_tenor' => 24, 'maks_pinjaman' => '10.000.000',
-            'shu_jasa_modal' => 25, 'shu_jasa_usaha' => 25, 'shu_cadangan' => 30, 'shu_lainnya' => 20,
-            'rekening' => [['bank' => 'BSI', 'nomor' => '7123456789', 'nama' => 'Kop'], ['bank' => '', 'nomor' => '', 'nama' => ''], ['bank' => 'DANA', 'nomor' => '0812-111', 'nama' => '']],
-        ])->assertSessionHasNoErrors();
-        $this->assertSame(['BSI 7123456789 a.n. Kop', 'DANA 0812-111'], array_map([PaymentConfirmation::class, 'rekeningLabel'], PaymentConfirmation::rekeningKoperasi()));
+        $this->actingAs($this->admin)->post(route('admin.kas.akun.store'), ['bank' => 'BSI', 'nomor' => '7123456789', 'atas_nama' => 'Kop', 'tampil_transfer' => 1])->assertSessionHasNoErrors();
+        $this->actingAs($this->admin)->post(route('admin.kas.akun.store'), ['bank' => 'DANA', 'nomor' => '0812-111'])->assertSessionHasNoErrors(); // tidak tampil
+        $this->assertSame(['BRI 0123-01-000123-56-7 a.n. Koperasi Pemuka', 'BSI 7123456789 a.n. Kop'], array_map([PaymentConfirmation::class, 'rekeningLabel'], PaymentConfirmation::rekeningKoperasi()));
 
         $this->actingAs($this->admin)->post(route('admin.loans.pay', $this->loan), ['jumlah_angsuran' => 1, 'tanggal' => today()->toDateString(), 'denda' => '0', 'metode' => 'transfer']);
         $this->assertSame('transfer', Installment::whereNotNull('tanggal_bayar')->first()->metode);

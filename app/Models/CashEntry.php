@@ -16,7 +16,7 @@ class CashEntry extends Model
         'lainnya_keluar' => ['keluar', 'Lainnya (Keluar)'],
     ];
 
-    protected $fillable = ['tipe', 'kategori', 'jumlah', 'tanggal', 'keterangan', 'created_by'];
+    protected $fillable = ['tipe', 'kategori', 'jumlah', 'tanggal', 'keterangan', 'created_by', 'kas_account_id'];
 
     protected function casts(): array
     {
@@ -31,5 +31,10 @@ class CashEntry extends Model
     public function kategoriLabel(): string
     {
         return self::KATEGORI[$this->kategori][1] ?? $this->kategori;
+    }
+
+    public function kas(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(KasAccount::class, 'kas_account_id');
     }
 }

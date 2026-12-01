@@ -48,6 +48,7 @@
                     <div class="field"><label>Catat sebagai</label><select name="jumlah_angsuran">@foreach ($opsi as $n => $tot)<option value="{{ $n }}" @selected($n === min($c->jumlah_angsuran, count($opsi)))>{{ $n }} angsuran — {{ rp($tot) }}</option>@endforeach</select></div>
                     <div class="field"><label>Denda (Rp)</label><input type="text" name="denda" value="0" data-rupiah inputmode="numeric"></div>
                 </div>
+                @include('partials.kas-select', ['name' => 'kas_account_id', 'label' => 'Dana masuk ke', 'selected' => $c->kasTujuanId()])
                 <div><button class="btn primary">✔ Terima</button></div>
             </form>
             <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">

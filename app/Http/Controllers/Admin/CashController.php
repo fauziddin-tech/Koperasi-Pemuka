@@ -24,6 +24,7 @@ class CashController extends Controller
             'entries' => $entries,
             'bulan' => $bulan,
             'saldoKas' => $finance->saldoKas(today()->toDateString()),
+            'kasRingkas' => $finance->saldoTunaiBank(today()->toDateString()),
             'kategori' => collect(CashEntry::KATEGORI)->reject(fn ($v, $k) => $k === 'pembagian_shu'),
         ]);
     }
@@ -36,8 +37,10 @@ class CashController extends Controller
             'jumlah' => ['required', 'integer', 'min:1'],
             'tanggal' => ['required', 'date', 'before_or_equal:today'],
             'keterangan' => ['required', 'string', 'max:255'],
+            'kas_account_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)],
         ]);
         $data['tipe'] = CashEntry::KATEGORI[$data['kategori']][0];
+        $data['kas_account_id'] = $data['kas_account_id'] ?? \App\Models\KasAccount::tunaiId();
         $entry = CashEntry::create($data + ['created_by' => $request->user()->id]);
         ActivityLog::catat('kas.'.$entry->tipe, $entry->kategoriLabel().' '.Rupiah::format($entry->jumlah).': '.$entry->keterangan);
 

@@ -28,6 +28,7 @@
             <div class="field"><label>Jumlah (Rp)</label><input type="text" name="jumlah" id="jumlah" value="{{ old('jumlah', $tipe === 'setor' ? $wajib : '') }}" data-rupiah inputmode="numeric" required></div>
             <div class="field" id="periode-wrap"><label>Periode (wajib)</label><input type="month" name="periode" value="{{ old('periode', today()->format('Y-m')) }}"><div class="hint">Bulan yang dibayar.</div></div>
         </div>
+        @include('partials.kas-select', ['name' => 'kas_account_id', 'label' => $tipe === 'tarik' ? 'Dibayar dari' : 'Diterima di'])
         <div class="field"><label>Keterangan <small>(opsional)</small></label><input type="text" name="keterangan" value="{{ old('keterangan') }}" maxlength="255"></div>
         <div class="actions"><button class="btn primary">Simpan</button><a class="btn" href="{{ url()->previous() }}">Batal</a></div>
     </form>

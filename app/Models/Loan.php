@@ -17,7 +17,7 @@ class Loan extends Model
 
     protected $fillable = [
         'member_id', 'no_pinjaman', 'pokok', 'bunga_persen', 'tenor', 'biaya_admin', 'tujuan', 'status',
-        'tanggal_pengajuan', 'tanggal_cair', 'tanggal_lunas', 'catatan', 'diajukan_oleh', 'diproses_oleh',
+        'tanggal_pengajuan', 'tanggal_cair', 'tanggal_lunas', 'catatan', 'diajukan_oleh', 'diproses_oleh', 'kas_account_id',
     ];
 
     protected function casts(): array
@@ -72,5 +72,10 @@ class Loan extends Model
     public function angsuranBerikutnya(): ?Installment
     {
         return $this->installments->whereNull('tanggal_bayar')->sortBy('angsuran_ke')->first();
+    }
+
+    public function kas(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(KasAccount::class, 'kas_account_id');
     }
 }

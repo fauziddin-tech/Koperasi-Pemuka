@@ -59,6 +59,7 @@ class LoanController extends Controller
             'tanggal_pengajuan' => ['required', 'date', 'before_or_equal:today'],
             'langsung_cair' => ['nullable', 'boolean'],
             'tanggal_cair' => ['nullable', 'required_if:langsung_cair,1', 'date', 'before_or_equal:today'],
+            'kas_account_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)],
         ]);
         $member = Member::findOrFail($data['member_id']);
         if ($member->status !== 'aktif') {
@@ -79,7 +80,7 @@ class LoanController extends Controller
         ActivityLog::catat('pinjaman.ajukan', "Pengajuan pinjaman {$member->nama} ".Rupiah::format($loan->pokok));
 
         if ($request->boolean('langsung_cair')) {
-            $this->service->setujui($loan, $data['tanggal_cair'], $request->user()->id);
+            $this->service->setujui($loan, $data['tanggal_cair'], $request->user()->id, $data['kas_account_id'] ?? null);
         }
 
         return redirect()->route('admin.loans.show', $loan)->with('success', 'Pinjaman tersimpan.');
@@ -102,9 +103,9 @@ class LoanController extends Controller
 
     public function approve(Request $request, Loan $loan)
     {
-        $data = $request->validate(['tanggal_cair' => ['required', 'date', 'before_or_equal:today']]);
+        $data = $request->validate(['tanggal_cair' => ['required', 'date', 'before_or_equal:today'], 'kas_account_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)]]);
         try {
-            $this->service->setujui($loan, $data['tanggal_cair'], $request->user()->id);
+            $this->service->setujui($loan, $data['tanggal_cair'], $request->user()->id, $data['kas_account_id'] ?? null);
         } catch (InvalidArgumentException $e) {
             return back()->with('error', $e->getMessage());
         }
@@ -132,9 +133,10 @@ class LoanController extends Controller
             'tanggal' => ['required', 'date', 'before_or_equal:today'],
             'denda' => ['nullable', 'integer', 'min:0'],
             'metode' => ['nullable', 'in:tunai,transfer'],
+            'kas_account_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)],
         ]);
         try {
-            $dibayar = $this->service->bayar($loan, $data['jumlah_angsuran'], $data['tanggal'], $data['denda'] ?? 0, $request->user()->id, $data['metode'] ?? 'tunai');
+            $dibayar = $this->service->bayar($loan, $data['jumlah_angsuran'], $data['tanggal'], $data['denda'] ?? 0, $request->user()->id, $data['metode'] ?? 'tunai', null, $data['kas_account_id'] ?? null);
         } catch (InvalidArgumentException $e) {
             return back()->with('error', $e->getMessage());
         }

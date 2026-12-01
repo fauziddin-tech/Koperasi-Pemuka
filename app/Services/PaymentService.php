@@ -58,14 +58,16 @@ class PaymentService
     }
 
     /** @return list<\App\Models\Installment> */
-    public function terima(PaymentConfirmation $conf, int $jumlahAngsuran, int $denda, int $userId): array
+    public function terima(PaymentConfirmation $conf, int $jumlahAngsuran, int $denda, int $userId, ?int $kasId = null): array
     {
-        return DB::transaction(function () use ($conf, $jumlahAngsuran, $denda, $userId) {
+        $kasId ??= $conf->kasTujuanId();
+
+        return DB::transaction(function () use ($conf, $jumlahAngsuran, $denda, $userId, $kasId) {
             $conf = PaymentConfirmation::lockForUpdate()->findOrFail($conf->id);
             if ($conf->status !== 'menunggu') {
                 throw new InvalidArgumentException('Konfirmasi ini sudah diproses.');
             }
-            $dibayar = $this->loans->bayar($conf->loan, $jumlahAngsuran, $conf->tanggal_transfer->toDateString(), $denda, $userId, 'transfer', $conf->id);
+            $dibayar = $this->loans->bayar($conf->loan, $jumlahAngsuran, $conf->tanggal_transfer->toDateString(), $denda, $userId, 'transfer', $conf->id, $kasId);
             $conf->update(['status' => 'diterima', 'jumlah_angsuran' => count($dibayar), 'denda' => $denda, 'diproses_oleh' => $userId, 'diproses_at' => now()]);
             ActivityLog::catat('transfer.terima', "Konfirmasi transfer #{$conf->id} {$conf->member->nama} diterima (".count($dibayar).' angsuran)');
 
