@@ -6,14 +6,14 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title', 'Beranda') · {{ setting('nama_koperasi') }}</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=4">
+    @include('partials.favicon')
 </head>
 <body>
 @php($u = auth()->user())
 <div class="app">
     <aside class="side" id="side">
-        <div class="brand"><span class="logo">🤝</span><span>{{ setting('nama_koperasi') }}<small>Simpan Pinjam Warga</small></span></div>
+        <div class="brand">@include('partials.logo')<span>{{ setting('nama_koperasi') }}<small>Simpan Pinjam Warga</small></span></div>
         <nav class="nav">
             @if ($u->isPengurus())
                 <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>Beranda</a>

@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Verifikasi Kartu Anggota · {{ setting('nama_koperasi') }}</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=4">
+    @include('partials.favicon')
 </head>
 <body class="auth">
 <div class="card" style="max-width:420px;text-align:center">
-    <div class="brand" style="justify-content:center"><span class="logo">🤝</span><span style="text-align:left">{{ setting('nama_koperasi') }}<small>Verifikasi Kartu Anggota</small></span></div>
+    <div class="brand" style="justify-content:center">@include('partials.logo')<span style="text-align:left">{{ setting('nama_koperasi') }}<small>Verifikasi Kartu Anggota</small></span></div>
     @if (! $member)
         <div style="font-size:44px;line-height:1">⚠️</div>
         <h2 style="margin:8px 0">Kartu tidak dikenali</h2>

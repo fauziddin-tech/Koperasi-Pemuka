@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Masuk · {{ setting('nama_koperasi') }}</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=4">
+    @include('partials.favicon')
 </head>
 <body class="auth">
 <div class="card">
-    <div class="brand"><span class="logo">🤝</span><span>{{ setting('nama_koperasi') }}<small>Simpan Pinjam Warga Perumahan</small></span></div>
+    <div class="brand">@include('partials.logo')<span>{{ setting('nama_koperasi') }}<small>Simpan Pinjam Warga Perumahan</small></span></div>
     @include('partials.flash')
     <form method="post" action="{{ url('/login') }}" class="stack">
         @csrf

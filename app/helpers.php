@@ -31,3 +31,13 @@ if (! function_exists('setting')) {
         return Setting::get($key);
     }
 }
+
+if (! function_exists('logo_url')) {
+    /** Logo koperasi sebagai data URI (disimpan di tabel settings), atau null jika belum diunggah. */
+    function logo_url(): ?string
+    {
+        $logo = (string) Setting::get('logo');
+
+        return str_starts_with($logo, 'data:image/') ? $logo : null;
+    }
+}

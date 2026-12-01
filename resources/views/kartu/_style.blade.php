@@ -5,6 +5,8 @@
   box-shadow: 0 0 0 .2mm #c9d3ce; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
 .kartu .k-head { background: linear-gradient(120deg, #12382a, #1f7a55); color: #fff; padding: 2.6mm 3.4mm 2.2mm; display: flex; align-items: center; gap: 2.2mm; }
 .kartu .k-logo { width: 7.5mm; height: 7.5mm; border-radius: 1.6mm; background: rgba(255,255,255,.16); display: grid; place-items: center; font-size: 4.4mm; flex: none; }
+.kartu .k-logo.has-img { width: 9mm; height: 9mm; background: #fff; padding: .6mm; }
+.kartu .k-logo.has-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .kartu .k-org { font-weight: 700; font-size: 7.4pt; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .kartu .k-title { font-size: 5.6pt; letter-spacing: .14em; opacity: .85; margin-top: .4mm; }
 .kartu .k-body { flex: 1; display: flex; align-items: center; gap: 2.4mm; padding: 1.6mm 3.4mm 0; min-height: 0; }
