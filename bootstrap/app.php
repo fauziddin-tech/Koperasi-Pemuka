@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function () {
             // Di luar grup "web" (tanpa sesi/cookie) agar tetap jalan walau APP_KEY belum ada.
             \Illuminate\Support\Facades\Route::post('/_deploy', \App\Http\Controllers\DeployController::class);
+            \Illuminate\Support\Facades\Route::post('/_cron/pengingat', [\App\Http\Controllers\CronController::class, 'pengingat']);
             \Illuminate\Support\Facades\Route::get('/install', [\App\Http\Controllers\InstallController::class, 'show']);
             \Illuminate\Support\Facades\Route::post('/install', [\App\Http\Controllers\InstallController::class, 'store']);
         },
