@@ -1,0 +1,21 @@
+<style>
+/* Kartu ukuran ID-1 (KTP/ATM): 85,6 x 54 mm */
+.kartu { width: 85.6mm; height: 54mm; border-radius: 3.2mm; overflow: hidden; position: relative; background: #fff; color: #17201c;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column;
+  box-shadow: 0 0 0 .2mm #c9d3ce; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+.kartu .k-head { background: linear-gradient(120deg, #12382a, #1f7a55); color: #fff; padding: 2.6mm 3.4mm 2.2mm; display: flex; align-items: center; gap: 2.2mm; }
+.kartu .k-logo { width: 7.5mm; height: 7.5mm; border-radius: 1.6mm; background: rgba(255,255,255,.16); display: grid; place-items: center; font-size: 4.4mm; flex: none; }
+.kartu .k-org { font-weight: 700; font-size: 7.4pt; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.kartu .k-title { font-size: 5.6pt; letter-spacing: .14em; opacity: .85; margin-top: .4mm; }
+.kartu .k-body { flex: 1; display: flex; align-items: center; gap: 2.4mm; padding: 1.6mm 3.4mm 0; min-height: 0; }
+.kartu .k-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .9mm; }
+.kartu .k-nama { font-weight: 800; font-size: 9.6pt; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-transform: uppercase; }
+.kartu .k-no { font-family: ui-monospace, Consolas, monospace; font-size: 9pt; font-weight: 700; color: #1f7a55; letter-spacing: .04em; }
+.kartu .k-row { font-size: 6.4pt; color: #4a5751; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kartu .k-row b { color: #17201c; font-weight: 600; }
+.kartu .k-qr { width: 19mm; flex: none; text-align: center; }
+.kartu .k-qr svg { width: 19mm; height: 19mm; display: block; }
+.kartu .k-qr small { display: block; font-size: 4.6pt; color: #6b7872; margin-top: .3mm; line-height: 1.1; }
+.kartu .k-foot { font-size: 5pt; color: #6b7872; padding: 1mm 3.4mm 1.8mm; border-top: .2mm solid #e3e9e6; margin-top: 1.2mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kartu .k-stamp { position: absolute; right: 24mm; top: 21mm; transform: rotate(-14deg); border: .6mm solid #b4321f; color: #b4321f; font-weight: 800; font-size: 9pt; padding: .4mm 2mm; border-radius: 1mm; opacity: .85; }
+</style>

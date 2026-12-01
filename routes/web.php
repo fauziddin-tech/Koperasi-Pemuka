@@ -3,12 +3,16 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Anggota;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CardController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 });
+
+// Verifikasi kartu anggota (hasil pindai QR) — publik
+Route::get('/verifikasi/{kode}', [CardController::class, 'verify'])->name('kartu.verifikasi')->middleware('throttle:30,1');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [AuthController::class, 'home'])->name('home');
@@ -20,6 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin,bendahara')->group(function () {
         Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
+        Route::get('kartu', [CardController::class, 'print'])->name('cards.print');
         Route::get('anggota/impor', [Admin\MemberImportController::class, 'form'])->name('members.import');
         Route::get('anggota/impor/template', [Admin\MemberImportController::class, 'template'])->name('members.import.template');
         Route::post('anggota/impor', [Admin\MemberImportController::class, 'preview'])->name('members.import.upload');
@@ -81,5 +86,6 @@ Route::middleware('auth')->group(function () {
         Route::post('pinjaman/ajukan', [Anggota\PortalController::class, 'storeAjukan'])->name('pinjaman.store');
         Route::get('pinjaman/{loan}', [Anggota\PortalController::class, 'showPinjaman'])->name('pinjaman.show');
         Route::get('shu', [Anggota\PortalController::class, 'shu'])->name('shu');
+        Route::get('kartu', [CardController::class, 'mine'])->name('kartu');
     });
 });

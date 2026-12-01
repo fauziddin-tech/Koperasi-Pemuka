@@ -9,6 +9,7 @@
             <a class="btn" href="{{ route('admin.loans.create', ['member_id' => $member->id]) }}">+ Pinjaman</a>
         @endif
         <a class="btn" href="{{ route('admin.savings.create', ['member_id' => $member->id, 'tipe' => 'tarik']) }}">Penarikan</a>
+        <a class="btn" href="{{ route('admin.cards.print', ['ids' => [$member->id]]) }}">🪪 Cetak Kartu</a>
         <a class="btn" href="{{ route('admin.members.edit', $member) }}">Ubah</a>
     </div>
 </div>
