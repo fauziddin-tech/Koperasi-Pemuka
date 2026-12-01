@@ -1,7 +1,17 @@
-name: Test & Build production
+name: Test, Build & Deploy
 
-# Setiap push ke main: jalankan tes, lalu susun branch `production`
-# (kode + folder vendor tanpa paket dev) yang ditarik oleh cPanel.
+# Setiap push ke main:
+#  1. jalankan tes
+#  2. susun branch `production` (kode + vendor tanpa paket dev)
+#  3. upload ke hosting via FTP (jika secret FTP_* diisi)
+#  4. panggil https://<APP_URL>/_deploy untuk migrasi database (jika secret DEPLOY_TOKEN diisi)
+#
+# Secrets (Settings > Secrets and variables > Actions > Secrets):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, DEPLOY_TOKEN (min. 32 karakter acak)
+# Variables (tab Variables, opsional):
+#   FTP_SERVER_DIR  folder tujuan relatif dari root akun FTP   (default: koperasi/)
+#   FTP_PROTOCOL    ftps atau ftp                               (default: ftps)
+#   APP_URL         alamat aplikasi                             (default: https://koperasi.pemuka.my.id)
 on:
   push:
     branches: [main]
@@ -11,12 +21,16 @@ permissions:
   contents: write
 
 concurrency:
-  group: production-build
+  group: production-deploy
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+      APP_URL: ${{ vars.APP_URL || 'https://koperasi.pemuka.my.id' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +53,7 @@ jobs:
       - name: Install dependensi produksi
         working-directory: src
         run: |
-          rm -f .env
+          rm -f .env storage/app/installed
           composer install --no-interaction --prefer-dist --no-progress --no-dev --optimize-autoloader
 
       - name: Susun & push branch production
@@ -64,3 +78,32 @@ jobs:
           if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
           git commit -q -m "Build dari main ${SHA::7}"
           git push origin production
+
+      - name: Upload ke hosting via FTP
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./build/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'koperasi/' }}
+          timeout: 600000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .env
+            storage/app/installed
+            storage/logs/*.log
+            storage/framework/cache/data/**
+            storage/framework/sessions/**
+            storage/framework/views/*.php
+            bootstrap/cache/*.php
+
+      - name: Migrasi database di server
+        if: env.FTP_SERVER != '' && env.DEPLOY_TOKEN != ''
+        run: |
+          RESP=$(curl -sS -m 300 -X POST -H "X-Deploy-Token: ${DEPLOY_TOKEN}" "${APP_URL%/}/_deploy" -w '\nHTTP %{http_code}') || true
+          echo "$RESP"
+          echo "$RESP" | tail -1 | grep -q 'HTTP 200'

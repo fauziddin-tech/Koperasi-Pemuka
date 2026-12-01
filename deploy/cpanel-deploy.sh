@@ -21,10 +21,10 @@ if [ ! -f vendor/autoload.php ]; then
 fi
 
 # 2. File .env
-if [ ! -f .env ]; then
-  cp .env.example .env
-  echo "!! File .env baru dibuat dari .env.example."
-  echo "!! Edit .env (DB_DATABASE, DB_USERNAME, DB_PASSWORD, ADMIN_PASSWORD) lewat File Manager, lalu Deploy lagi."
+mkdir -p storage/framework/{cache/data,sessions,views} storage/logs storage/app bootstrap/cache
+if [ ! -f .env ] || [ ! -f storage/app/installed ]; then
+  echo "!! Aplikasi belum diinstal. Buka https://koperasi.pemuka.my.id/install di browser"
+  echo "!! untuk mengisi database & akun admin. Setelah itu deploy berikutnya berjalan otomatis."
   exit 0
 fi
 chmod 600 .env || true
