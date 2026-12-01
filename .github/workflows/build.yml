@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
-      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+      HAS_DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN != '' }}
       APP_URL: ${{ vars.APP_URL || 'https://koperasi.pemuka.my.id' }}
     steps:
       - uses: actions/checkout@v4
@@ -91,7 +91,10 @@ jobs:
           bash src/deploy/ftp-deploy.sh build
 
       - name: Migrasi database di server
-        if: env.FTP_SERVER != '' && env.DEPLOY_TOKEN != ''
+        if: env.FTP_SERVER != '' && env.HAS_DEPLOY_TOKEN == 'true'
+        # Token hanya diberikan ke langkah ini, bukan ke langkah tes yang menjalankan paket pihak ketiga
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
           RESP=$(curl -sS -m 300 -X POST -H "X-Deploy-Token: ${DEPLOY_TOKEN}" "${APP_URL%/}/_deploy" -w '\nHTTP %{http_code}') || true
           echo "$RESP"

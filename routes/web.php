@@ -30,7 +30,7 @@ Route::get('/daftar/status', [RegistrationController::class, 'status'])->name('d
 // Halaman depan publik; pengguna yang sudah login langsung diarahkan ke berandanya
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'active'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/password', [AuthController::class, 'editPassword'])->name('password.edit');
     Route::put('/password', [AuthController::class, 'updatePassword'])->name('password.update');

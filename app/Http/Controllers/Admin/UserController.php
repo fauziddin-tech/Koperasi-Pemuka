@@ -47,6 +47,9 @@ class UserController extends Controller
             unset($data['password']);
         }
         $user->update($data);
+        if (isset($data['password'])) {
+            \App\Support\LoginGuard::bukaKunci($user);
+        }
         ActivityLog::catat('pengguna.ubah', "Akun pengurus {$user->username} diubah");
 
         return back()->with('success', 'Akun pengurus diperbarui.');

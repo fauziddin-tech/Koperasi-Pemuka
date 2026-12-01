@@ -65,14 +65,18 @@ class RegistrationTest extends TestCase
         $this->assertSame(0, Registration::count());
     }
 
-    public function test_tidak_bisa_mendaftar_ganda(): void
+    public function test_pendaftaran_ganda_tidak_dibocorkan_tetapi_ditandai_untuk_pengurus(): void
     {
-        $this->kirim();
-        $this->post('/daftar', $this->form(['nik' => null]))->assertSessionHasErrors('no_hp');
+        $pertama = $this->kirim();
+        Member::create(['no_anggota' => 'KP-0001', 'nama' => 'Budi', 'no_hp' => '0812-3456-7890', 'tanggal_masuk' => today(), 'status' => 'aktif']);
 
-        Member::create(['no_anggota' => 'KP-0001', 'nama' => 'Budi', 'no_hp' => '0857-1111-2222', 'tanggal_masuk' => today(), 'status' => 'aktif']);
-        $this->post('/daftar', $this->form(['no_hp' => '6285711112222', 'nik' => null]))->assertSessionHasErrors('no_hp');
-        $this->assertSame(1, Registration::count());
+        // Publik mendapat respons yang sama persis (tidak ada petunjuk bahwa nomor ini sudah anggota / sudah mendaftar)
+        $kedua = $this->kirim(['nik' => null]);
+        $this->assertSame(2, Registration::count());
+
+        $this->actingAs($this->admin())->get(route('admin.registrations.show', $kedua))->assertOk()
+            ->assertSee('Periksa kemungkinan data ganda')->assertSee('KP-0001')
+            ->assertSee('Ada pengajuan lain')->assertSee($pertama->kode);
     }
 
     public function test_pendaftaran_bisa_ditutup_dari_pengaturan(): void

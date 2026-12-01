@@ -32,6 +32,7 @@ class RegistrationController extends Controller
         return view('admin.registrations.show', [
             'r' => $r,
             'duplikat' => $r->status === 'menunggu' ? $this->duplikat($r) : null,
+            'serupa' => $r->status === 'menunggu' ? $svc->pengajuanSerupa($r) : collect(),
             'noAnggota' => Member::nomorBerikutnya(),
             'pokok' => (int) Setting::get('simpanan_pokok'),
         ]);
@@ -78,10 +79,14 @@ class RegistrationController extends Controller
     /** Anggota yang mungkin sama orangnya (No. HP / NIK / rumah sama) untuk diperiksa pengurus. */
     private function duplikat(Registration $r)
     {
-        return Member::query()
-            ->where(fn ($q) => $q->where('no_hp', 'like', '%'.substr($r->no_hp, 1))
-                ->when($r->nik, fn ($w) => $w->orWhere('nik', $r->nik))
+        // No. HP dibandingkan setelah dinormalisasi (data lama bisa tersimpan "0812-3456-7890" atau "+62...")
+        $samaHp = Member::whereNotNull('no_hp')->get()
+            ->filter(fn (Member $m) => MemberAccountService::canonicalPhone($m->no_hp) === $r->no_hp);
+        $lain = Member::query()
+            ->where(fn ($q) => $q->when($r->nik, fn ($w) => $w->orWhere('nik', $r->nik))
                 ->orWhere(fn ($w) => $w->where('blok', $r->blok)->where('no_rumah', $r->no_rumah)))
             ->limit(5)->get();
+
+        return $samaHp->merge($lain)->unique('id')->take(5)->values();
     }
 }

@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Services\MemberAccountService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\RateLimiter;
+use App\Support\LoginGuard;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
@@ -28,24 +28,20 @@ class AuthController extends Controller
         ], [], ['username' => 'No. HP / username', 'password' => 'PIN / password']);
 
         $user = $this->cariUser($data['username']);
-        $key = 'login|'.($user?->id ?? Str::lower(trim($data['username'])));
+        $ip = (string) $request->ip();
 
-        if (RateLimiter::tooManyAttempts($key, 5)) {
-            $menit = (int) ceil(RateLimiter::availableIn($key) / 60);
-
-            return back()->withInput($request->only('username'))
-                ->withErrors(['username' => "Terlalu banyak percobaan salah. Akun dikunci sementara, coba lagi dalam {$menit} menit."]);
+        if ($pesan = LoginGuard::ditolak($user, $data['username'], $ip)) {
+            return back()->withInput($request->only('username'))->withErrors(['username' => $pesan]);
         }
 
         if (! $user || ! $user->is_active || ! Hash::check($data['password'], $user->password)) {
-            RateLimiter::hit($key, 15 * 60);
-            $sisa = RateLimiter::remaining($key, 5);
+            $sisa = LoginGuard::gagal($user, $data['username'], $ip);
 
             return back()->withInput($request->only('username'))
                 ->withErrors(['username' => 'No. HP / username atau PIN / password salah'.($sisa > 0 && $sisa < 3 ? " (sisa {$sisa} percobaan)" : '').'.']);
         }
 
-        RateLimiter::clear($key);
+        LoginGuard::berhasil($user);
         Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
         ActivityLog::catat('login', 'Login berhasil');

@@ -33,6 +33,12 @@
                 <ul>@foreach ($duplikat as $m)<li><a href="{{ route('admin.members.show', $m) }}">{{ $m->no_anggota }} · {{ $m->nama }}</a> ({{ $m->rumah() }}, {{ $m->no_hp ?: 'tanpa HP' }}, {{ $m->status }})</li>@endforeach</ul>
             </div>
         @endif
+        @if ($serupa->isNotEmpty())
+            <div class="alert warn">
+                <strong>Ada pengajuan lain dengan No. HP / NIK yang sama</strong> (mungkin terkirim dua kali). Terima salah satu, tolak sisanya:
+                <ul>@foreach ($serupa as $s)<li><a href="{{ route('admin.registrations.show', $s) }}">{{ $s->kode }}</a> · {{ $s->nama }} · {{ $s->created_at->format('d/m/Y H:i') }}</li>@endforeach</ul>
+            </div>
+        @endif
     </div>
     @if ($r->status === 'menunggu')
     <div class="card">
