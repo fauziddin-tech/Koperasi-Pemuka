@@ -22,6 +22,8 @@
                 <a href="{{ route('admin.savings.index') }}" @class(['on' => request()->routeIs('admin.savings.index', 'admin.savings.create')])>Simpanan</a>
                 <a href="{{ route('admin.savings.massal') }}" @class(['on' => request()->routeIs('admin.savings.massal')])>Setor Wajib Massal</a>
                 <a href="{{ route('admin.loans.index') }}" @class(['on' => request()->routeIs('admin.loans.index', 'admin.loans.create', 'admin.loans.show')])>Pinjaman</a>
+                @php($tfMenunggu = \App\Models\PaymentConfirmation::where('status', 'menunggu')->count())
+                <a href="{{ route('admin.transfers.index') }}" @class(['on' => request()->routeIs('admin.transfers.*')])>Konfirmasi Transfer @if ($tfMenunggu)<span class="badge warn" style="margin-left:4px">{{ $tfMenunggu }}</span>@endif</a>
                 <a href="{{ route('admin.loans.tagihan') }}" @class(['on' => request()->routeIs('admin.loans.tagihan')])>Tagihan &amp; Pengingat</a>
                 <a href="{{ route('admin.assets.index') }}" @class(['on' => request()->routeIs('admin.assets.*')])>Inventaris</a>
                 <a href="{{ route('admin.cash.index') }}" @class(['on' => request()->routeIs('admin.cash.*')])>Kas Umum</a>

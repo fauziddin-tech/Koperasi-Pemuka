@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Installment extends Model
 {
-    protected $fillable = ['loan_id', 'angsuran_ke', 'jatuh_tempo', 'pokok', 'bunga', 'denda', 'tanggal_bayar', 'diterima_oleh'];
+    protected $fillable = ['loan_id', 'angsuran_ke', 'jatuh_tempo', 'pokok', 'bunga', 'denda', 'tanggal_bayar', 'metode', 'payment_confirmation_id', 'diterima_oleh'];
 
     protected function casts(): array
     {

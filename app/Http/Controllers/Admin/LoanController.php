@@ -131,9 +131,10 @@ class LoanController extends Controller
             'jumlah_angsuran' => ['required', 'integer', 'min:1', 'max:'.max(1, $loan->tenor)],
             'tanggal' => ['required', 'date', 'before_or_equal:today'],
             'denda' => ['nullable', 'integer', 'min:0'],
+            'metode' => ['nullable', 'in:tunai,transfer'],
         ]);
         try {
-            $dibayar = $this->service->bayar($loan, $data['jumlah_angsuran'], $data['tanggal'], $data['denda'] ?? 0, $request->user()->id);
+            $dibayar = $this->service->bayar($loan, $data['jumlah_angsuran'], $data['tanggal'], $data['denda'] ?? 0, $request->user()->id, $data['metode'] ?? 'tunai');
         } catch (InvalidArgumentException $e) {
             return back()->with('error', $e->getMessage());
         }

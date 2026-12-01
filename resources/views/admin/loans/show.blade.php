@@ -66,6 +66,7 @@
                     <div class="field"><label>Tanggal bayar</label><input type="date" name="tanggal" value="{{ today()->toDateString() }}" max="{{ today()->toDateString() }}" required></div>
                     <div class="field"><label>Denda (Rp)</label><input type="text" name="denda" value="0" data-rupiah inputmode="numeric"></div>
                 </div>
+                <div class="field"><label>Metode</label><select name="metode" style="max-width:220px"><option value="tunai">Tunai</option><option value="transfer">Transfer bank</option></select></div>
                 <button class="btn primary">Catat Pembayaran</button>
             </form>
         @else
@@ -93,7 +94,7 @@
                     <td class="num">{{ rp($i->bunga) }}</td>
                     <td class="num">{{ rp($i->jumlah()) }}</td>
                     <td class="num">{{ $i->denda ? rp($i->denda) : '' }}</td>
-                    <td>@if ($i->isLunas())<span class="badge ok">{{ tgl($i->tanggal_bayar) }}</span>@elseif ($i->isTerlambat())<span class="badge bad">Terlambat</span>@else<span class="badge">Belum</span>@endif</td>
+                    <td>@if ($i->isLunas())<span class="badge ok">{{ tgl($i->tanggal_bayar) }}</span>@if ($i->metode === 'transfer') <span class="badge info">{!! $i->payment_confirmation_id ? '<a href="'.route('admin.transfers.show', $i->payment_confirmation_id).'">transfer</a>' : 'transfer' !!}</span>@endif @elseif ($i->isTerlambat())<span class="badge bad">Terlambat</span>@else<span class="badge">Belum</span>@endif</td>
                     @if (auth()->user()->isAdmin())
                         <td class="no-print">@if ($i->isLunas() && $i->angsuran_ke === $lastPaid)
                             <form method="post" action="{{ route('admin.installments.cancel', $i) }}" data-confirm="Batalkan pembayaran angsuran ke-{{ $i->angsuran_ke }}?">@csrf<button class="btn link danger sm">Batalkan</button></form>

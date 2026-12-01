@@ -18,6 +18,14 @@
         <div class="sub">Wajib {{ tgl($periode.'-01', 'F') }}: {{ $sudahWajib }}/{{ $anggotaAktif }} sudah setor · <a href="{{ route('admin.savings.massal') }}">setor massal</a></div></div>
 </div>
 
+@php($tf = \App\Models\PaymentConfirmation::with('member')->where('status', 'menunggu')->latest('id')->get())
+@if ($tf->isNotEmpty())
+<div class="alert warn" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <span>💳 <strong>{{ $tf->count() }}</strong> konfirmasi transfer angsuran menunggu pengecekan ({{ $tf->pluck('member.nama')->take(3)->implode(', ') }}{{ $tf->count() > 3 ? ', …' : '' }}).</span>
+    <a class="btn sm primary" href="{{ route('admin.transfers.index') }}">Periksa</a>
+</div>
+@endif
+
 @if ($pengajuan->isNotEmpty())
 <div class="card">
     <h2>Pengajuan Pinjaman Menunggu ({{ $pengajuan->count() }})</h2>

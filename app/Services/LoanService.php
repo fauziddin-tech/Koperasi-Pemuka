@@ -76,13 +76,13 @@ class LoanService
      *
      * @return list<Installment>
      */
-    public function bayar(Loan $loan, int $jumlahAngsuran, string $tanggal, int $denda, int $penerima): array
+    public function bayar(Loan $loan, int $jumlahAngsuran, string $tanggal, int $denda, int $penerima, string $metode = 'tunai', ?int $konfirmasiId = null): array
     {
         if ($loan->status !== 'aktif') {
             throw new InvalidArgumentException('Pinjaman tidak dalam status berjalan.');
         }
 
-        return DB::transaction(function () use ($loan, $jumlahAngsuran, $tanggal, $denda, $penerima) {
+        return DB::transaction(function () use ($loan, $jumlahAngsuran, $tanggal, $denda, $penerima, $metode, $konfirmasiId) {
             $belum = $loan->installments()->whereNull('tanggal_bayar')->orderBy('angsuran_ke')
                 ->lockForUpdate()->limit($jumlahAngsuran)->get();
             if ($belum->isEmpty()) {
@@ -93,6 +93,8 @@ class LoanService
                 $inst->update([
                     'tanggal_bayar' => $tanggal,
                     'denda' => $idx === 0 ? $denda : 0,
+                    'metode' => $metode,
+                    'payment_confirmation_id' => $konfirmasiId,
                     'diterima_oleh' => $penerima,
                 ]);
                 $dibayar[] = $inst;
@@ -113,7 +115,10 @@ class LoanService
             if ((int) $terakhir !== $inst->angsuran_ke) {
                 throw new InvalidArgumentException('Hanya pembayaran angsuran terakhir yang bisa dibatalkan.');
             }
-            $inst->update(['tanggal_bayar' => null, 'denda' => 0, 'diterima_oleh' => null]);
+            if ($inst->payment_confirmation_id) {
+                throw new InvalidArgumentException('Angsuran ini dibayar lewat konfirmasi transfer yang sudah diterima; tidak bisa dibatalkan dari sini.');
+            }
+            $inst->update(['tanggal_bayar' => null, 'denda' => 0, 'metode' => null, 'diterima_oleh' => null]);
             if ($loan->status === 'lunas') {
                 $loan->update(['status' => 'aktif', 'tanggal_lunas' => null]);
             }
