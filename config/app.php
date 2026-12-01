@@ -65,6 +65,9 @@ return [
     |
     */
 
+    // Token rahasia untuk endpoint POST /_deploy (dipakai GitHub Actions setelah upload FTP).
+    'deploy_token' => env('DEPLOY_TOKEN'),
+
     'timezone' => env('APP_TIMEZONE', 'Asia/Jakarta'),
 
     /*

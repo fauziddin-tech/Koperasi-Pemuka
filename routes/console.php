@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Artisan;
  */
 Artisan::command('koperasi:install {--username=} {--password=} {--name=Administrator}', function () {
     if (User::where('role', 'admin')->exists()) {
+        \App\Support\Installer::markInstalled();
         $this->info('Admin sudah ada, dilewati.');
 
         return 0;
@@ -21,6 +22,7 @@ Artisan::command('koperasi:install {--username=} {--password=} {--name=Administr
         return 0;
     }
     User::create(['name' => $this->option('name'), 'username' => $username, 'role' => 'admin', 'password' => $password]);
+    \App\Support\Installer::markInstalled();
     $this->info("Admin '{$username}' dibuat. Segera login, lalu HAPUS baris ADMIN_PASSWORD dari .env.");
 
     return 0;

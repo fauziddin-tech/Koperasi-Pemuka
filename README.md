@@ -25,73 +25,67 @@ Dibangun dengan Laravel 12 (PHP 8.2+, MySQL/MariaDB) dan **tidak butuh Node.js/b
 - SHU = (bunga + admin + denda + pendapatan lain) − biaya operasional, dalam satu tahun buku.
 - Koreksi transaksi (hapus simpanan, batalkan pembayaran angsuran terakhir) hanya bisa dilakukan Admin dan tercatat di log.
 
-## Cara deploy ke cPanel lewat GitHub
-
-Alur kerjanya:
+## Cara deploy ke cPanel (GitHub Actions + FTP)
 
 ```
-push ke main ──► GitHub Actions: tes + composer install ──► branch `production` (sudah berisi vendor)
-                                                                     │
-                       cPanel » Git Version Control: Update from Remote + Deploy HEAD Commit
-                                                                     │
-                       deploy/cpanel-deploy.sh: migrate database, buat admin, cache
+push ke main ─► GitHub Actions: tes ─► composer install (tanpa paket dev) ─► branch `production`
+                                   └─► upload via FTP ke folder koperasi/ ─► POST /_deploy (migrasi database)
 ```
 
-Server cPanel **tidak perlu Composer ataupun Terminal**.
+Server **tidak perlu Composer, Terminal, maupun Node.js**.
 
-### Langkah 1 — Database (sekali saja)
-cPanel » **MySQL® Databases**:
-1. Buat database, misalnya `koperasi`. Nama lengkapnya akan menjadi `namaakun_koperasi`.
-2. Buat user dengan password yang kuat.
-3. Tambahkan user tersebut ke database dengan hak **ALL PRIVILEGES**.
+### Langkah 1: Secrets di GitHub (sekali saja)
+Buka **Settings › Secrets and variables › Actions**, lalu isi di tab **Secrets**:
 
-### Langkah 2 — Izinkan cPanel membaca repo privat (sekali saja)
-1. cPanel » **SSH Access** » *Manage SSH Keys* » **Generate a New Key**. Kosongkan passphrase, lalu klik *Authorize*.
-2. Buka *View/Download* public key (`id_rsa.pub`) dan salin isinya.
-3. GitHub » repo ini » **Settings » Deploy keys » Add deploy key**. Tempel key tadi dan biarkan *read-only*.
+| Secret | Isi |
+|---|---|
+| `FTP_SERVER` | host FTP, misalnya `mutis.iixcp.rumahweb.net` atau `ftp.pemuka.my.id` |
+| `FTP_USERNAME` | user FTP/cPanel |
+| `FTP_PASSWORD` | password FTP |
+| `DEPLOY_TOKEN` | teks acak minimal 32 karakter, misalnya dari https://1password.com/password-generator |
 
-### Langkah 3 — Clone repo di cPanel (sekali saja)
-cPanel » **Git™ Version Control** » **Create**:
-- **Clone URL:** `git@github.com:spasr1890-hub/Koperasi-Pemuka.git`
-- **Repository Path:** `koperasi`, yaitu `/home/NAMAAKUN/koperasi`. Folder ini sengaja di luar `public_html`.
-- **Repository Name:** `Koperasi Pemuka`
+Di tab **Variables** ada tiga pengaturan opsional:
+- `FTP_SERVER_DIR`: folder tujuan relatif terhadap root akun FTP. Default `koperasi/`, yang menjadi `/home/NAMAAKUN/koperasi/` bila memakai akun FTP utama cPanel.
+- `FTP_PROTOCOL`: default `ftps`. Ubah ke `ftp` jika hosting tidak mendukung FTPS.
+- `APP_URL`: default `https://koperasi.pemuka.my.id`.
 
-Setelah selesai, buka **Manage** » tab *Basic Information*, lalu ganti **Checked-Out Branch** ke **`production`**.
+### Langkah 2: Subdomain dan database di cPanel (sekali saja)
+1. **Domains › Create A New Domain**:
+   - Domain: `koperasi.pemuka.my.id`
+   - Hilangkan centang *Share document root*
+   - Document Root: **`koperasi/public`**
+   - Lalu aktifkan **Force HTTPS**.
+2. **MultiPHP Manager**: pastikan subdomain memakai PHP **8.2 atau 8.3**.
+3. **MySQL® Databases**:
+   - Buat database, misalnya `namaakun_koperasi`.
+   - Buat user, lalu tambahkan user ke database dengan **ALL PRIVILEGES**.
 
-> Branch `production` dibuat otomatis oleh GitHub Actions setelah push pertama ke `main`. Jika belum ada, buka tab **Actions** di GitHub dan jalankan workflow *Test & Build production*.
+### Langkah 3: Upload pertama
+Push ke `main`, atau buka tab **Actions** dan jalankan **Test, Build & Deploy** (*Run workflow*). Upload pertama cukup lama, sekitar 5–15 menit, karena folder `vendor` berisi ribuan file. Update berikutnya hanya mengirim file yang berubah.
 
-### Langkah 4 — Subdomain
-cPanel » **Domains** » **Create A New Domain**:
-- Domain: `koperasi.pemuka.my.id`
-- **Hilangkan centang** *Share document root*
-- Document Root: **`koperasi/public`**
+### Langkah 4: Instalasi lewat browser
+Buka **https://koperasi.pemuka.my.id/install** dan isi formulir:
+- nama koperasi
+- nama database, user database, dan password database (host biasanya `localhost`)
+- nama admin, username, dan password
+- **token deploy**: sama persis dengan secret `DEPLOY_TOKEN`
 
-Setelah itu aktifkan **Force HTTPS Redirect**, lalu pastikan sertifikat SSL sudah terbit (menu **SSL/TLS Status** » *Run AutoSSL*).
+Klik **Instal Sekarang**. Installer akan menguji koneksi database, membuat semua tabel, membuat akun admin, dan menulis file `.env`. Setelah berhasil, halaman `/install` otomatis terkunci.
 
-Pastikan juga versi PHP domain ini **8.2 atau 8.3** di **MultiPHP Manager**.
+> Jalankan instalasi segera setelah upload pertama selesai. Sebelum terinstal, halaman `/install` bisa dibuka oleh siapa saja.
 
-### Langkah 5 — Deploy pertama
-1. Di Git Version Control » **Manage** » tab **Pull or Deploy**, klik **Deploy HEAD Commit**. Deploy pertama ini akan membuat file `.env`, lalu berhenti.
-2. Buka **File Manager** » folder `koperasi`. Aktifkan *Show Hidden Files*, lalu edit `.env`:
-   ```
-   DB_DATABASE=namaakun_koperasi
-   DB_USERNAME=namaakun_koperasi
-   DB_PASSWORD=password-database
-   ADMIN_USERNAME=admin
-   ADMIN_PASSWORD=password-admin-yang-kuat
-   ```
-3. Klik **Deploy HEAD Commit** sekali lagi. Langkah ini membuat tabel database dan akun admin.
-4. Buka https://koperasi.pemuka.my.id dan login sebagai admin.
-5. **Hapus baris `ADMIN_PASSWORD`** dari `.env`.
-6. Atur nama koperasi, nominal simpanan, dan bunga di menu **Pengaturan**.
+### Update berikutnya
+Cukup push ke `main`. GitHub Actions akan menjalankan tes, mengupload perubahan, lalu memanggil `/_deploy`, yang dilindungi `DEPLOY_TOKEN`, untuk migrasi database dan cache.
 
-### Update aplikasi berikutnya
-Push ke `main` dan tunggu GitHub Actions selesai (centang hijau). Setelah itu, di cPanel » Git Version Control » Manage » **Pull or Deploy**:
-1. Klik **Update from Remote**.
-2. Klik **Deploy HEAD Commit**.
+### Alternatif: cPanel Git Version Control
+Jika ingin menarik kode dari cPanel tanpa FTP:
+1. Clone branch `production` lewat **Git™ Version Control**. Karena repo privat, perlu deploy key SSH.
+2. Jalankan **Deploy HEAD Commit**. Langkah ini menjalankan `deploy/cpanel-deploy.sh` sesuai `.cpanel.yml`.
+
+Instalasi pertama tetap dilakukan lewat `/install`.
 
 ### Backup
-Aktifkan backup harian di cPanel (menu **Backup** / **JetBackup** jika tersedia). Paling penting untuk dibackup adalah database dan file `.env`.
+Aktifkan backup harian di cPanel (**Backup** / **JetBackup**). Yang paling penting: database dan file `.env`.
 
 ## Pengembangan lokal
 
@@ -121,5 +115,7 @@ php artisan test
 - `app/Http/Controllers/Admin/*`: halaman pengurus
 - `app/Http/Controllers/Anggota/PortalController.php`: portal anggota
 - `public/css/app.css`: seluruh tampilan (tanpa build)
-- `deploy/cpanel-deploy.sh` + `.cpanel.yml`: deploy di cPanel
-- `.github/workflows/build.yml`: tes dan pembuatan branch `production`
+- `app/Http/Controllers/InstallController.php`: wizard instalasi `/install`
+- `app/Http/Controllers/DeployController.php`: endpoint pasca-deploy `/_deploy`
+- `.github/workflows/build.yml`: tes, branch `production`, upload FTP, migrasi
+- `deploy/cpanel-deploy.sh` + `.cpanel.yml`: alternatif deploy lewat cPanel Git
