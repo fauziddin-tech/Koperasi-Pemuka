@@ -42,6 +42,12 @@
         </dl>
     </div>
     <div class="card">
+        <h2>Foto Anggota</h2>
+        @include('partials.foto-upload', ['member' => $member])
+    </div>
+</div>
+<div class="grid g2">
+    <div class="card">
         <h2>Akun Portal</h2>
         @if ($member->user)
             <p>Username: <span class="secret">{{ $member->user->username }}</span>

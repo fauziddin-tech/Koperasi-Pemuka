@@ -14,7 +14,7 @@ class Member extends Model
 
     protected $fillable = [
         'user_id', 'no_anggota', 'nama', 'nik', 'blok', 'no_rumah', 'no_hp',
-        'alamat', 'tanggal_masuk', 'tanggal_keluar', 'status',
+        'alamat', 'foto_path', 'tanggal_masuk', 'tanggal_keluar', 'status',
     ];
 
     protected function casts(): array
@@ -38,6 +38,30 @@ class Member extends Model
     public function loans(): HasMany
     {
         return $this->hasMany(Loan::class);
+    }
+
+    public function fotoFullPath(): ?string
+    {
+        return $this->foto_path ? storage_path('app/private/'.$this->foto_path) : null;
+    }
+
+    public function hasFoto(): bool
+    {
+        return $this->foto_path && is_file($this->fotoFullPath());
+    }
+
+    /** URL foto untuk pengguna yang login (pengurus / anggota ybs). */
+    public function fotoUrl(): ?string
+    {
+        return $this->hasFoto() ? route('foto.show', ['member' => $this->id, 'v' => substr(md5($this->foto_path), 0, 8)]) : null;
+    }
+
+    /** Inisial untuk pengganti foto, mis. "Ahmad Fauzi" -> "AF". */
+    public function inisial(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->nama)) ?: [];
+
+        return strtoupper(mb_substr($parts[0] ?? '?', 0, 1).(count($parts) > 1 ? mb_substr(end($parts), 0, 1) : ''));
     }
 
     public function scopeAktif(Builder $q): Builder

@@ -24,6 +24,9 @@
         <p class="muted">Pemegang kartu ini sudah tidak tercatat sebagai anggota{{ $member->tanggal_keluar ? ' sejak '.tgl($member->tanggal_keluar, 'd F Y') : '' }}.</p>
     @endif
     @if ($member)
+        @if ($member->hasFoto())
+            <img src="{{ route('kartu.verifikasi.foto', request()->route('kode')) }}" alt="Foto anggota" style="width:120px;height:160px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:10px">
+        @endif
         <dl class="kv" style="text-align:left;margin-top:14px">
             <dt>Nama</dt><dd><strong>{{ $member->nama }}</strong></dd>
             <dt>No. Anggota</dt><dd>{{ $member->no_anggota }}</dd>

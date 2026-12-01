@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\Anggota;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CardController;
+use App\Http\Controllers\MemberPhotoController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -13,12 +14,18 @@ Route::middleware('guest')->group(function () {
 
 // Verifikasi kartu anggota (hasil pindai QR) — publik
 Route::get('/verifikasi/{kode}', [CardController::class, 'verify'])->name('kartu.verifikasi')->middleware('throttle:30,1');
+Route::get('/verifikasi/{kode}/foto', [MemberPhotoController::class, 'verify'])->name('kartu.verifikasi.foto')->middleware('throttle:60,1');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [AuthController::class, 'home'])->name('home');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/password', [AuthController::class, 'editPassword'])->name('password.edit');
     Route::put('/password', [AuthController::class, 'updatePassword'])->name('password.update');
+
+    // Foto anggota: pengurus untuk semua anggota, anggota hanya untuk dirinya sendiri
+    Route::get('/foto-anggota/{member}', [MemberPhotoController::class, 'show'])->name('foto.show');
+    Route::post('/foto-anggota/{member}', [MemberPhotoController::class, 'store'])->name('foto.store')->middleware('throttle:20,1');
+    Route::delete('/foto-anggota/{member}', [MemberPhotoController::class, 'destroy'])->name('foto.destroy');
 
     // ===== Pengurus (admin & bendahara) =====
     Route::prefix('admin')->name('admin.')->middleware('role:admin,bendahara')->group(function () {
