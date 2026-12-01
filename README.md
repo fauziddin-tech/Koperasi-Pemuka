@@ -7,7 +7,7 @@ Dibangun dengan Laravel 12 (PHP 8.2+, MySQL/MariaDB) dan **tidak butuh Node.js/b
 
 | Modul | Isi |
 |---|---|
-| **Anggota** | Data warga per blok & no. rumah, no. HP/WA, status aktif/keluar, akun login portal |
+| **Anggota** | Data warga per blok & no. rumah, no. HP/WA, status aktif/keluar, akun login portal; **impor dari Excel** (.xlsx/.csv) dengan pratinjau & saldo awal simpanan |
 | **Simpanan** | Pokok, wajib (per periode bulan), sukarela; setoran & penarikan; **setor wajib massal** satu bulan sekaligus |
 | **Pinjaman** | Pengajuan → persetujuan → pencairan; bunga flat per bulan; biaya admin dipotong saat cair; jadwal angsuran otomatis; pembayaran 1 atau beberapa angsuran sekaligus (pelunasan); denda; plafon & tenor maksimal |
 | **Tagihan** | Daftar angsuran terlambat & jatuh tempo, tombol **pengingat WhatsApp** (wa.me, gratis) |
