@@ -55,7 +55,7 @@ jobs:
           if gzip -t "$F" 2>/dev/null; then echo "::error::Berkas masih berupa gzip terbuka, unggahan dibatalkan."; rm -f "$F"; exit 1; fi
           # Uji buka-ulang dengan sandi yang sama agar salinan pasti bisa dipulihkan
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in "$F" | gzip -t
-          echo "Verifikasi: terenkripsi dan bisa dibuka kembali dengan BACKUP_PASSWORD.
+          echo "Verifikasi: terenkripsi dan bisa dibuka kembali dengan BACKUP_PASSWORD."
           echo "nama=${NAMA}" >> "$GITHUB_OUTPUT"
           echo "Salinan terenkripsi: $(du -h out/*.enc | cut -f1)"
 
