@@ -10,6 +10,7 @@
             <div class="field"><label>Nama Koperasi</label><input type="text" name="nama_koperasi" value="{{ old('nama_koperasi', $values['nama_koperasi']) }}" required></div>
             <div class="field"><label>No. WhatsApp Pengurus</label><input type="text" name="no_wa_koperasi" value="{{ old('no_wa_koperasi', $values['no_wa_koperasi']) }}" placeholder="08xxxxxxxxxx"><div class="hint">Ditampilkan di portal anggota untuk konfirmasi.</div></div>
         </div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" name="pendaftaran_online" value="1" @checked(old('pendaftaran_online', $values['pendaftaran_online'] ?? 1))> Buka pendaftaran anggota online di halaman depan (<a href="{{ route('daftar.create') }}" target="_blank" rel="noopener">/daftar</a>)</label>
         <div class="field" style="margin-top:12px"><label>Alamat / Sekretariat</label><input type="text" name="alamat_koperasi" value="{{ old('alamat_koperasi', $values['alamat_koperasi']) }}"><div class="hint">Juga tampil di bagian bawah kartu anggota.</div></div>
         <div class="field" style="margin-top:12px">
             <label>Logo Koperasi</label>

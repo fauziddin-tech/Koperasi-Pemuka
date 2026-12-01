@@ -26,6 +26,7 @@
         <label class="check"><input type="checkbox" name="remember" value="1"> Ingat saya di perangkat ini</label>
         <button class="btn primary" type="submit">Masuk</button>
         <small>Lupa PIN? Hubungi pengurus koperasi untuk reset PIN.</small>
+        @if (setting('pendaftaran_online'))<small>Belum jadi anggota? <a href="{{ route('daftar.create') }}">Daftar online</a></small>@endif
         <small><a href="#" id="mode-pengurus">Masuk sebagai pengurus (username &amp; password) →</a></small>
     </form>
 </div>

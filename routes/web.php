@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\MemberPhotoController;
+use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\SlipController;
 use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,12 @@ Route::middleware('guest')->group(function () {
 Route::get('/verifikasi/{kode}', [CardController::class, 'verify'])->name('kartu.verifikasi')->middleware('throttle:30,1');
 Route::get('/verifikasi-slip/{kode}', [SlipController::class, 'verifikasi'])->name('slip.verifikasi')->middleware('throttle:30,1');
 Route::get('/verifikasi/{kode}/foto', [MemberPhotoController::class, 'verify'])->name('kartu.verifikasi.foto')->middleware('throttle:60,1');
+
+// Pendaftaran anggota online (publik)
+Route::get('/daftar', [RegistrationController::class, 'create'])->name('daftar.create');
+Route::post('/daftar', [RegistrationController::class, 'store'])->name('daftar.store')->middleware('throttle:5,10');
+Route::get('/daftar/selesai', [RegistrationController::class, 'selesai'])->name('daftar.selesai');
+Route::get('/daftar/status', [RegistrationController::class, 'status'])->name('daftar.status')->middleware('throttle:20,1');
 
 // Halaman depan publik; pengguna yang sudah login langsung diarahkan ke berandanya
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -53,6 +60,11 @@ Route::middleware('auth')->group(function () {
             ->parameters(['anggota' => 'member'])->except('destroy')->names('members');
         Route::post('anggota/{member}/akun', [Admin\MemberController::class, 'akun'])->name('members.akun');
         Route::post('anggota/{member}/keluar', [Admin\MemberController::class, 'keluar'])->name('members.keluar');
+
+        Route::get('pendaftaran', [Admin\RegistrationController::class, 'index'])->name('registrations.index');
+        Route::get('pendaftaran/{registration}', [Admin\RegistrationController::class, 'show'])->name('registrations.show');
+        Route::post('pendaftaran/{registration}/terima', [Admin\RegistrationController::class, 'approve'])->name('registrations.approve');
+        Route::post('pendaftaran/{registration}/tolak', [Admin\RegistrationController::class, 'reject'])->name('registrations.reject');
 
         Route::get('simpanan', [Admin\SavingController::class, 'index'])->name('savings.index');
         Route::get('simpanan/baru', [Admin\SavingController::class, 'create'])->name('savings.create');

@@ -27,6 +27,7 @@ class Setting extends Model
         'biaya_admin_persen' => 1,
         'maks_tenor' => 24,
         'maks_pinjaman' => 10000000,
+        'pendaftaran_online' => 1,
         'shu_jasa_modal' => 25,
         'shu_jasa_usaha' => 25,
         'shu_cadangan' => 30,

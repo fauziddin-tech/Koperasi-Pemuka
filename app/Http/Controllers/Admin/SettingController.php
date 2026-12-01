@@ -29,6 +29,7 @@ class SettingController extends Controller
             'nama_koperasi' => ['required', 'string', 'max:150'],
             'alamat_koperasi' => ['nullable', 'string', 'max:255'],
             'no_wa_koperasi' => ['nullable', 'string', 'max:20'],
+            'pendaftaran_online' => ['nullable', 'boolean'],
             'simpanan_pokok' => ['required', 'integer', 'min:0'],
             'simpanan_wajib' => ['required', 'integer', 'min:0'],
             'bunga_pinjaman' => ['required', 'numeric', 'min:0', 'max:10'],
@@ -81,6 +82,7 @@ class SettingController extends Controller
             $data['ttd'] = '';
         }
 
+        $data['pendaftaran_online'] = $request->boolean('pendaftaran_online') ? 1 : 0;
         Setting::put($data);
         ActivityLog::catat('pengaturan', 'Pengaturan koperasi diubah');
 
