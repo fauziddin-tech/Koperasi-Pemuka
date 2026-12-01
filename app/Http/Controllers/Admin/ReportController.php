@@ -69,10 +69,10 @@ class ReportController extends Controller
             fwrite($out, "\xEF\xBB\xBF"); // BOM agar Excel membaca UTF-8
             fputcsv($out, ['No Anggota', 'Nama', 'Blok', 'No Rumah', 'No HP', 'Status', 'Simpanan Pokok', 'Simpanan Wajib', 'Simpanan Sukarela', 'Total Simpanan', 'Sisa Pokok Pinjaman'], ';');
             foreach ($rows as $r) {
-                fputcsv($out, [
+                fputcsv($out, array_map([self::class, 'selCsv'], [
                     $r['member']->no_anggota, $r['member']->nama, $r['member']->blok, $r['member']->no_rumah, $r['member']->no_hp,
                     $r['member']->status, $r['saldo']['pokok'], $r['saldo']['wajib'], $r['saldo']['sukarela'], $r['saldo']['total'], $r['sisa_pinjaman'],
-                ], ';');
+                ]), ';');
             }
             fclose($out);
         }, $file, ['Content-Type' => 'text/csv; charset=UTF-8']);
@@ -96,5 +96,14 @@ class ReportController extends Controller
 
             return ['member' => $m, 'saldo' => $s, 'sisa_pinjaman' => (int) ($sisa[$m->id] ?? 0)];
         })->all();
+    }
+
+    /**
+     * Cegah formula injection: teks yang diawali = + - @ (atau tab/CR) dijalankan Excel sebagai rumus.
+     * Nama anggota bisa berasal dari formulir pendaftaran publik, jadi diberi awalan petik.
+     */
+    public static function selCsv(mixed $v): mixed
+    {
+        return is_string($v) && $v !== '' && str_contains("=+-@\t\r", $v[0]) ? "'".$v : $v;
     }
 }

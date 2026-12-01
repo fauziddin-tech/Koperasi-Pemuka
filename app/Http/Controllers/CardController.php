@@ -32,7 +32,7 @@ class CardController extends Controller
 
         return view('kartu.print', [
             'cards' => $this->cards($members),
-            'back' => url()->previous() !== url()->current() ? url()->previous() : route('admin.members.index'),
+            'back' => route('admin.members.index'),
         ]);
     }
 

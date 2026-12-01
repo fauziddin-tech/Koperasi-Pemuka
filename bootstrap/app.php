@@ -21,13 +21,15 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['role' => EnsureRole::class]);
+        $middleware->alias(['role' => EnsureRole::class, 'active' => \App\Http\Middleware\EnsureActive::class]);
         $middleware->prepend(RedirectIfNotInstalled::class);
         $middleware->web(append: [SecurityHeaders::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('home'));
-        // cPanel / proxy hosting: percayai header X-Forwarded-* agar HTTPS terdeteksi benar.
-        $middleware->trustProxies(at: '*');
+        // Hanya percayai header X-Forwarded-* dari proxy lokal/jaringan privat (mis. reverse proxy di server yang sama).
+        // JANGAN pakai '*': pengunjung bisa memalsukan IP lewat X-Forwarded-For dan lolos dari batas percobaan login.
+        // Bila kelak memakai Cloudflare, tambahkan rentang IP Cloudflare di sini.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', 'fc00::/7']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -14,20 +14,12 @@ class RegistrationService
 {
     public function __construct(private MemberAccountService $akun) {}
 
-    /** Alasan pengajuan tidak bisa dikirim (No. HP sudah anggota / masih menunggu), atau null. */
-    public function cekDuplikat(string $noHp, ?string $nik): ?string
+    /** Pengajuan lain yang masih menunggu dengan No. HP / NIK yang sama (untuk peringatan di sisi pengurus). */
+    public function pengajuanSerupa(Registration $r)
     {
-        $sudahAnggota = Member::where('status', 'aktif')->get(['no_hp', 'nik'])->contains(
-            fn (Member $m) => MemberAccountService::canonicalPhone($m->no_hp) === $noHp || ($nik && $m->nik === $nik)
-        );
-        if ($sudahAnggota) {
-            return 'No. HP atau NIK ini sudah terdaftar sebagai anggota aktif. Silakan masuk ke portal, atau hubungi pengurus bila lupa PIN.';
-        }
-        if (Registration::where('status', 'menunggu')->where(fn ($q) => $q->where('no_hp', $noHp)->when($nik, fn ($w) => $w->orWhere('nik', $nik)))->exists()) {
-            return 'Sudah ada pengajuan pendaftaran dengan No. HP / NIK ini yang sedang menunggu diproses pengurus.';
-        }
-
-        return null;
+        return Registration::where('id', '!=', $r->id)->where('status', 'menunggu')
+            ->where(fn ($q) => $q->where('no_hp', $r->no_hp)->when($r->nik, fn ($w) => $w->orWhere('nik', $r->nik)))
+            ->latest('id')->limit(5)->get();
     }
 
     /**

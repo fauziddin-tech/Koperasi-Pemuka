@@ -5,9 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Registration;
 use App\Models\Setting;
 use App\Services\MemberAccountService;
-use App\Services\RegistrationService;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 
 /** Halaman publik pengajuan pendaftaran anggota dan cek status. */
 class RegistrationController extends Controller
@@ -17,7 +15,7 @@ class RegistrationController extends Controller
         return view('daftar.form', ['buka' => $this->buka()]);
     }
 
-    public function store(Request $request, RegistrationService $svc)
+    public function store(Request $request)
     {
         abort_unless($this->buka(), 403, 'Pendaftaran online sedang ditutup.');
 
@@ -48,10 +46,9 @@ class RegistrationController extends Controller
             'setuju.accepted' => 'Centang persetujuan untuk melanjutkan.',
         ]);
 
+        // Sengaja TIDAK memberi tahu pengirim bila No. HP / NIK sudah terdaftar: itu akan membocorkan
+        // siapa saja anggota koperasi kepada publik. Data ganda ditandai untuk pengurus di halaman pemeriksaan.
         $hp = MemberAccountService::canonicalPhone($data['no_hp']);
-        if ($alasan = $svc->cekDuplikat($hp, $data['nik'] ?? null)) {
-            throw ValidationException::withMessages(['no_hp' => $alasan]);
-        }
 
         $r = Registration::create([
             'kode' => Registration::kodeBaru(),

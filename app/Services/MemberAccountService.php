@@ -82,6 +82,8 @@ class MemberAccountService
             $m->setRelation('user', $user);
         }
 
+        \App\Support\LoginGuard::bukaKunci($user);
+
         return $pin;
     }
 
