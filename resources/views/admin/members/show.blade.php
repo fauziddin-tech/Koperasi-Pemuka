@@ -17,7 +17,10 @@
 @if (session('bukti_saving') && ($s = $member->savings()->find(session('bukti_saving'))))
     @php($pesan = "Bukti {$s->jenisLabel()}\n".setting('nama_koperasi')."\n\nNama: {$member->nama} ({$member->no_anggota})\nTanggal: ".tgl($s->tanggal, 'd F Y')."\nJenis: ".($s->tipe === 'setor' ? 'Setoran' : 'Penarikan')." {$s->jenisLabel()}".($s->periode ? " periode {$s->periode}" : '')."\nJumlah: ".rp($s->jumlah)."\nSaldo {$s->jenisLabel()}: ".rp($saldo[$s->jenis])."\nTotal simpanan: ".rp($saldo['total'])."\n\nTerima kasih.")
     @if ($link = wa_link($member->no_hp, $pesan))
-        <div class="alert success">Kirim bukti transaksi ke anggota: <a class="btn sm wa" href="{{ $link }}" target="_blank" rel="noopener">Kirim via WhatsApp</a></div>
+        <div class="alert success">Kirim bukti transaksi ke anggota: <a class="btn sm wa" href="{{ $link }}" target="_blank" rel="noopener">Kirim via WhatsApp</a>
+            <a class="btn sm" href="{{ route('slip.simpanan', [$s, 'print' => 1]) }}" target="_blank" rel="noopener">🧾 Cetak slip</a></div>
+    @else
+        <div class="alert success">Transaksi tersimpan. <a class="btn sm" href="{{ route('slip.simpanan', [$s, 'print' => 1]) }}" target="_blank" rel="noopener">🧾 Cetak slip</a></div>
     @endif
 @endif
 
