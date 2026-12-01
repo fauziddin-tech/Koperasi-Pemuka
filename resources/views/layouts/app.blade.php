@@ -23,6 +23,7 @@
                 <a href="{{ route('admin.savings.massal') }}" @class(['on' => request()->routeIs('admin.savings.massal')])>Setor Wajib Massal</a>
                 <a href="{{ route('admin.loans.index') }}" @class(['on' => request()->routeIs('admin.loans.index', 'admin.loans.create', 'admin.loans.show')])>Pinjaman</a>
                 <a href="{{ route('admin.loans.tagihan') }}" @class(['on' => request()->routeIs('admin.loans.tagihan')])>Tagihan &amp; Pengingat</a>
+                <a href="{{ route('admin.assets.index') }}" @class(['on' => request()->routeIs('admin.assets.*')])>Inventaris</a>
                 <a href="{{ route('admin.cash.index') }}" @class(['on' => request()->routeIs('admin.cash.*')])>Kas Umum</a>
                 <div class="sep">Laporan</div>
                 <a href="{{ route('admin.reports.bulanan') }}" @class(['on' => request()->routeIs('admin.reports.bulanan')])>Laporan Bulanan</a>

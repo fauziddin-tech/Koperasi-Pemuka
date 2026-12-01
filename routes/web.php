@@ -61,6 +61,15 @@ Route::middleware('auth')->group(function () {
         Route::post('angsuran/{installment}/batal', [Admin\LoanController::class, 'cancelPayment'])->name('installments.cancel')->middleware('role:admin');
         Route::get('tagihan', [Admin\LoanController::class, 'tagihan'])->name('loans.tagihan');
 
+        Route::get('inventaris', [Admin\AssetController::class, 'index'])->name('assets.index');
+        Route::get('inventaris/baru', [Admin\AssetController::class, 'create'])->name('assets.create');
+        Route::post('inventaris', [Admin\AssetController::class, 'store'])->name('assets.store');
+        Route::get('inventaris/{asset}', [Admin\AssetController::class, 'show'])->name('assets.show');
+        Route::get('inventaris/{asset}/ubah', [Admin\AssetController::class, 'edit'])->name('assets.edit');
+        Route::put('inventaris/{asset}', [Admin\AssetController::class, 'update'])->name('assets.update');
+        Route::post('inventaris/{asset}/lepas', [Admin\AssetController::class, 'dispose'])->name('assets.dispose');
+        Route::delete('inventaris/{asset}', [Admin\AssetController::class, 'destroy'])->name('assets.destroy')->middleware('role:admin');
+
         Route::get('kas', [Admin\CashController::class, 'index'])->name('cash.index');
         Route::post('kas', [Admin\CashController::class, 'store'])->name('cash.store');
         Route::delete('kas/{cashEntry}', [Admin\CashController::class, 'destroy'])->name('cash.destroy')->middleware('role:admin');

@@ -72,23 +72,25 @@ class RatService
         $kum = $this->finance->rekap(null, $tgl);
         $kas = $kum['netto'];
         $piutang = $this->piutangPada($tgl);
+        $aset = $this->finance->asetPada($tgl);
 
         $simpanan = [];
         foreach (array_keys(Saving::JENIS) as $j) {
             $simpanan[$j] = $kum['setor'][$j] - $kum['tarik'][$j];
         }
         $lain = $kum['kas_lain'];
-        $modalHibah = $lain['modal'] ?? 0;
+        $modalHibah = ($lain['modal'] ?? 0) + $aset['hibah'];
         $lainLain = ($lain['lainnya_masuk'] ?? 0) - ($lain['lainnya_keluar'] ?? 0);
         $shuDibagikan = $lain['pembagian_shu'] ?? 0;
         $akumulasi = ($kum['pendapatan'] - $kum['biaya']) - $shuTahunBerjalan - $shuDibagikan;
 
-        $aktiva = $kas + $piutang;
+        $aktiva = $kas + $piutang + $aset['nilai_buku'];
         $pasiva = array_sum($simpanan) + $modalHibah + $lainLain + $akumulasi + $shuTahunBerjalan;
 
         return [
             'kas' => $kas,
             'piutang' => $piutang,
+            'aset' => $aset,
             'total_aktiva' => $aktiva,
             'simpanan' => $simpanan,
             'modal_hibah' => $modalHibah,
@@ -116,6 +118,10 @@ class RatService
         $pendapatanLain = $r['kas_lain']['pendapatan_lain'] ?? 0;
 
         return [
+            'penyusutan' => $r['aset']['penyusutan'],
+            'laba_aset' => $r['aset']['laba'],
+            'rugi_aset' => $r['aset']['rugi'],
+            'biaya_operasional' => $r['kas_lain']['biaya_operasional'] ?? 0,
             'bunga' => $r['angsuran_bunga'],
             'admin' => $r['admin'],
             'denda' => $r['denda'],

@@ -10,7 +10,7 @@
             <dt>Biaya admin</dt><dd>{{ rp($estimasi['admin']) }}</dd>
             <dt>Denda</dt><dd>{{ rp($estimasi['denda']) }}</dd>
             <dt>Pendapatan lain</dt><dd>{{ rp($estimasi['kas_lain']['pendapatan_lain'] ?? 0) }}</dd>
-            <dt>Biaya operasional</dt><dd>− {{ rp($estimasi['biaya']) }}</dd>
+            <dt>Biaya operasional{{ $estimasi['aset']['penyusutan'] ? ' & penyusutan' : '' }}</dt><dd>− {{ rp($estimasi['biaya']) }}</dd>
             <dt><strong>Estimasi SHU</strong></dt><dd><strong>{{ rp($estimasi['pendapatan'] - $estimasi['biaya']) }}</strong></dd>
         </dl>
     </div>
