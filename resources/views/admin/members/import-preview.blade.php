@@ -9,8 +9,8 @@
     <div class="stat brand"><div class="label">Siap diimpor</div><div class="value">{{ $valid }}</div></div>
     <div class="stat"><div class="label">Bermasalah (dilewati)</div><div class="value" style="color:{{ $invalid ? 'var(--danger)' : 'inherit' }}">{{ $invalid }}</div></div>
     <div class="stat"><div class="label">Opsi</div><div class="sub" style="font-size:13px;margin-top:6px">
-        {{ $data['buat_akun'] ? '✔ Buat akun portal' : '✘ Tanpa akun portal' }}<br>
-        {{ $data['pokok_default'] ? '✔ Pokok kosong = '.rp($pokok) : '✘ Pokok kosong tidak dicatat' }}</div></div>
+        {{ $data['buat_akun'] ? 'Akun portal: dibuat' : 'Akun portal: tidak dibuat' }}<br>
+        {{ $data['pokok_default'] ? 'Pokok kosong diisi '.rp($pokok) : 'Pokok kosong tidak dicatat' }}</div></div>
 </div>
 @if ($invalid)
     <div class="alert warn">Baris bermasalah <strong>tidak akan diimpor</strong>. Perbaiki di Excel lalu upload ulang, atau lanjutkan untuk mengimpor baris yang valid saja.</div>

@@ -8,7 +8,7 @@
 <div class="grid g2">
     <div class="card">
         <h2>1. Unduh &amp; isi template</h2>
-        <p><a class="btn primary" href="{{ route('admin.members.import.template') }}">⬇ Unduh Template Excel</a></p>
+        <p><a class="btn primary" href="{{ route('admin.members.import.template') }}"><x-icon name="download" /> Unduh Template Excel</a></p>
         <ul class="muted" style="padding-left:18px;margin:0">
             <li>Satu baris = satu anggota. Hapus 2 baris contoh sebelum upload.</li>
             <li>Hanya kolom <strong>Nama</strong> yang wajib. Kolom lain boleh kosong.</li>

@@ -52,7 +52,7 @@
             <label class="check"><input type="checkbox" name="bayar_pokok" value="1" @checked(old('bayar_pokok', true)) data-toggle-kas> Simpanan pokok {{ rp($pokok) }} sudah dibayar, catat sekarang</label>
             <div id="kas-pokok">@include('partials.kas-select', ['name' => 'kas_account_id', 'label' => 'Simpanan pokok diterima di'])</div>
             <label class="check"><input type="checkbox" name="buat_akun" value="1" @checked(old('buat_akun', true))> Buatkan akun portal (login No. HP + PIN)</label>
-            <div><button class="btn primary">✔ Terima</button></div>
+            <div><button class="btn primary"><x-icon name="check" /> Terima</button></div>
         </form>
         <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
         <form method="post" action="{{ route('admin.registrations.reject', $r) }}" class="stack" data-confirm="Tolak pendaftaran ini?">

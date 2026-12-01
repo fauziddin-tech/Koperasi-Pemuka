@@ -133,7 +133,7 @@ class ReminderService
                 'respons' => $kirim['respons'],
             ]);
             $kirim['ok'] ? $hasil['terkirim']++ : $hasil['gagal']++;
-            $hasil['detail'][] = ($kirim['ok'] ? '✔ ' : '✘ ')."{$member->nama} ({$jenis})";
+            $hasil['detail'][] = ($kirim['ok'] ? 'Terkirim: ' : 'Gagal: ')."{$member->nama} ({$jenis})";
         }
     }
 
@@ -192,7 +192,7 @@ class ReminderService
                 'respons' => $kirim['respons'],
             ]);
             $kirim['ok'] ? $hasil['terkirim']++ : $hasil['gagal']++;
-            $hasil['detail'][] = ($kirim['ok'] ? '✔ ' : '✘ ')."{$m->nama} ({$jenis})";
+            $hasil['detail'][] = ($kirim['ok'] ? 'Terkirim: ' : 'Gagal: ')."{$m->nama} ({$jenis})";
         }
     }
 

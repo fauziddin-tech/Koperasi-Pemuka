@@ -25,8 +25,8 @@
     <aside class="panel">
         <h2>Setelah diterima</h2>
         <ol class="side-list">
-            <li><b>✓</b><span>Anda mendapat No. Anggota dan kartu anggota ber-QR.</span></li>
-            <li><b>✓</b><span>Login portal dengan No. HP + PIN untuk cek saldo dan ajukan pinjaman.</span></li>
+            <li><b><x-icon name="check" /></b><span>Anda mendapat No. Anggota dan kartu anggota ber-QR.</span></li>
+            <li><b><x-icon name="check" /></b><span>Login portal dengan No. HP + PIN untuk cek saldo dan ajukan pinjaman.</span></li>
         </ol>
     </aside>
 </div>

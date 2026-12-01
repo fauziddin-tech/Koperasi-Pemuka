@@ -3,24 +3,40 @@
 @section('content')
 <div class="page-head">
     <div><h1>Cadangan &amp; Cek Sistem</h1><small>Cadangan database harian dan pemeriksaan kesehatan &amp; keamanan server.</small></div>
-    <form method="post" action="{{ route('admin.system.backup') }}">@csrf<button class="btn primary">💾 Buat Cadangan Sekarang</button></form>
+    <form method="post" action="{{ route('admin.system.backup') }}">@csrf<button class="btn primary"><x-icon name="database" /> Buat Cadangan Sekarang</button></form>
 </div>
 
-<div class="grid g3" style="margin-bottom:16px">
-    <div class="stat"><div class="label">✅ Aman</div><div class="value" style="color:var(--brand)">{{ $ringkas['ok'] }}</div></div>
-    <div class="stat"><div class="label">⚠️ Perlu perhatian</div><div class="value" style="color:var(--warn)">{{ $ringkas['warn'] }}</div></div>
-    <div class="stat"><div class="label">❌ Masalah</div><div class="value" style="color:var(--danger)">{{ $ringkas['bad'] }}</div></div>
+@php($total = max(1, $ringkas['ok'] + $ringkas['warn'] + $ringkas['bad']))
+@php($skor = (int) round(($ringkas['ok'] + $ringkas['warn'] * 0.5) / $total * 100))
+<div class="card health">
+    <div class="health-head">
+        <div>
+            <div class="health-label">Skor kesehatan sistem</div>
+            <div class="health-score {{ $ringkas['bad'] ? 'bad' : ($ringkas['warn'] ? 'warn' : 'ok') }}">{{ $skor }}<span>/100</span></div>
+        </div>
+        <div class="health-legend">
+            <span><i class="lg ok"></i>{{ $ringkas['ok'] }} aman</span>
+            <span><i class="lg warn"></i>{{ $ringkas['warn'] }} perlu perhatian</span>
+            <span><i class="lg bad"></i>{{ $ringkas['bad'] }} masalah</span>
+        </div>
+    </div>
+    <div class="hbar" role="img" aria-label="{{ $ringkas['ok'] }} aman, {{ $ringkas['warn'] }} perlu perhatian, {{ $ringkas['bad'] }} masalah dari {{ $total }} pemeriksaan">
+        @foreach (['ok', 'warn', 'bad'] as $st)@if ($ringkas[$st])<i class="{{ $st }}" style="width:{{ round($ringkas[$st] / $total * 100, 2) }}%"></i>@endif @endforeach
+    </div>
+    <div class="health-foot muted">{{ $total }} pemeriksaan · diperiksa {{ now()->format('d/m/Y H:i') }} · <a href="{{ route('admin.system.index') }}"><x-icon name="refresh" /> Periksa ulang</a></div>
 </div>
 
 <div class="grid g2">
     <div>
         @foreach ($cek as $grup => $items)
+        @php($g = \App\Services\SystemCheckService::ringkas($items->all()))
         <div class="card">
-            <h2>{{ $grup }}</h2>
+            <div class="grp-head"><h2>{{ $grup }}</h2><span class="muted">{{ $g['ok'] }}/{{ $items->count() }} aman</span></div>
+            <div class="hbar sm">@foreach (['ok', 'warn', 'bad'] as $st)@if ($g[$st])<i class="{{ $st }}" style="width:{{ round($g[$st] / $items->count() * 100, 2) }}%"></i>@endif @endforeach</div>
             <div class="table-wrap"><table>
                 <tbody>@foreach ($items as $c)
                     <tr>
-                        <td style="width:28px">{{ ['ok' => '✅', 'warn' => '⚠️', 'bad' => '❌'][$c['status']] }}</td>
+                        <td style="width:28px" class="st-{{ $c['status'] }}"><x-icon :name="['ok' => 'check-circle', 'warn' => 'alert', 'bad' => 'x-circle'][$c['status']]" size="18" /><span class="sr-only">{{ ['ok' => 'Aman', 'warn' => 'Perhatian', 'bad' => 'Masalah'][$c['status']] }}</span></td>
                         <td><strong>{{ $c['nama'] }}</strong><br><small class="muted">{{ $c['detail'] }}</small></td>
                     </tr>
                 @endforeach</tbody>

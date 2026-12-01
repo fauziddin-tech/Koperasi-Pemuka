@@ -1,7 +1,7 @@
 @include('install._head')
 <body class="auth">
 <div class="card">
-    <div class="brand"><span class="logo">🤝</span><span>Instalasi Aplikasi Koperasi<small>Isi sekali saja. Setelah berhasil, halaman ini otomatis terkunci.</small></span></div>
+    <div class="brand"><span class="logo logo-mono">K</span><span>Instalasi Aplikasi Koperasi<small>Isi sekali saja. Setelah berhasil, halaman ini otomatis terkunci.</small></span></div>
     @if ($errors->any())
         <div class="alert error"><strong>Periksa kembali:</strong><ul>@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
     @endif

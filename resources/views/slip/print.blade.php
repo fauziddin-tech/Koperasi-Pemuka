@@ -59,7 +59,7 @@
         <a href="{{ request()->fullUrlWithQuery(['ukuran' => $k, 'print' => null]) }}" @class(['on' => $ukuran === $k])>{{ $v }}</a>
     @endforeach
     <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('home') }}">Kembali</a>
-    <button class="primary" data-print>🖨 Cetak</button>
+    <button class="primary" data-print>Cetak</button>
 </div>
 
 @if ($ukuran === 'a5')

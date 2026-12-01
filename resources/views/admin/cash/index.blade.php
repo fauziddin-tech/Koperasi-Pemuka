@@ -11,7 +11,7 @@
         <form method="post" action="{{ route('admin.cash.store') }}" class="stack">
             @csrf
             <div class="field"><label>Kategori</label><select name="kategori" required>
-                @foreach ($kategori as $k => [$tipe, $label])<option value="{{ $k }}" @selected(old('kategori') === $k)>{{ $tipe === 'masuk' ? '⬆' : '⬇' }} {{ $label }}</option>@endforeach
+                @foreach ($kategori as $k => [$tipe, $label])<option value="{{ $k }}" @selected(old('kategori') === $k)>{{ $tipe === 'masuk' ? 'Masuk' : 'Keluar' }} · {{ $label }}</option>@endforeach
             </select></div>
             <div class="grid g2">
                 <div class="field"><label>Jumlah (Rp)</label><input type="text" name="jumlah" value="{{ old('jumlah') }}" data-rupiah inputmode="numeric" required></div>

@@ -17,7 +17,7 @@
         if (t && t.hasAttribute('data-print')) { e.preventDefault(); window.print(); return; }
         if (t && t.hasAttribute('data-copy')) {
             if (navigator.clipboard) navigator.clipboard.writeText(t.getAttribute('data-copy'));
-            t.textContent = 'Tersalin ✔'; return;
+            t.textContent = 'Tersalin'; return;
         }
         if (t && t.hasAttribute('data-toggle-side') && side) { side.classList.toggle('open'); return; }
         if (side && side.classList.contains('open') && !side.contains(e.target)) side.classList.remove('open');

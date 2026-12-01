@@ -40,8 +40,8 @@ class LogoTest extends TestCase
         $admin = User::create(['name' => 'Admin', 'username' => 'admin', 'role' => 'admin', 'password' => 'password123']);
         $m = Member::create(['no_anggota' => 'KP-0001', 'nama' => 'Andi', 'tanggal_masuk' => '2025-01-01', 'status' => 'aktif']);
 
-        // belum ada logo: ikon default
-        $this->actingAs($admin)->get(route('admin.cards.print', ['ids' => [$m->id]]))->assertSee('🤝')->assertDontSee('data:image/png');
+        // belum ada logo: monogram inisial koperasi ("Koperasi ... Pemuka" -> KP)
+        $this->actingAs($admin)->get(route('admin.cards.print', ['ids' => [$m->id]]))->assertSee('k-logo')->assertSee('>KP<', false)->assertDontSee('data:image/png');
 
         // logo besar (~400 KB) tersimpan utuh (kolom LONGTEXT)
         $this->actingAs($admin)->put(route('admin.settings.update'), $this->settings(['logo' => $this->png(400 * 1024)]))

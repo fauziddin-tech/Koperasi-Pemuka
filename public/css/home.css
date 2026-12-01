@@ -116,7 +116,7 @@ input[type=range] { width: 100%; accent-color: var(--green); height: 6px; }
 /* Fitur */
 .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .feat { display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
-.feat .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--mint); display: grid; place-items: center; font-size: 21px; flex: none; }
+.feat .ic-box { width: 44px; height: 44px; border-radius: 12px; background: var(--mint); display: grid; place-items: center; font-size: 21px; flex: none; }
 .feat h3 { font-size: 17px; margin-bottom: 4px; }
 .feat p { font-size: 14.5px; color: var(--muted); }
 
@@ -199,3 +199,10 @@ footer a:hover { text-decoration: underline; }
 .btn-line { border-color: var(--line); color: var(--ink); background: #fff; }
 @media (max-width: 860px) { .pub-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .fgrid { grid-template-columns: 1fr; } .panel { padding: 22px; border-radius: 20px; } .pub-head { padding: 40px 0 110px; } }
+
+/* Ikon SVG & monogram logo */
+.ic { flex: none; vertical-align: -0.17em; }
+.logo-mono { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--dark2); font-size: 15px !important; letter-spacing: .02em; }
+.feat .ic-box { color: var(--green); }
+.float .dot { color: var(--green); }
+.side-list b .ic { width: 15px; height: 15px; }

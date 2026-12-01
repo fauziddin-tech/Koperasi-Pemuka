@@ -5,7 +5,7 @@
     <div><h1>Buku Kas: {{ $akun->label() }}</h1><small>{{ tgl($awal, 'F Y') }}{{ $akun->atas_nama ? ' · a.n. '.$akun->atas_nama : '' }}</small></div>
     <div class="actions no-print">
         <form method="get" class="actions" style="margin:0"><input type="month" name="bulan" value="{{ $bulan }}"><button class="btn">Tampilkan</button></form>
-        <button class="btn" data-print>🖨 Cetak</button>
+        <button class="btn" data-print><x-icon name="printer" /> Cetak</button>
         <a class="btn" href="{{ route('admin.kas.index') }}">Kembali</a>
     </div>
 </div>
