@@ -2,7 +2,7 @@
 @section('title', 'Pengaturan')
 @section('content')
 <div class="page-head"><h1>Pengaturan Koperasi</h1></div>
-<form method="post" action="{{ route('admin.settings.update') }}" class="stack">
+<form method="post" action="{{ route('admin.settings.update') }}" class="stack" enctype="multipart/form-data">
     @csrf @method('put')
     <div class="card">
         <h2>Identitas</h2>
@@ -10,7 +10,20 @@
             <div class="field"><label>Nama Koperasi</label><input type="text" name="nama_koperasi" value="{{ old('nama_koperasi', $values['nama_koperasi']) }}" required></div>
             <div class="field"><label>No. WhatsApp Pengurus</label><input type="text" name="no_wa_koperasi" value="{{ old('no_wa_koperasi', $values['no_wa_koperasi']) }}" placeholder="08xxxxxxxxxx"><div class="hint">Ditampilkan di portal anggota untuk konfirmasi.</div></div>
         </div>
-        <div class="field" style="margin-top:12px"><label>Alamat / Sekretariat</label><input type="text" name="alamat_koperasi" value="{{ old('alamat_koperasi', $values['alamat_koperasi']) }}"></div>
+        <div class="field" style="margin-top:12px"><label>Alamat / Sekretariat</label><input type="text" name="alamat_koperasi" value="{{ old('alamat_koperasi', $values['alamat_koperasi']) }}"><div class="hint">Juga tampil di bagian bawah kartu anggota.</div></div>
+        <div class="field" style="margin-top:12px">
+            <label>Logo Koperasi</label>
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+                <div style="width:72px;height:72px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;background:#fff;padding:6px;flex:none">
+                    @if ($logo = logo_url())<img id="logo-preview" src="{{ $logo }}" alt="Logo" style="max-width:100%;max-height:100%;object-fit:contain">@else<img id="logo-preview" alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:none"><span id="logo-empty" style="font-size:30px">🤝</span>@endif
+                </div>
+                <div style="flex:1;min-width:220px">
+                    <input type="file" name="logo" id="logo-input" accept="image/png,image/jpeg,image/webp">
+                    <div class="hint">PNG / JPG / WEBP, maks. 512 KB. Sebaiknya persegi dengan latar putih atau transparan. Tampil di kartu anggota, menu, halaman login, dan ikon tab browser.</div>
+                    @if (logo_url())<label class="check" style="margin-top:6px"><input type="checkbox" name="hapus_logo" value="1"> Hapus logo (kembali ke ikon 🤝)</label>@endif
+                </div>
+            </div>
+        </div>
     </div>
     <div class="card">
         <h2>Simpanan</h2>
@@ -41,4 +54,14 @@
     </div>
     <div><button class="btn primary">Simpan Pengaturan</button></div>
 </form>
+@push('scripts')
+<script>
+document.getElementById('logo-input').addEventListener('change', function (e) {
+    var f = e.target.files[0], img = document.getElementById('logo-preview'), empty = document.getElementById('logo-empty');
+    if (!f) return;
+    if (f.size > 512 * 1024) { alert('Ukuran logo maksimal 512 KB.'); e.target.value = ''; return; }
+    img.src = URL.createObjectURL(f); img.style.display = ''; if (empty) empty.style.display = 'none';
+});
+</script>
+@endpush
 @endsection

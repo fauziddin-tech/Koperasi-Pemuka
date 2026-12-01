@@ -39,10 +39,22 @@ class SettingController extends Controller
             'shu_jasa_usaha' => ['required', 'numeric', 'min:0', 'max:100'],
             'shu_cadangan' => ['required', 'numeric', 'min:0', 'max:100'],
             'shu_lainnya' => ['required', 'numeric', 'min:0', 'max:100'],
-        ]);
+            'logo' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp', 'max:512'],
+        ], ['logo.mimes' => 'Logo harus berupa gambar PNG, JPG, atau WEBP.', 'logo.max' => 'Ukuran logo maksimal 512 KB.']);
         $totalShu = $data['shu_jasa_modal'] + $data['shu_jasa_usaha'] + $data['shu_cadangan'] + $data['shu_lainnya'];
         if (abs($totalShu - 100) > 0.001) {
             return back()->withInput()->withErrors(['shu_jasa_modal' => 'Total persentase SHU harus 100% (sekarang '.$totalShu.'%).']);
+        }
+        unset($data['logo']);
+        if ($request->hasFile('logo')) {
+            $file = $request->file('logo');
+            $mime = $file->getMimeType();
+            if (! in_array($mime, ['image/png', 'image/jpeg', 'image/webp'], true) || @getimagesize($file->getRealPath()) === false) {
+                return back()->withInput()->withErrors(['logo' => 'File logo bukan gambar yang valid.']);
+            }
+            $data['logo'] = 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($file->getRealPath()));
+        } elseif ($request->boolean('hapus_logo')) {
+            $data['logo'] = '';
         }
         Setting::put($data);
         ActivityLog::catat('pengaturan', 'Pengaturan koperasi diubah');
