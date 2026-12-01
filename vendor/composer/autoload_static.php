@@ -532,6 +532,7 @@ class ComposerStaticInita3c81f406daea94d6523d3d70544141d
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
         'App\\Services\\FinanceService' => __DIR__ . '/../..' . '/app/Services/FinanceService.php',
         'App\\Services\\LoanService' => __DIR__ . '/../..' . '/app/Services/LoanService.php',
+        'App\\Services\\MemberAccountService' => __DIR__ . '/../..' . '/app/Services/MemberAccountService.php',
         'App\\Services\\MemberImportService' => __DIR__ . '/../..' . '/app/Services/MemberImportService.php',
         'App\\Services\\PaymentService' => __DIR__ . '/../..' . '/app/Services/PaymentService.php',
         'App\\Services\\RatService' => __DIR__ . '/../..' . '/app/Services/RatService.php',

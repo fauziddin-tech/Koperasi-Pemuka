@@ -24,7 +24,7 @@
             @csrf
             <div class="field"><label>File (.xlsx atau .csv, maks. 5 MB)</label>
                 <input type="file" name="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" required></div>
-            <label class="check"><input type="checkbox" name="buat_akun" value="1" checked> Buatkan akun login portal untuk setiap anggota (username = no. anggota)</label>
+            <label class="check"><input type="checkbox" name="buat_akun" value="1" checked> Buatkan akun login portal untuk setiap anggota (login dengan No. HP + PIN 6 angka)</label>
             <label class="check"><input type="checkbox" name="pokok_default" value="1"> Jika kolom Simpanan Pokok kosong, catat simpanan pokok {{ rp($pokok) }} (sesuai pengaturan)</label>
             <div><button class="btn primary">Periksa Data</button></div>
             <small class="muted">Data belum disimpan. Anda akan melihat pratinjau dan pemeriksaan kesalahan terlebih dahulu.</small>

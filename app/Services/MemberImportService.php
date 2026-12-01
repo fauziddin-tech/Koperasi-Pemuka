@@ -240,13 +240,8 @@ class MemberImportService
 
                 $username = $password = null;
                 if ($buatAkun) {
-                    $password = Str::lower(Str::random(4)).random_int(1000, 9999);
-                    $username = Str::lower($no);
-                    while (User::where('username', $username)->exists()) {
-                        $username = Str::lower($no).'-'.random_int(10, 99);
-                    }
-                    $user = User::create(['name' => $d['nama'], 'username' => $username, 'role' => 'anggota', 'password' => $password]);
-                    $member->update(['user_id' => $user->id]);
+                    $password = app(MemberAccountService::class)->buatAtauReset($member);
+                    $username = $member->user->username;
                 }
                 $hasil[] = ['member_id' => $member->id, 'no_anggota' => $no, 'nama' => $d['nama'], 'no_hp' => $d['no_hp'], 'username' => $username, 'password' => $password];
             }

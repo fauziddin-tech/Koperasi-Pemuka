@@ -47,6 +47,7 @@ return array(
     'App\\Providers\\AppServiceProvider' => $baseDir . '/app/Providers/AppServiceProvider.php',
     'App\\Services\\FinanceService' => $baseDir . '/app/Services/FinanceService.php',
     'App\\Services\\LoanService' => $baseDir . '/app/Services/LoanService.php',
+    'App\\Services\\MemberAccountService' => $baseDir . '/app/Services/MemberAccountService.php',
     'App\\Services\\MemberImportService' => $baseDir . '/app/Services/MemberImportService.php',
     'App\\Services\\PaymentService' => $baseDir . '/app/Services/PaymentService.php',
     'App\\Services\\RatService' => $baseDir . '/app/Services/RatService.php',

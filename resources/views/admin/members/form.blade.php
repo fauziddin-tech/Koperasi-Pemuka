@@ -19,7 +19,7 @@
         <div class="field"><label>Alamat / Catatan <small>(opsional)</small></label><textarea name="alamat" rows="2">{{ old('alamat', $member->alamat) }}</textarea></div>
         @unless ($member->exists)
             <label class="check"><input type="checkbox" name="bayar_pokok" value="1" @checked(old('bayar_pokok', true))> Catat setoran simpanan pokok {{ rp($pokok) }} sekarang</label>
-            <label class="check"><input type="checkbox" name="buat_akun" value="1" @checked(old('buat_akun', true))> Buatkan akun login portal anggota (username = no. anggota)</label>
+            <label class="check"><input type="checkbox" name="buat_akun" value="1" @checked(old('buat_akun', true))> Buatkan akun login portal anggota (login dengan No. HP + PIN 6 angka)</label>
         @endunless
         <div class="actions">
             <button class="btn primary">Simpan</button>

@@ -50,13 +50,14 @@
     <div class="card">
         <h2>Akun Portal</h2>
         @if ($member->user)
-            <p>Username: <span class="secret">{{ $member->user->username }}</span>
+            <p>Login: <span class="secret">{{ $member->user->username }}</span>
                <span class="badge {{ $member->user->is_active ? 'ok' : 'bad' }}">{{ $member->user->is_active ? 'Aktif' : 'Nonaktif' }}</span></p>
         @else
             <p class="muted">Anggota belum punya akun untuk login ke portal.</p>
+            @unless ($member->no_hp)<p class="muted" style="font-size:13px">Isi No. HP anggota dulu agar bisa login memakai No. HP. Tanpa No. HP, login memakai No. Anggota.</p>@endunless
         @endif
-        <form method="post" action="{{ route('admin.members.akun', $member) }}" data-confirm="{{ $member->user ? 'Reset password akun anggota ini?' : 'Buat akun portal untuk anggota ini?' }}" style="display:inline">
-            @csrf <button class="btn sm">{{ $member->user ? 'Reset Password' : 'Buat Akun' }}</button>
+        <form method="post" action="{{ route('admin.members.akun', $member) }}" data-confirm="{{ $member->user ? 'Buat PIN baru untuk anggota ini? PIN lama tidak berlaku lagi.' : 'Buat akun portal untuk anggota ini?' }}" style="display:inline">
+            @csrf <button class="btn sm">{{ $member->user ? 'Reset PIN' : 'Buat Akun' }}</button>
         </form>
         @if ($member->status === 'aktif')
             <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
