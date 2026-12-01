@@ -1,21 +1,73 @@
-name: Pengingat WhatsApp Harian
+name: Tugas Harian (Cadangan + Pengingat WA)
 
-# Memicu pengingat jatuh tempo angsuran di server setiap hari pukul 08.00 WIB (01.00 UTC).
+# Setiap hari pukul 08.00 WIB (01.00 UTC):
+#  1. membuat cadangan database di server,
+#  2. menyimpan salinan TERENKRIPSI di luar server (artifact Actions, 30 hari) bila secret BACKUP_PASSWORD diisi,
+#  3. menjalankan pengingat WhatsApp jatuh tempo.
 # Membutuhkan secret DEPLOY_TOKEN (sama dengan di .env server). Bisa juga dijalankan manual dari tab Actions.
+#
+# CATATAN: repositori ini publik, jadi log & artifact bisa dilihat orang lain.
+# Karena itu log hanya berisi angka ringkasan dan cadangan selalu dienkripsi sebelum diunggah.
 on:
   schedule:
     - cron: '0 1 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  pengingat:
+  harian:
     runs-on: ubuntu-latest
     env:
-      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
       APP_URL: ${{ vars.APP_URL || 'https://koperasi.pemuka.my.id' }}
+      HAS_TOKEN: ${{ secrets.DEPLOY_TOKEN != '' }}
+      HAS_BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD != '' }}
     steps:
-      - name: Jalankan pengingat
-        if: env.DEPLOY_TOKEN != ''
+      - name: Buat cadangan database di server
+        if: env.HAS_TOKEN == 'true'
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          RESP=$(curl -sS -m 300 -X POST -H "X-Deploy-Token: ${DEPLOY_TOKEN}" "${APP_URL%/}/_cron/backup" -w '\nHTTP %{http_code}') || true
+          echo "$RESP"
+          echo "$RESP" | tail -1 | grep -q 'HTTP 200'
+
+      - name: Salin cadangan terenkripsi ke luar server
+        id: salin
+        if: env.HAS_TOKEN == 'true' && env.HAS_BACKUP_PASSWORD == 'true'
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p out
+          curl -fsS -m 300 -X POST -H "X-Deploy-Token: ${DEPLOY_TOKEN}" "${APP_URL%/}/_cron/backup/unduh" -o /tmp/backup.sql.gz
+          gzip -t /tmp/backup.sql.gz   # pastikan file utuh
+          NAMA="backup-$(date -u +%Y%m%d)"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSWORD -in /tmp/backup.sql.gz -out "out/${NAMA}.sql.gz.enc"
+          shred -u /tmp/backup.sql.gz 2>/dev/null || rm -f /tmp/backup.sql.gz
+          echo "nama=${NAMA}" >> "$GITHUB_OUTPUT"
+          echo "Salinan terenkripsi: $(du -h out/*.enc | cut -f1)"
+
+      - name: Simpan salinan (artifact 30 hari)
+        if: steps.salin.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.salin.outputs.nama }}-terenkripsi
+          path: out/*.enc
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Ingatkan bila BACKUP_PASSWORD belum diisi
+        if: env.HAS_BACKUP_PASSWORD != 'true'
+        run: echo "::warning::Secret BACKUP_PASSWORD belum diisi, salinan cadangan di luar server belum dibuat."
+
+      - name: Jalankan pengingat WhatsApp
+        if: always() && env.HAS_TOKEN == 'true'
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
           RESP=$(curl -sS -m 300 -X POST -H "X-Deploy-Token: ${DEPLOY_TOKEN}" "${APP_URL%/}/_cron/pengingat" -w '\nHTTP %{http_code}') || true
           echo "$RESP"
