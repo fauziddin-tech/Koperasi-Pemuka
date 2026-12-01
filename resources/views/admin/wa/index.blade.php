@@ -2,12 +2,14 @@
 @section('title', 'WhatsApp Otomatis')
 @section('content')
 <div class="page-head">
-    <div><h1>Pengingat WhatsApp Otomatis</h1><small>Mengirim pengingat jatuh tempo angsuran ke anggota setiap pagi pukul 08.00 WIB, lewat gateway WhatsApp.</small></div>
+    <div><h1>Pengingat WhatsApp Otomatis</h1><small>Mengirim pengingat jatuh tempo angsuran dan simpanan wajib bulanan ke anggota setiap pagi pukul 08.00 WIB, lewat gateway WhatsApp.</small></div>
     <form method="post" action="{{ route('admin.wa.run') }}" data-confirm="Kirim pengingat yang jatuh tempo sekarang?">@csrf<button class="btn primary">▶ Jalankan Sekarang</button></form>
 </div>
 
 <div class="grid g3" style="margin-bottom:18px">
-    <div class="stat {{ $v['aktif'] ? 'brand' : '' }}"><div class="label">Status</div><div class="value">{{ $v['aktif'] ? 'Aktif' : 'Nonaktif' }}</div><div class="sub">{{ \App\Services\WhatsAppGateway::PROVIDERS[$v['provider']] ?? 'Mode uji' }}</div></div>
+    <div class="stat {{ ($v['aktif'] || $v['wajib_aktif']) ? 'brand' : '' }}"><div class="label">Status</div>
+        <div class="value" style="font-size:1rem;line-height:1.5">Angsuran: {{ $v['aktif'] ? 'Aktif' : 'Nonaktif' }}<br>Simpanan wajib: {{ $v['wajib_aktif'] ? 'Aktif' : 'Nonaktif' }}</div>
+        <div class="sub">{{ \App\Services\WhatsAppGateway::PROVIDERS[$v['provider']] ?? 'Mode uji' }}</div></div>
     <div class="stat"><div class="label">Akan dikirim bila dijalankan sekarang</div><div class="value">{{ $preview['nonaktif'] ? '-' : $preview['dilewati'] }}</div>
         <div class="sub">{{ $preview['nonaktif'] ? implode(' ', $preview['detail']) : ($preview['tanpa_hp'] ? $preview['tanpa_hp'].' angsuran dilewati (anggota tanpa no. HP)' : 'pesan pengingat') }}</div></div>
     <div class="stat"><div class="label">Jadwal otomatis</div><div class="value" style="font-size:1rem">Setiap hari 08.00 WIB</div>
@@ -16,10 +18,10 @@
 
 <div class="grid g2">
 <div class="card">
-    <h2>Pengaturan</h2>
+    <h2>Gateway &amp; Pengingat Angsuran</h2>
     <form method="post" action="{{ route('admin.wa.update') }}" class="stack">
         @csrf @method('put')
-        <label class="check"><input type="checkbox" name="aktif" value="1" @checked(old('aktif', $v['aktif']))> <strong>Aktifkan pengingat otomatis</strong></label>
+        <label class="check"><input type="checkbox" name="aktif" value="1" @checked(old('aktif', $v['aktif']))> <strong>Aktifkan pengingat jatuh tempo angsuran</strong></label>
         <div class="field"><label>Gateway WhatsApp</label>
             <select name="provider" id="provider">@foreach (\App\Services\WhatsAppGateway::PROVIDERS as $k => $label)<option value="{{ $k }}" @selected(old('provider', $v['provider']) === $k)>{{ $label }}</option>@endforeach</select>
             <div class="hint">Daftar akun di <a href="https://fonnte.com" target="_blank" rel="noopener">fonnte.com</a> atau <a href="https://wablas.com" target="_blank" rel="noopener">wablas.com</a>, sambungkan nomor WA koperasi (scan QR di dashboard mereka), lalu salin tokennya ke sini.</div></div>
@@ -40,6 +42,21 @@
 </div>
 <div>
     <div class="card">
+        <h2>Pengingat Simpanan Wajib Bulanan</h2>
+        <form method="post" action="{{ route('admin.wa.wajib.update') }}" class="stack">
+            @csrf @method('put')
+            <label class="check"><input type="checkbox" name="wajib_aktif" value="1" @checked(old('wajib_aktif', $v['wajib_aktif']))> <strong>Aktifkan pengingat simpanan wajib</strong></label>
+            <p class="muted" style="margin:0">Dikirim ke anggota aktif yang simpanan wajib bulan berjalan ({{ rp($nominalWajib) }}) belum tercatat. Nominal diatur di menu Pengaturan.</p>
+            <div class="grid g2">
+                <div class="field"><label>Kirim mulai tanggal</label><input type="number" name="wajib_tanggal" value="{{ old('wajib_tanggal', $v['wajib_tanggal']) }}" min="1" max="28" required><div class="hint">Setiap bulan, mis. 5.</div></div>
+                <div class="field"><label>Pengingat kedua tanggal</label><input type="number" name="wajib_ulang" value="{{ old('wajib_ulang', $v['wajib_ulang']) }}" min="0" max="28" required><div class="hint">Bila masih belum bayar. 0 = tidak ada.</div></div>
+            </div>
+            <div class="field"><label>Isi pesan</label><textarea name="wajib_template" rows="8" style="font-family:ui-monospace,Consolas,monospace;font-size:13px">{{ old('wajib_template', $v['wajib_template']) }}</textarea>
+                <div class="hint">Kode: <code>{nama}</code> <code>{no_anggota}</code> <code>{periode}</code> <code>{nominal}</code> <code>{tunggakan}</code> <code>{jumlah_bulan}</code> <code>{total}</code> <code>{koperasi}</code>. <code>{tunggakan}</code> otomatis berisi rincian bila ada bulan sebelumnya yang belum dibayar.</div></div>
+            <div><button class="btn primary">Simpan</button></div>
+        </form>
+    </div>
+    <div class="card">
         <h2>Kirim Pesan Uji</h2>
         <p class="muted">Simpan pengaturan dulu, lalu kirim pesan uji ke nomor Anda sendiri.</p>
         <form method="post" action="{{ route('admin.wa.test') }}" class="actions">
@@ -51,6 +68,7 @@
         <ul class="muted" style="padding-left:18px;margin:0">
             <li>Setiap pagi sistem memeriksa angsuran yang belum dibayar dari pinjaman berjalan.</li>
             <li>Tiap jenis pengingat (H-3, hari H, terlambat) hanya dikirim <strong>sekali</strong> per angsuran, walaupun proses dijalankan berulang.</li>
+            <li>Pengingat simpanan wajib dikirim sekali pada tanggal pertama dan sekali pada tanggal kedua tiap bulan, hanya ke yang belum membayar bulan itu.</li>
             <li>Angsuran yang sudah dibayar tidak akan diingatkan lagi.</li>
             <li>Anggota tanpa no. HP dilewati. Lengkapi no. HP di data anggota.</li>
             <li>Pesan gagal (mis. kuota habis) akan dicoba lagi pada proses berikutnya.</li>

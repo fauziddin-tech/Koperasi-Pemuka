@@ -27,7 +27,12 @@ class WhatsAppController extends Controller
                 'hari' => implode(',', array_reverse(ReminderService::hariPengingat())),
                 'ulang' => (int) Setting::get('wa_ulang'),
                 'template' => (string) (Setting::get('wa_template') ?: ReminderService::TEMPLATE_DEFAULT),
+                'wajib_aktif' => (bool) Setting::get('wa_wajib_aktif'),
+                'wajib_tanggal' => (int) Setting::get('wa_wajib_tanggal'),
+                'wajib_ulang' => (int) Setting::get('wa_wajib_ulang'),
+                'wajib_template' => (string) (Setting::get('wa_wajib_template') ?: ReminderService::TEMPLATE_WAJIB_DEFAULT),
             ],
+            'nominalWajib' => (int) Setting::get('simpanan_wajib'),
             'tokenMask' => $token ? str_repeat('•', 8).substr($token, -4) : '',
             'messages' => WaMessage::with('member')->when($status, fn ($q) => $q->where('status', $status))->latest('id')->paginate(30)->withQueryString(),
             'status' => $status,
@@ -69,6 +74,31 @@ class WhatsAppController extends Controller
         ActivityLog::catat('wa.pengaturan', 'Pengaturan WhatsApp diubah');
 
         return back()->with('success', 'Pengaturan WhatsApp disimpan.');
+    }
+
+    public function updateWajib(Request $request)
+    {
+        $data = $request->validate([
+            'wajib_aktif' => ['nullable', 'boolean'],
+            'wajib_tanggal' => ['required', 'integer', 'min:1', 'max:28'],
+            'wajib_ulang' => ['required', 'integer', 'min:0', 'max:28'],
+            'wajib_template' => ['required', 'string', 'max:2000'],
+        ], [], ['wajib_tanggal' => 'tanggal pengingat', 'wajib_ulang' => 'tanggal pengingat kedua', 'wajib_template' => 'isi pesan']);
+        if ($data['wajib_ulang'] !== 0 && $data['wajib_ulang'] <= $data['wajib_tanggal']) {
+            return back()->withInput()->withErrors(['wajib_ulang' => 'Tanggal pengingat kedua harus setelah tanggal pengingat pertama (atau 0 bila tidak perlu).']);
+        }
+        if ($request->boolean('wajib_aktif') && ! app(WhatsAppGateway::class)->siap()) {
+            return back()->withInput()->withErrors(['wajib_aktif' => 'Isi token gateway di bagian Pengaturan terlebih dahulu.']);
+        }
+        Setting::put([
+            'wa_wajib_aktif' => $request->boolean('wajib_aktif') ? 1 : 0,
+            'wa_wajib_tanggal' => $data['wajib_tanggal'],
+            'wa_wajib_ulang' => $data['wajib_ulang'],
+            'wa_wajib_template' => trim($data['wajib_template']) === trim(ReminderService::TEMPLATE_WAJIB_DEFAULT) ? '' : $data['wajib_template'],
+        ]);
+        ActivityLog::catat('wa.pengaturan', 'Pengaturan pengingat simpanan wajib diubah');
+
+        return back()->with('success', 'Pengaturan pengingat simpanan wajib disimpan.');
     }
 
     public function test(Request $request, WhatsAppGateway $gw)

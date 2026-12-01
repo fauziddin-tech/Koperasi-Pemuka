@@ -25,7 +25,11 @@
                     <td>@unless (isset($sudah[$m->id]))<input type="checkbox" name="member_ids[]" value="{{ $m->id }}" class="pick">@endunless</td>
                     <td>{{ $m->nama }} <small>{{ $m->no_anggota }}</small></td>
                     <td>{{ $m->rumah() }}</td>
-                    <td>{!! isset($sudah[$m->id]) ? '<span class="badge ok">Sudah bayar</span>' : '<span class="badge warn">Belum</span>' !!}</td>
+                    <td>{!! isset($sudah[$m->id]) ? '<span class="badge ok">Sudah bayar</span>' : '<span class="badge warn">Belum</span>' !!}
+                        @if (! isset($sudah[$m->id]) && ($link = wa_link($m->no_hp, \App\Services\ReminderService::renderWajib($m, \Carbon\CarbonImmutable::parse($periode.'-01'), $wajib))))
+                            <a class="btn sm wa" href="{{ $link }}" target="_blank" rel="noopener" title="Kirim pengingat manual">WA</a>
+                        @endif
+                    </td>
                 </tr>
             @empty
                 <tr><td colspan="4" class="empty">Belum ada anggota aktif.</td></tr>

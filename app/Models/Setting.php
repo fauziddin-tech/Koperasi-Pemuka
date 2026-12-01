@@ -38,6 +38,10 @@ class Setting extends Model
         'wa_hari' => '3,0',
         'wa_ulang' => 7,
         'wa_template' => '',
+        'wa_wajib_aktif' => 0,
+        'wa_wajib_tanggal' => 5,
+        'wa_wajib_ulang' => 20,
+        'wa_wajib_template' => '',
     ];
 
     public static function get(string $key, mixed $default = null): mixed
