@@ -34,7 +34,8 @@ class KoperasiTest extends TestCase
 
     public function test_tamu_diarahkan_ke_login(): void
     {
-        $this->get('/')->assertRedirect('/login');
+        $this->get('/')->assertOk()->assertSee('Masuk');
+        $this->get('/saya')->assertRedirect('/login');
         $this->get('/login')->assertOk()->assertSee('Masuk');
     }
 
