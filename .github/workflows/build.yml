@@ -1,0 +1,66 @@
+name: Test & Build production
+
+# Setiap push ke main: jalankan tes, lalu susun branch `production`
+# (kode + folder vendor tanpa paket dev) yang ditarik oleh cPanel.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_sqlite, pdo_mysql, intl, bcmath
+          coverage: none
+
+      - name: Tes
+        working-directory: src
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+
+      - name: Install dependensi produksi
+        working-directory: src
+        run: |
+          rm -f .env
+          composer install --no-interaction --prefer-dist --no-progress --no-dev --optimize-autoloader
+
+      - name: Susun & push branch production
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          if git ls-remote --exit-code --heads "$URL" production >/dev/null; then
+            git clone --branch production --single-branch "$URL" build
+          else
+            mkdir build && git -C build init -b production && git -C build remote add origin "$URL"
+          fi
+          rsync -a --delete --exclude '.git' --exclude '.github' --exclude 'tests' --exclude 'phpunit.xml' \
+                --exclude 'database/database.sqlite' --exclude 'storage/logs/*.log' src/ build/
+          sed -i '/^\/vendor$/d' build/.gitignore
+          cd build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
+          git commit -q -m "Build dari main ${SHA::7}"
+          git push origin production

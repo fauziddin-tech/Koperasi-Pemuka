@@ -1,0 +1,78 @@
+<?php
+
+use App\Http\Controllers\Admin;
+use App\Http\Controllers\Anggota;
+use App\Http\Controllers\AuthController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/', [AuthController::class, 'home'])->name('home');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/password', [AuthController::class, 'editPassword'])->name('password.edit');
+    Route::put('/password', [AuthController::class, 'updatePassword'])->name('password.update');
+
+    // ===== Pengurus (admin & bendahara) =====
+    Route::prefix('admin')->name('admin.')->middleware('role:admin,bendahara')->group(function () {
+        Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+
+        Route::resource('anggota', Admin\MemberController::class)
+            ->parameters(['anggota' => 'member'])->except('destroy')->names('members');
+        Route::post('anggota/{member}/akun', [Admin\MemberController::class, 'akun'])->name('members.akun');
+        Route::post('anggota/{member}/keluar', [Admin\MemberController::class, 'keluar'])->name('members.keluar');
+
+        Route::get('simpanan', [Admin\SavingController::class, 'index'])->name('savings.index');
+        Route::get('simpanan/baru', [Admin\SavingController::class, 'create'])->name('savings.create');
+        Route::post('simpanan', [Admin\SavingController::class, 'store'])->name('savings.store');
+        Route::get('simpanan/wajib-massal', [Admin\SavingController::class, 'massal'])->name('savings.massal');
+        Route::post('simpanan/wajib-massal', [Admin\SavingController::class, 'storeMassal'])->name('savings.massal.store');
+        Route::delete('simpanan/{saving}', [Admin\SavingController::class, 'destroy'])->name('savings.destroy')->middleware('role:admin');
+
+        Route::get('pinjaman', [Admin\LoanController::class, 'index'])->name('loans.index');
+        Route::get('pinjaman/baru', [Admin\LoanController::class, 'create'])->name('loans.create');
+        Route::post('pinjaman', [Admin\LoanController::class, 'store'])->name('loans.store');
+        Route::get('pinjaman/{loan}', [Admin\LoanController::class, 'show'])->name('loans.show');
+        Route::post('pinjaman/{loan}/setujui', [Admin\LoanController::class, 'approve'])->name('loans.approve');
+        Route::post('pinjaman/{loan}/tolak', [Admin\LoanController::class, 'reject'])->name('loans.reject');
+        Route::post('pinjaman/{loan}/bayar', [Admin\LoanController::class, 'pay'])->name('loans.pay');
+        Route::post('angsuran/{installment}/batal', [Admin\LoanController::class, 'cancelPayment'])->name('installments.cancel')->middleware('role:admin');
+        Route::get('tagihan', [Admin\LoanController::class, 'tagihan'])->name('loans.tagihan');
+
+        Route::get('kas', [Admin\CashController::class, 'index'])->name('cash.index');
+        Route::post('kas', [Admin\CashController::class, 'store'])->name('cash.store');
+        Route::delete('kas/{cashEntry}', [Admin\CashController::class, 'destroy'])->name('cash.destroy')->middleware('role:admin');
+
+        Route::get('laporan', [Admin\ReportController::class, 'bulanan'])->name('reports.bulanan');
+        Route::get('laporan/saldo-anggota', [Admin\ReportController::class, 'saldoAnggota'])->name('reports.saldo');
+        Route::get('laporan/saldo-anggota.csv', [Admin\ReportController::class, 'saldoAnggotaCsv'])->name('reports.saldo.csv');
+
+        Route::get('shu', [Admin\ShuController::class, 'index'])->name('shu.index');
+        Route::post('shu', [Admin\ShuController::class, 'store'])->name('shu.store')->middleware('role:admin');
+        Route::get('shu/{shuPeriod}', [Admin\ShuController::class, 'show'])->name('shu.show');
+        Route::post('shu/{shuPeriod}/final', [Admin\ShuController::class, 'finalize'])->name('shu.finalize')->middleware('role:admin');
+
+        Route::middleware('role:admin')->group(function () {
+            Route::get('pengaturan', [Admin\SettingController::class, 'edit'])->name('settings.edit');
+            Route::put('pengaturan', [Admin\SettingController::class, 'update'])->name('settings.update');
+            Route::get('pengguna', [Admin\UserController::class, 'index'])->name('users.index');
+            Route::post('pengguna', [Admin\UserController::class, 'store'])->name('users.store');
+            Route::put('pengguna/{user}', [Admin\UserController::class, 'update'])->name('users.update');
+            Route::get('log-aktivitas', [Admin\UserController::class, 'logs'])->name('logs');
+        });
+    });
+
+    // ===== Portal Anggota =====
+    Route::prefix('saya')->name('anggota.')->middleware('role:anggota')->group(function () {
+        Route::get('/', [Anggota\PortalController::class, 'dashboard'])->name('dashboard');
+        Route::get('simpanan', [Anggota\PortalController::class, 'simpanan'])->name('simpanan');
+        Route::get('pinjaman', [Anggota\PortalController::class, 'pinjaman'])->name('pinjaman');
+        Route::get('pinjaman/ajukan', [Anggota\PortalController::class, 'ajukan'])->name('pinjaman.ajukan');
+        Route::post('pinjaman/ajukan', [Anggota\PortalController::class, 'storeAjukan'])->name('pinjaman.store');
+        Route::get('pinjaman/{loan}', [Anggota\PortalController::class, 'showPinjaman'])->name('pinjaman.show');
+        Route::get('shu', [Anggota\PortalController::class, 'shu'])->name('shu');
+    });
+});
