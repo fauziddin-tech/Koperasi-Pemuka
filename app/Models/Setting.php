@@ -42,6 +42,7 @@ class Setting extends Model
         'wa_wajib_tanggal' => 5,
         'wa_wajib_ulang' => 20,
         'wa_wajib_template' => '',
+        'rekening' => '[]',
     ];
 
     public static function get(string $key, mixed $default = null): mixed

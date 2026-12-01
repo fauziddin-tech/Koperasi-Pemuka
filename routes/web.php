@@ -5,6 +5,7 @@ use App\Http\Controllers\Anggota;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\MemberPhotoController;
+use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -21,6 +22,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/password', [AuthController::class, 'editPassword'])->name('password.edit');
     Route::put('/password', [AuthController::class, 'updatePassword'])->name('password.update');
+
+    Route::get('/bukti-transfer/{paymentConfirmation}', [TransferController::class, 'bukti'])->name('transfer.bukti');
 
     // Foto anggota: pengurus untuk semua anggota, anggota hanya untuk dirinya sendiri
     Route::get('/foto-anggota/{member}', [MemberPhotoController::class, 'show'])->name('foto.show');
@@ -60,6 +63,10 @@ Route::middleware('auth')->group(function () {
         Route::post('pinjaman/{loan}/bayar', [Admin\LoanController::class, 'pay'])->name('loans.pay');
         Route::post('angsuran/{installment}/batal', [Admin\LoanController::class, 'cancelPayment'])->name('installments.cancel')->middleware('role:admin');
         Route::get('tagihan', [Admin\LoanController::class, 'tagihan'])->name('loans.tagihan');
+        Route::get('transfer', [Admin\TransferController::class, 'index'])->name('transfers.index');
+        Route::get('transfer/{paymentConfirmation}', [Admin\TransferController::class, 'show'])->name('transfers.show');
+        Route::post('transfer/{paymentConfirmation}/terima', [Admin\TransferController::class, 'approve'])->name('transfers.approve');
+        Route::post('transfer/{paymentConfirmation}/tolak', [Admin\TransferController::class, 'reject'])->name('transfers.reject');
 
         Route::get('inventaris', [Admin\AssetController::class, 'index'])->name('assets.index');
         Route::get('inventaris/baru', [Admin\AssetController::class, 'create'])->name('assets.create');
@@ -107,6 +114,8 @@ Route::middleware('auth')->group(function () {
         Route::get('pinjaman/ajukan', [Anggota\PortalController::class, 'ajukan'])->name('pinjaman.ajukan');
         Route::post('pinjaman/ajukan', [Anggota\PortalController::class, 'storeAjukan'])->name('pinjaman.store');
         Route::get('pinjaman/{loan}', [Anggota\PortalController::class, 'showPinjaman'])->name('pinjaman.show');
+        Route::get('pinjaman/{loan}/transfer', [TransferController::class, 'create'])->name('transfer.create');
+        Route::post('pinjaman/{loan}/transfer', [TransferController::class, 'store'])->name('transfer.store')->middleware('throttle:10,1');
         Route::get('shu', [Anggota\PortalController::class, 'shu'])->name('shu');
         Route::get('kartu', [CardController::class, 'mine'])->name('kartu');
     });

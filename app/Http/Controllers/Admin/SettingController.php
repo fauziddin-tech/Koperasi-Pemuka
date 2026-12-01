@@ -44,6 +44,10 @@ class SettingController extends Controller
             'jabatan_ttd' => ['nullable', 'string', 'max:50'],
             'ttd' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp', 'max:256'],
             'ttd_gambar' => ['nullable', 'string', 'max:400000'],
+            'rekening' => ['nullable', 'array', 'max:3'],
+            'rekening.*.bank' => ['nullable', 'string', 'max:40'],
+            'rekening.*.nomor' => ['nullable', 'string', 'max:30', 'regex:/^[0-9\-\s.]+$/'],
+            'rekening.*.nama' => ['nullable', 'string', 'max:80'],
         ], [
             'logo.mimes' => 'Logo harus berupa gambar PNG, JPG, atau WEBP.', 'logo.max' => 'Ukuran logo maksimal 512 KB.',
             'ttd.mimes' => 'Tanda tangan harus berupa gambar PNG, JPG, atau WEBP.', 'ttd.max' => 'Ukuran gambar tanda tangan maksimal 256 KB.',
@@ -52,7 +56,10 @@ class SettingController extends Controller
         if (abs($totalShu - 100) > 0.001) {
             return back()->withInput()->withErrors(['shu_jasa_modal' => 'Total persentase SHU harus 100% (sekarang '.$totalShu.'%).']);
         }
-        unset($data['logo'], $data['ttd'], $data['ttd_gambar']);
+        $rekening = collect($data['rekening'] ?? [])->map(fn ($r) => ['bank' => trim((string) ($r['bank'] ?? '')), 'nomor' => trim((string) ($r['nomor'] ?? '')), 'nama' => trim((string) ($r['nama'] ?? ''))])
+            ->filter(fn ($r) => $r['bank'] !== '' && $r['nomor'] !== '')->values()->all();
+        unset($data['logo'], $data['ttd'], $data['ttd_gambar'], $data['rekening']);
+        $data['rekening'] = json_encode($rekening);
         $data['nama_ketua'] = $data['nama_ketua'] ?? '';
         $data['jabatan_ttd'] = $data['jabatan_ttd'] ?? '';
 
