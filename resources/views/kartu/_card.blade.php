@@ -5,6 +5,7 @@
         <div style="min-width:0"><div class="k-org">{{ setting('nama_koperasi') }}</div><div class="k-title">KARTU ANGGOTA</div></div>
     </div>
     <div class="k-body">
+        <div class="k-foto">@if ($foto = $m->fotoUrl())<img src="{{ $foto }}" alt="">@else<span>{{ $m->inisial() }}</span>@endif</div>
         <div class="k-info">
             <div class="k-nama">{{ $m->nama }}</div>
             <div class="k-no">{{ $m->no_anggota }}</div>

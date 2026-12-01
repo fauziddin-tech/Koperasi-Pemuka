@@ -22,6 +22,7 @@ return array(
     'App\\Http\\Controllers\\Controller' => $baseDir . '/app/Http/Controllers/Controller.php',
     'App\\Http\\Controllers\\DeployController' => $baseDir . '/app/Http/Controllers/DeployController.php',
     'App\\Http\\Controllers\\InstallController' => $baseDir . '/app/Http/Controllers/InstallController.php',
+    'App\\Http\\Controllers\\MemberPhotoController' => $baseDir . '/app/Http/Controllers/MemberPhotoController.php',
     'App\\Http\\Middleware\\EnsureRole' => $baseDir . '/app/Http/Middleware/EnsureRole.php',
     'App\\Http\\Middleware\\RedirectIfNotInstalled' => $baseDir . '/app/Http/Middleware/RedirectIfNotInstalled.php',
     'App\\Http\\Middleware\\SecurityHeaders' => $baseDir . '/app/Http/Middleware/SecurityHeaders.php',
