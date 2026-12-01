@@ -124,6 +124,9 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::post('pengguna', [Admin\UserController::class, 'store'])->name('users.store');
             Route::put('pengguna/{user}', [Admin\UserController::class, 'update'])->name('users.update');
             Route::get('log-aktivitas', [Admin\UserController::class, 'logs'])->name('logs');
+            Route::get('sistem', [Admin\SystemController::class, 'index'])->name('system.index');
+            Route::post('sistem/cadangan', [Admin\SystemController::class, 'backup'])->name('system.backup')->middleware('throttle:5,1');
+            Route::get('sistem/cadangan/{nama}', [Admin\SystemController::class, 'download'])->name('system.download')->where('nama', '[A-Za-z0-9.\-]+');
             Route::get('whatsapp', [Admin\WhatsAppController::class, 'index'])->name('wa.index');
             Route::put('whatsapp', [Admin\WhatsAppController::class, 'update'])->name('wa.update');
             Route::put('whatsapp/wajib', [Admin\WhatsAppController::class, 'updateWajib'])->name('wa.wajib.update');

@@ -10,6 +10,14 @@
     </div>
 </div>
 
+@if (auth()->user()->isAdmin())
+    @php($bk = setting('backup_terakhir'))
+    @if (! $bk || \Illuminate\Support\Carbon::parse($bk)->lt(now()->subDays(2)))
+        <div class="alert warn">💾 {{ $bk ? 'Cadangan database terakhir '.\Illuminate\Support\Carbon::parse($bk)->diffForHumans().'.' : 'Belum ada cadangan database.' }}
+            <a href="{{ route('admin.system.index') }}">Buka Cadangan &amp; Cek Sistem</a></div>
+    @endif
+@endif
+
 <div class="grid g4" style="margin-bottom:18px">
     <a class="stat brand" href="{{ route('admin.kas.index') }}" style="text-decoration:none"><div class="label">Saldo Kas &amp; Bank</div><div class="value">{{ rp($saldoKas) }}</div><div class="sub">💵 Tunai {{ rp($kasRingkas['tunai']) }} · 🏦 Bank {{ rp($kasRingkas['bank']) }}</div></a>
     <div class="stat"><div class="label">Total Simpanan Anggota</div><div class="value">{{ rp($totalSimpanan) }}</div></div>

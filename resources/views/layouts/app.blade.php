@@ -41,6 +41,7 @@
                     <a href="{{ route('admin.wa.index') }}" @class(['on' => request()->routeIs('admin.wa.*')])>WhatsApp Otomatis</a>
                     <a href="{{ route('admin.users.index') }}" @class(['on' => request()->routeIs('admin.users.*')])>Akun Pengurus</a>
                     <a href="{{ route('admin.logs') }}" @class(['on' => request()->routeIs('admin.logs')])>Log Aktivitas</a>
+                    <a href="{{ route('admin.system.index') }}" @class(['on' => request()->routeIs('admin.system.*')])>Cadangan &amp; Cek Sistem</a>
                 @endif
             @else
                 <a href="{{ route('anggota.dashboard') }}" @class(['on' => request()->routeIs('anggota.dashboard')])>Beranda</a>
