@@ -64,7 +64,7 @@
 </div>
 @endif
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () { var c = document.getElementById('cara'), w = document.getElementById('nilai-wrap'); if (!c) return;
   var f = function () { w.style.display = c.value === 'dijual' ? '' : 'none'; }; c.addEventListener('change', f); f(); })();
 </script>

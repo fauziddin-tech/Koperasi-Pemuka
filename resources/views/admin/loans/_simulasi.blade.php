@@ -11,7 +11,7 @@
     </dl>
 </div>
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     var $ = function (id) { return document.getElementById(id); };
     var num = function (el) { return el ? Number(String(el.value).replace(/\D/g, '')) || 0 : 0; };

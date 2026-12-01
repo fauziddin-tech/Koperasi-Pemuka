@@ -61,7 +61,7 @@
             <div><button class="btn danger">Tolak</button></div>
         </form>
     </div>
-    <script>
+    <script nonce="{{ csp_nonce() }}">
     (function () {
         var c = document.querySelector('[data-toggle-kas]'), k = document.getElementById('kas-pokok');
         function s() { k.style.display = c.checked ? '' : 'none'; }

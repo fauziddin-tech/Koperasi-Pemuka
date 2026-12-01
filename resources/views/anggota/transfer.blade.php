@@ -18,7 +18,7 @@
             <div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px">
                 <div class="muted" style="font-size:13px">{{ $r['bank'] }}</div>
                 <div style="font-size:1.25rem;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums">{{ $r['nomor'] }}
-                    <button type="button" class="btn sm" onclick="navigator.clipboard && navigator.clipboard.writeText('{{ preg_replace('/\D/', '', $r['nomor']) }}'); this.textContent='Tersalin ✔'">Salin</button></div>
+                    <button type="button" class="btn sm" data-copy="{{ preg_replace('/\D/', '', $r['nomor']) }}">Salin</button></div>
                 @if ($r['nama'])<div>a.n. <strong>{{ $r['nama'] }}</strong></div>@endif
             </div>
         @endforeach
@@ -50,7 +50,7 @@
     </div>
 </div>
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     var sel = document.getElementById('jml'), view = document.getElementById('total-view'), sub = document.getElementById('total-sub'), jml = document.getElementById('jumlah');
     var fmt = function (n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); };

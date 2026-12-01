@@ -56,7 +56,7 @@
     </aside>
     <div class="main">
         <header class="top">
-            <button class="menu-btn" type="button" onclick="document.getElementById('side').classList.toggle('open')" aria-label="Menu">☰</button>
+            <button class="menu-btn" type="button" data-toggle-side aria-label="Menu">☰</button>
             <span class="who">{{ $u->name }} · {{ $u->roleLabel() }}</span>
             <form method="post" action="{{ route('logout') }}">@csrf<button class="btn sm">Keluar</button></form>
         </header>
@@ -67,20 +67,7 @@
         </main>
     </div>
 </div>
-<script>
-// Format input uang otomatis: 1500000 -> 1.500.000
-document.querySelectorAll('input[data-rupiah]').forEach(function (el) {
-    var fmt = function () { var d = el.value.replace(/\D/g, ''); el.value = d ? Number(d).toLocaleString('id-ID') : ''; };
-    el.addEventListener('input', fmt); fmt();
-});
-document.querySelectorAll('form[data-confirm]').forEach(function (f) {
-    f.addEventListener('submit', function (e) { if (!confirm(f.dataset.confirm)) e.preventDefault(); });
-});
-document.addEventListener('click', function (e) {
-    var s = document.getElementById('side');
-    if (s.classList.contains('open') && !s.contains(e.target) && !e.target.closest('.menu-btn')) s.classList.remove('open');
-});
-</script>
+<script src="{{ asset('js/ui.js') }}?v=1"></script>
 @stack('scripts')
 </body>
 </html>

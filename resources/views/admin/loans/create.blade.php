@@ -31,7 +31,7 @@
 <div>@include('admin.loans._simulasi')</div>
 </div>
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () { var c = document.getElementById('cair'), w = document.getElementById('cair-wrap');
   var f = function () { w.style.display = c.checked ? '' : 'none'; }; c.addEventListener('change', f); f(); })();
 </script>

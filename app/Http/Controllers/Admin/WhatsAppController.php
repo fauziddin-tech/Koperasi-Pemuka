@@ -47,7 +47,21 @@ class WhatsAppController extends Controller
             'aktif' => ['nullable', 'boolean'],
             'provider' => ['required', Rule::in(array_keys(WhatsAppGateway::PROVIDERS))],
             'token' => ['nullable', 'string', 'max:500'],
-            'url' => ['nullable', 'url', 'starts_with:https://', 'max:100'],
+            'url' => ['nullable', 'url', 'starts_with:https://', 'max:100', function ($attr, $val, $fail) {
+                // Cegah server koperasi dipakai mengakses alamat internal (SSRF)
+                $host = (string) parse_url((string) $val, PHP_URL_HOST);
+                $ips = filter_var($host, FILTER_VALIDATE_IP) ? [$host] : (gethostbynamel($host) ?: []);
+                foreach ($ips as $ip) {
+                    if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                        $fail('Alamat server WhatsApp harus alamat publik (bukan localhost / jaringan internal).');
+
+                        return;
+                    }
+                }
+                if ($host === '' || strcasecmp($host, 'localhost') === 0) {
+                    $fail('Alamat server WhatsApp tidak valid.');
+                }
+            }],
             'hari' => ['required', 'string', 'max:30', 'regex:/^\s*\d{1,2}(\s*,\s*\d{1,2})*\s*$/'],
             'ulang' => ['required', 'integer', 'min:0', 'max:30'],
             'template' => ['required', 'string', 'max:2000'],

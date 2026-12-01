@@ -3,7 +3,7 @@
 @section('content')
 <div class="page-head">
     <div><h1>Saldo Simpanan &amp; Pinjaman Anggota</h1><small>Per {{ tgl(today(), 'd F Y') }}</small></div>
-    <div class="actions no-print"><a class="btn" href="{{ route('admin.reports.saldo.csv') }}">Unduh Excel (CSV)</a><button class="btn" onclick="window.print()">Cetak</button></div>
+    <div class="actions no-print"><a class="btn" href="{{ route('admin.reports.saldo.csv') }}">Unduh Excel (CSV)</a><button class="btn" data-print>Cetak</button></div>
 </div>
 <div class="card">
     <div class="table-wrap"><table>

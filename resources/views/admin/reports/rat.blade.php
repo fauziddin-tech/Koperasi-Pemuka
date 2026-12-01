@@ -33,9 +33,9 @@
     <div><h1>Laporan RAT Tahunan</h1><small>Laporan pertanggungjawaban pengurus untuk Rapat Anggota Tahunan. Semua angka dihitung otomatis dari transaksi.</small></div>
     <div class="actions">
         <form method="get" class="actions" style="margin:0">
-            <select name="tahun" onchange="this.form.submit()" style="width:auto">@foreach ($tahunPilihan as $t)<option value="{{ $t }}" @selected($t === $tahun)>Tahun buku {{ $t }}</option>@endforeach</select>
+            <select name="tahun" data-autosubmit style="width:auto">@foreach ($tahunPilihan as $t)<option value="{{ $t }}" @selected($t === $tahun)>Tahun buku {{ $t }}</option>@endforeach</select>
         </form>
-        <button class="btn primary" onclick="window.print()">🖨 Cetak / PDF</button>
+        <button class="btn primary" data-print>🖨 Cetak / PDF</button>
     </div>
 </div>
 @if ($akhir->isFuture())

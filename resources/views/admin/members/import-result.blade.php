@@ -3,7 +3,7 @@
 @section('content')
 <div class="page-head">
     <div><h1>Hasil Impor Anggota</h1><small>{{ count($hasil) }} anggota ditambahkan.</small></div>
-    <div class="actions no-print"><button class="btn" onclick="window.print()">Cetak</button><a class="btn primary" href="{{ route('admin.members.index') }}">Ke Daftar Anggota</a></div>
+    <div class="actions no-print"><button class="btn" data-print>Cetak</button><a class="btn primary" href="{{ route('admin.members.index') }}">Ke Daftar Anggota</a></div>
 </div>
 @if (collect($hasil)->whereNotNull('password')->isNotEmpty())
     <div class="alert warn no-print"><strong>Penting:</strong> PIN akun portal hanya ditampilkan <strong>sekali</strong> di halaman ini. Cetak / kirim ke masing-masing warga sekarang (tombol WA), atau reset nanti dari halaman anggota.</div>

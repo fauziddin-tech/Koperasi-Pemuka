@@ -20,7 +20,7 @@
 </div>
 @once
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     document.querySelectorAll('.foto-form').forEach(function (form) {
         var input = form.querySelector('input[type=file]');

@@ -5,7 +5,7 @@
     <div><h1>Laporan Bulanan</h1><small>Periode {{ tgl($awal, 'd F Y') }} – {{ tgl($akhir, 'd F Y') }}</small></div>
     <div class="actions no-print">
         <form class="filters" method="get" style="margin:0"><input type="month" name="bulan" value="{{ $bulan }}"><button class="btn">Tampilkan</button></form>
-        <button class="btn" onclick="window.print()">Cetak / PDF</button>
+        <button class="btn" data-print>Cetak / PDF</button>
     </div>
 </div>
 <div class="grid g4" style="margin-bottom:18px">

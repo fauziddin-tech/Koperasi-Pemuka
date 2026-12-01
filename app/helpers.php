@@ -51,3 +51,15 @@ if (! function_exists('ttd_url')) {
         return str_starts_with($ttd, 'data:image/') ? $ttd : null;
     }
 }
+
+if (! function_exists('csp_nonce')) {
+    /** Nonce acak per permintaan untuk tag <script> inline (dipakai header Content-Security-Policy). */
+    function csp_nonce(): string
+    {
+        if (! app()->bound('csp.nonce')) {
+            app()->instance('csp.nonce', \Illuminate\Support\Str::random(32));
+        }
+
+        return app('csp.nonce');
+    }
+}

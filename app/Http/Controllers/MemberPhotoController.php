@@ -34,6 +34,9 @@ class MemberPhotoController extends Controller
         if ($info === false || ! in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) {
             return back()->with('error', 'File bukan gambar yang valid.');
         }
+        if (\App\Support\ImageGuard::terlaluBesar($info)) {
+            return back()->with('error', 'Resolusi foto terlalu besar. Perkecil foto lalu unggah ulang.');
+        }
 
         $bytes = $this->normalize($file->getRealPath(), $info) ?? (string) file_get_contents($file->getRealPath());
         $ext = $this->normalized ? 'jpg' : image_type_to_extension($info[2], false);
@@ -101,7 +104,7 @@ class MemberPhotoController extends Controller
      */
     private function normalize(string $path, array $info): ?string
     {
-        if (! function_exists('imagecreatefromstring')) {
+        if (! function_exists('imagecreatefromstring') || ! \App\Support\ImageGuard::bolehDiolah($info)) {
             return null;
         }
         $src = @imagecreatefromstring((string) file_get_contents($path));

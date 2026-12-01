@@ -97,7 +97,7 @@
     {{ $messages->links() }}
 </div>
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () { var p = document.getElementById('provider'), w = document.getElementById('url-wrap');
   var f = function () { w.style.display = p.value === 'wablas' ? '' : 'none'; }; p.addEventListener('change', f); f(); })();
 </script>

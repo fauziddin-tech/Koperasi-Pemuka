@@ -92,7 +92,8 @@ class SettingController extends Controller
     private function fileToDataUri(\Illuminate\Http\UploadedFile $file): ?string
     {
         $mime = $file->getMimeType();
-        if (! in_array($mime, ['image/png', 'image/jpeg', 'image/webp'], true) || @getimagesize($file->getRealPath()) === false) {
+        $info = @getimagesize($file->getRealPath());
+        if (! in_array($mime, ['image/png', 'image/jpeg', 'image/webp'], true) || $info === false || $info[0] > 4000 || $info[1] > 4000) {
             return null;
         }
 
@@ -110,7 +111,7 @@ class SettingController extends Controller
             return null;
         }
         $info = @getimagesizefromstring($bin);
-        if ($info === false || $info[2] !== IMAGETYPE_PNG) {
+        if ($info === false || $info[2] !== IMAGETYPE_PNG || $info[0] > 4000 || $info[1] > 4000) {
             return null;
         }
 

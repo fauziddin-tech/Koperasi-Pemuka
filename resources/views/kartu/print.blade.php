@@ -30,7 +30,7 @@
 <div class="bar">
     <span class="grow">{{ count($cards) }} kartu · {{ (int) ceil(count($cards) / 10) }} lembar A4</span>
     <a href="{{ $back }}">Kembali</a>
-    <button type="button" onclick="window.print()">🖨 Cetak</button>
+    <button type="button" data-print>🖨 Cetak</button>
 </div>
 <p class="tips">Saat mencetak: pilih kertas <b>A4</b>, skala <b>100% / Actual size</b> (jangan "Fit to page"), dan aktifkan <b>Background graphics</b>. Gunting mengikuti garis tepi kartu, lalu laminasi bila perlu.</p>
 @foreach (array_chunk($cards, 10) as $page)
@@ -40,5 +40,6 @@
         @endforeach
     </div>
 @endforeach
+<script src="{{ asset('js/ui.js') }}?v=1"></script>
 </body>
 </html>
