@@ -13,9 +13,9 @@
     @php($pesan = "Bukti Pembayaran Angsuran\n".setting('nama_koperasi')."\n\nNama: {$m->nama} ({$m->no_anggota})\nPinjaman: {$loan->no_pinjaman}\nAngsuran ke: ".$paid->pluck('angsuran_ke')->implode(', ')." dari {$loan->tenor}\nTanggal: ".tgl($paid->first()?->tanggal_bayar, 'd F Y')."\nJumlah: ".rp($paid->sum(fn ($i) => $i->jumlah() + $i->denda)).($paid->sum('denda') ? ' (termasuk denda '.rp($paid->sum('denda')).')' : '')."\nSisa tagihan: ".rp($loan->sisaTagihan())."\n\nTerima kasih.")
     @if ($link = wa_link($m->no_hp, $pesan))
         <div class="alert success">Kirim bukti pembayaran: <a class="btn sm wa" href="{{ $link }}" target="_blank" rel="noopener">Kirim via WhatsApp</a>
-            <a class="btn sm" href="{{ route('slip.angsuran', ['ids' => session('bukti_angsuran'), 'print' => 1]) }}" target="_blank" rel="noopener">🧾 Cetak slip</a></div>
+            <a class="btn sm" href="{{ route('slip.angsuran', ['ids' => session('bukti_angsuran'), 'print' => 1]) }}" target="_blank" rel="noopener"><x-icon name="receipt" /> Cetak slip</a></div>
     @else
-        <div class="alert success">Pembayaran tersimpan. <a class="btn sm" href="{{ route('slip.angsuran', ['ids' => session('bukti_angsuran'), 'print' => 1]) }}" target="_blank" rel="noopener">🧾 Cetak slip</a></div>
+        <div class="alert success">Pembayaran tersimpan. <a class="btn sm" href="{{ route('slip.angsuran', ['ids' => session('bukti_angsuran'), 'print' => 1]) }}" target="_blank" rel="noopener"><x-icon name="receipt" /> Cetak slip</a></div>
     @endif
 @endif
 
@@ -100,7 +100,7 @@
                     <td class="num">{{ $i->denda ? rp($i->denda) : '' }}</td>
                     <td>@if ($i->isLunas())<span class="badge ok">{{ tgl($i->tanggal_bayar) }}</span>@if ($i->metode === 'transfer') <span class="badge info">{!! $i->payment_confirmation_id ? '<a href="'.route('admin.transfers.show', $i->payment_confirmation_id).'">transfer</a>' : 'transfer' !!}</span>@endif @elseif ($i->isTerlambat())<span class="badge bad">Terlambat</span>@else<span class="badge">Belum</span>@endif</td>
                     @if (! $preview)
-                        <td class="no-print">@if ($i->isLunas())<a class="btn sm" href="{{ route('slip.angsuran', ['ids' => [$i->id]]) }}" target="_blank" rel="noopener" title="Cetak slip">🧾</a>@endif
+                        <td class="no-print">@if ($i->isLunas())<a class="btn sm" href="{{ route('slip.angsuran', ['ids' => [$i->id]]) }}" target="_blank" rel="noopener" title="Cetak slip" aria-label="Cetak slip"><x-icon name="receipt" /></a>@endif
                             @if (auth()->user()->isAdmin() && $i->isLunas() && $i->angsuran_ke === $lastPaid)
                             <form method="post" action="{{ route('admin.installments.cancel', $i) }}" data-confirm="Batalkan pembayaran angsuran ke-{{ $i->angsuran_ke }}?">@csrf<button class="btn link danger sm">Batalkan</button></form>
                         @endif</td>

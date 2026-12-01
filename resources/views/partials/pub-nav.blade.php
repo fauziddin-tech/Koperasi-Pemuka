@@ -2,7 +2,7 @@
 <header class="nav">
     <div class="wrap">
         <a class="brand" href="{{ url('/') }}">
-            @if ($logo = logo_url())<span class="logo has-img"><img src="{{ $logo }}" alt=""></span>@else<span class="logo">🤝</span>@endif
+            @if ($logo = logo_url())<span class="logo has-img"><img src="{{ $logo }}" alt=""></span>@else<span class="logo logo-mono">{{ inisial_koperasi() }}</span>@endif
             <span>{{ setting('nama_koperasi') }}</span>
         </a>
         <nav class="nav-links">

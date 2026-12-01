@@ -16,12 +16,12 @@
             <label>Logo Koperasi</label>
             <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
                 <div style="width:72px;height:72px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;background:#fff;padding:6px;flex:none">
-                    @if ($logo = logo_url())<img id="logo-preview" src="{{ $logo }}" alt="Logo" style="max-width:100%;max-height:100%;object-fit:contain">@else<img id="logo-preview" alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:none"><span id="logo-empty" style="font-size:30px">🤝</span>@endif
+                    @if ($logo = logo_url())<img id="logo-preview" src="{{ $logo }}" alt="Logo" style="max-width:100%;max-height:100%;object-fit:contain">@else<img id="logo-preview" alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:none"><span id="logo-empty" style="font-weight:800;font-size:22px;color:var(--brand)">{{ inisial_koperasi() }}</span>@endif
                 </div>
                 <div style="flex:1;min-width:220px">
                     <input type="file" name="logo" id="logo-input" accept="image/png,image/jpeg,image/webp">
                     <div class="hint">PNG / JPG / WEBP, maks. 512 KB. Sebaiknya persegi dengan latar putih atau transparan. Tampil di kartu anggota, menu, halaman login, dan ikon tab browser.</div>
-                    @if (logo_url())<label class="check" style="margin-top:6px"><input type="checkbox" name="hapus_logo" value="1"> Hapus logo (kembali ke ikon 🤝)</label>@endif
+                    @if (logo_url())<label class="check" style="margin-top:6px"><input type="checkbox" name="hapus_logo" value="1"> Hapus logo (kembali ke inisial {{ inisial_koperasi() }})</label>@endif
                 </div>
             </div>
         </div>
@@ -38,8 +38,8 @@
                 @if ($ttd = ttd_url())<img src="{{ $ttd }}" alt="Tanda tangan saat ini">@else<span class="muted">Belum ada tanda tangan.</span>@endif
             </div>
             <div class="tabs" style="margin:10px 0 8px">
-                <a href="#" class="on" data-ttd-tab="gambar">✍️ Gambar di layar</a>
-                <a href="#" data-ttd-tab="unggah">⬆ Unggah gambar</a>
+                <a href="#" class="on" data-ttd-tab="gambar"><x-icon name="pen" /> Gambar di layar</a>
+                <a href="#" data-ttd-tab="unggah"><x-icon name="upload" /> Unggah gambar</a>
             </div>
             <div data-ttd-pane="gambar">
                 <canvas id="ttd-pad" class="ttd-pad" width="900" height="300" aria-label="Area tanda tangan"></canvas>

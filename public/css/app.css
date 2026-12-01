@@ -166,3 +166,30 @@ dl.kv dd { margin: 0; }
   .print-only { display: block !important; }
 }
 .print-only { display: none; }
+
+/* Ikon SVG & monogram logo */
+.ic { flex: none; vertical-align: -0.17em; }
+.logo-mono { font-family: inherit; font-weight: 800; letter-spacing: .02em; color: #fff; font-size: 14px !important; }
+
+/* Halaman Cadangan & Cek Sistem: bar kesehatan */
+.health { margin-bottom: 16px; }
+.health-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.health-label { font-size: 13px; color: var(--muted); }
+.health-score { font-size: 34px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.health-score span { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.health-score.ok { color: var(--brand); } .health-score.warn { color: var(--warn); } .health-score.bad { color: var(--danger); }
+.health-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.health-legend .lg { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.lg.ok, .hbar i.ok { background: var(--brand); }
+.lg.warn, .hbar i.warn { background: #e0a82e; }
+.lg.bad, .hbar i.bad { background: var(--danger); }
+.hbar { display: flex; gap: 3px; height: 14px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.hbar.sm { height: 6px; gap: 2px; margin: -4px 0 10px; }
+.hbar i { display: block; height: 100%; transform-origin: left center; }
+@media (prefers-reduced-motion: no-preference) { .hbar i { animation: hbar-grow .9s cubic-bezier(.2, .7, .2, 1) both; } }
+@keyframes hbar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.health-foot { margin-top: 10px; font-size: 13px; }
+.grp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.grp-head .muted { font-size: 13px; }
+.st-ok { color: var(--brand); } .st-warn { color: #c4890f; } .st-bad { color: var(--danger); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

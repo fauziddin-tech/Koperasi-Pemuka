@@ -10,7 +10,7 @@
             <td class="num">{{ $s->tipe === 'tarik' ? '-' : '' }}{{ rp($s->jumlah) }}</td>
             <td>{{ $s->keterangan }}</td>
             <td><small>{{ $s->petugas?->name ?? '-' }}</small></td>
-            <td><a class="btn sm" href="{{ route('slip.simpanan', $s) }}" target="_blank" rel="noopener" title="Cetak slip">🧾</a></td>
+            <td><a class="btn sm" href="{{ route('slip.simpanan', $s) }}" target="_blank" rel="noopener" title="Cetak slip" aria-label="Cetak slip"><x-icon name="receipt" /></a></td>
             @if (auth()->user()->isAdmin())
                 <td><form method="post" action="{{ route('admin.savings.destroy', $s) }}" data-confirm="Hapus transaksi ini? Tindakan tercatat di log.">@csrf @method('delete')<button class="btn link danger sm">Hapus</button></form></td>
             @endif

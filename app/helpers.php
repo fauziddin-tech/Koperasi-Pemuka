@@ -63,3 +63,17 @@ if (! function_exists('csp_nonce')) {
         return app('csp.nonce');
     }
 }
+
+if (! function_exists('inisial_koperasi')) {
+    /** Monogram pengganti logo, mis. "Koperasi Simpan Pinjam Warga Pemuka" -> "KP" (huruf pertama kata pertama & terakhir). */
+    function inisial_koperasi(): string
+    {
+        $kata = preg_split('/\s+/', trim((string) Setting::get('nama_koperasi'))) ?: [];
+        $kata = array_values(array_filter($kata, fn ($k) => preg_match('/^\p{L}/u', $k)));
+        if (! $kata) {
+            return 'K';
+        }
+
+        return mb_strtoupper(mb_substr($kata[0], 0, 1).(count($kata) > 1 ? mb_substr(end($kata), 0, 1) : ''));
+    }
+}

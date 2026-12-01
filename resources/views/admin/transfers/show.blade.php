@@ -10,7 +10,7 @@
     <div class="card">
         <h2>Bukti Transfer</h2>
         @if ($c->buktiIsPdf())
-            <p><a class="btn" href="{{ route('transfer.bukti', $c) }}" target="_blank" rel="noopener">📄 Buka PDF bukti transfer</a></p>
+            <p><a class="btn" href="{{ route('transfer.bukti', $c) }}" target="_blank" rel="noopener"><x-icon name="file" /> Buka PDF bukti transfer</a></p>
         @else
             <a href="{{ route('transfer.bukti', $c) }}" target="_blank" rel="noopener"><img src="{{ route('transfer.bukti', $c) }}" alt="Bukti transfer" style="max-width:100%;max-height:560px;border-radius:8px;border:1px solid var(--line)"></a>
             <small class="muted">Klik gambar untuk memperbesar.</small>
@@ -32,7 +32,7 @@
                     <dt>Diproses</dt><dd>{{ $c->diproses_at?->format('d/m/Y H:i') }} oleh {{ $c->pemroses?->name ?? '-' }}</dd>
                     @if ($c->status === 'ditolak')<dt>Alasan</dt><dd class="err">{{ $c->alasan_tolak }}</dd>@endif
                     @if ($c->status === 'diterima')<dt>Angsuran</dt><dd>ke-{{ $c->installments->pluck('angsuran_ke')->implode(', ') }}{{ $c->denda ? ' + denda '.rp($c->denda) : '' }}
-                        <a class="btn sm" href="{{ route('slip.angsuran', ['ids' => $c->installments->pluck('id')->all()]) }}" target="_blank" rel="noopener">🧾 Slip</a></dd>@endif
+                        <a class="btn sm" href="{{ route('slip.angsuran', ['ids' => $c->installments->pluck('id')->all()]) }}" target="_blank" rel="noopener"><x-icon name="receipt" /> Slip</a></dd>@endif
                 @endif
             </dl>
             @if ($c->status !== 'menunggu' && ($link = wa_link($c->member->no_hp, \App\Services\PaymentService::pesanStatus($c))))
@@ -50,7 +50,7 @@
                     <div class="field"><label>Denda (Rp)</label><input type="text" name="denda" value="0" data-rupiah inputmode="numeric"></div>
                 </div>
                 @include('partials.kas-select', ['name' => 'kas_account_id', 'label' => 'Dana masuk ke', 'selected' => $c->kasTujuanId()])
-                <div><button class="btn primary">✔ Terima</button></div>
+                <div><button class="btn primary"><x-icon name="check" /> Terima</button></div>
             </form>
             <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
             <form method="post" action="{{ route('admin.transfers.reject', $c) }}" class="stack" data-confirm="Tolak konfirmasi transfer ini?">

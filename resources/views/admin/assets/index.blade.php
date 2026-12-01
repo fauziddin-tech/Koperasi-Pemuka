@@ -4,7 +4,7 @@
 <div class="page-head">
     <div><h1>Inventaris Koperasi</h1><small>Daftar aset/barang milik koperasi beserta nilai buku per {{ tgl($today, 'd F Y') }}.</small></div>
     <div class="actions no-print">
-        <button class="btn" data-print>🖨 Cetak Daftar</button>
+        <button class="btn" data-print><x-icon name="printer" /> Cetak Daftar</button>
         <a class="btn primary" href="{{ route('admin.assets.create') }}">+ Tambah Inventaris</a>
     </div>
 </div>

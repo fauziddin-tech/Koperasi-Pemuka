@@ -24,7 +24,7 @@
             <a href="{{ route('anggota.pinjaman.show', $l) }}"><strong>{{ $l->no_pinjaman ?? 'Pengajuan' }}</strong></a> · {{ rp($l->pokok) }} · {{ $l->tenor }} bln
             <span class="badge {{ $l->status }}">{{ $l->statusLabel() }}</span>
             @if ($l->status === 'aktif')
-                <a class="btn sm" href="{{ route('anggota.transfer.create', $l) }}" style="float:right">💳 Bayar via Transfer</a>
+                <a class="btn sm" href="{{ route('anggota.transfer.create', $l) }}" style="float:right"><x-icon name="card" /> Bayar via Transfer</a>
                 <div class="muted">Sisa tagihan {{ rp($l->sisaTagihan()) }}@if ($next) · angsuran ke-{{ $next->angsuran_ke }} {{ rp($next->jumlah()) }} jatuh tempo <strong>{{ tgl($next->jatuh_tempo) }}</strong>@if ($next->isTerlambat()) <span class="badge bad">terlambat</span>@endif @endif</div>
             @endif
         </div>

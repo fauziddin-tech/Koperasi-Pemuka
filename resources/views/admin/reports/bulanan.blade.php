@@ -21,7 +21,7 @@
         <thead><tr><th>Akun</th><th class="num">Saldo {{ tgl($awal, 'd M') }}</th><th class="num">Saldo {{ tgl($akhir, 'd M') }}</th><th class="num">Perubahan</th></tr></thead>
         <tbody>@foreach ($akunAkhir as $r)
             @php($a0 = $awalMap[$r['akun']->id] ?? 0)
-            <tr><td>{{ $r['akun']->isBank() ? '🏦' : '💵' }} {{ $r['akun']->label() }}</td><td class="num">{{ rp($a0) }}</td><td class="num">{{ rp($r['saldo']) }}</td><td class="num">{{ rp($r['saldo'] - $a0) }}</td></tr>
+            <tr><td>@if ($r['akun']->isBank())<x-icon name="bank" />@else<x-icon name="cash" />@endif {{ $r['akun']->label() }}</td><td class="num">{{ rp($a0) }}</td><td class="num">{{ rp($r['saldo']) }}</td><td class="num">{{ rp($r['saldo'] - $a0) }}</td></tr>
         @endforeach</tbody>
         <tfoot><tr><td>Total</td><td class="num">{{ rp($saldoAwal) }}</td><td class="num">{{ rp($saldoAkhir) }}</td><td class="num">{{ rp($saldoAkhir - $saldoAwal) }}</td></tr></tfoot>
     </table></div>

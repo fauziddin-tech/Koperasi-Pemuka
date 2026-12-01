@@ -2,7 +2,7 @@
 @section('title', 'Detail Pinjaman')
 @section('content')
 <div class="page-head"><div><h1>{{ $loan->no_pinjaman ?? 'Pengajuan Pinjaman' }}</h1><span class="badge {{ $loan->status }}">{{ $loan->statusLabel() }}</span></div>
-    @if ($loan->status === 'aktif')<a class="btn primary" href="{{ route('anggota.transfer.create', $loan) }}">💳 Bayar via Transfer</a>@endif</div>
+    @if ($loan->status === 'aktif')<a class="btn primary" href="{{ route('anggota.transfer.create', $loan) }}"><x-icon name="card" /> Bayar via Transfer</a>@endif</div>
 <div class="grid g4" style="margin-bottom:18px">
     <div class="stat"><div class="label">Pokok</div><div class="value">{{ rp($loan->pokok) }}</div><div class="sub">{{ $loan->tenor }} bulan · bunga {{ $loan->bunga_persen }}%/bln</div></div>
     <div class="stat"><div class="label">Angsuran / bulan</div><div class="value">{{ rp(intdiv($loan->pokok, $loan->tenor) + $loan->bungaPerBulan()) }}</div></div>
@@ -27,7 +27,7 @@
     <thead><tr><th>Ke</th><th>Jatuh Tempo</th><th class="num">Pokok</th><th class="num">Bunga</th><th class="num">Jumlah</th><th>Status</th></tr></thead>
     <tbody>@foreach ($loan->installments as $i)
         <tr><td>{{ $i->angsuran_ke }}</td><td>{{ tgl($i->jatuh_tempo) }}</td><td class="num">{{ rp($i->pokok) }}</td><td class="num">{{ rp($i->bunga) }}</td><td class="num">{{ rp($i->jumlah()) }}</td>
-            <td>@if ($i->isLunas())<span class="badge ok">Dibayar {{ tgl($i->tanggal_bayar) }}{{ $i->metode === 'transfer' ? ' (transfer)' : '' }}</span> <a href="{{ route('slip.angsuran', ['ids' => [$i->id]]) }}" target="_blank" rel="noopener" title="Slip">🧾</a>@elseif ($i->isTerlambat())<span class="badge bad">Terlambat</span>@else<span class="badge">Belum</span>@endif</td></tr>
+            <td>@if ($i->isLunas())<span class="badge ok">Dibayar {{ tgl($i->tanggal_bayar) }}{{ $i->metode === 'transfer' ? ' (transfer)' : '' }}</span> <a href="{{ route('slip.angsuran', ['ids' => [$i->id]]) }}" target="_blank" rel="noopener" title="Slip" aria-label="Slip"><x-icon name="receipt" /></a>@elseif ($i->isTerlambat())<span class="badge bad">Terlambat</span>@else<span class="badge">Belum</span>@endif</td></tr>
     @endforeach</tbody>
 </table></div></div>
 @endif

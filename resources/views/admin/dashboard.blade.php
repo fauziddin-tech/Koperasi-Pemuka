@@ -13,13 +13,13 @@
 @if (auth()->user()->isAdmin())
     @php($bk = setting('backup_terakhir'))
     @if (! $bk || \Illuminate\Support\Carbon::parse($bk)->lt(now()->subDays(2)))
-        <div class="alert warn">💾 {{ $bk ? 'Cadangan database terakhir '.\Illuminate\Support\Carbon::parse($bk)->diffForHumans().'.' : 'Belum ada cadangan database.' }}
+        <div class="alert warn"><x-icon name="database" /> {{ $bk ? 'Cadangan database terakhir '.\Illuminate\Support\Carbon::parse($bk)->diffForHumans().'.' : 'Belum ada cadangan database.' }}
             <a href="{{ route('admin.system.index') }}">Buka Cadangan &amp; Cek Sistem</a></div>
     @endif
 @endif
 
 <div class="grid g4" style="margin-bottom:18px">
-    <a class="stat brand" href="{{ route('admin.kas.index') }}" style="text-decoration:none"><div class="label">Saldo Kas &amp; Bank</div><div class="value">{{ rp($saldoKas) }}</div><div class="sub">💵 Tunai {{ rp($kasRingkas['tunai']) }} · 🏦 Bank {{ rp($kasRingkas['bank']) }}</div></a>
+    <a class="stat brand" href="{{ route('admin.kas.index') }}" style="text-decoration:none"><div class="label">Saldo Kas &amp; Bank</div><div class="value">{{ rp($saldoKas) }}</div><div class="sub">Tunai {{ rp($kasRingkas['tunai']) }} · Bank {{ rp($kasRingkas['bank']) }}</div></a>
     <div class="stat"><div class="label">Total Simpanan Anggota</div><div class="value">{{ rp($totalSimpanan) }}</div></div>
     <div class="stat"><div class="label">Pinjaman Beredar</div><div class="value">{{ rp($piutang) }}</div><div class="sub">sisa pokok belum kembali</div></div>
     <div class="stat"><div class="label">Anggota Aktif</div><div class="value">{{ $anggotaAktif }}</div>
@@ -29,7 +29,7 @@
 @php($tf = \App\Models\PaymentConfirmation::with('member')->where('status', 'menunggu')->latest('id')->get())
 @if ($tf->isNotEmpty())
 <div class="alert warn" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <span>💳 <strong>{{ $tf->count() }}</strong> konfirmasi transfer angsuran menunggu pengecekan ({{ $tf->pluck('member.nama')->take(3)->implode(', ') }}{{ $tf->count() > 3 ? ', …' : '' }}).</span>
+    <span><x-icon name="card" /> <strong>{{ $tf->count() }}</strong> konfirmasi transfer angsuran menunggu pengecekan ({{ $tf->pluck('member.nama')->take(3)->implode(', ') }}{{ $tf->count() > 3 ? ', …' : '' }}).</span>
     <a class="btn sm primary" href="{{ route('admin.transfers.index') }}">Periksa</a>
 </div>
 @endif
@@ -51,7 +51,7 @@
 <div class="grid g2">
     <div class="card">
         <h2>Angsuran Terlambat</h2>
-        @include('admin.loans._tagihan_table', ['items' => $terlambat, 'kosong' => 'Tidak ada tunggakan. 👍'])
+        @include('admin.loans._tagihan_table', ['items' => $terlambat, 'kosong' => 'Tidak ada tunggakan.'])
         <a href="{{ route('admin.loans.tagihan') }}">Lihat semua tagihan →</a>
     </div>
     <div class="card">

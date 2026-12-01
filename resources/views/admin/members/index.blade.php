@@ -4,8 +4,8 @@
 <div class="page-head">
     <h1>Anggota</h1>
     <div class="actions">
-        <a class="btn" href="{{ route('admin.members.import') }}">⬆ Impor dari Excel</a>
-        <button class="btn" type="submit" form="cards-form" id="cards-btn">🪪 Cetak Kartu</button>
+        <a class="btn" href="{{ route('admin.members.import') }}"><x-icon name="upload" /> Impor dari Excel</a>
+        <button class="btn" type="submit" form="cards-form" id="cards-btn"><x-icon name="id-card" /> <span id="cards-label">Cetak Kartu</span></button>
         <a class="btn primary" href="{{ route('admin.members.create') }}">+ Tambah Anggota</a>
     </div>
 </div>
@@ -44,9 +44,9 @@
 @push('scripts')
 <script nonce="{{ csp_nonce() }}">
 (function () {
-    var all = document.getElementById('pick-all'), btn = document.getElementById('cards-btn');
+    var all = document.getElementById('pick-all'), btn = document.getElementById('cards-label');
     var picks = function () { return document.querySelectorAll('.pick'); };
-    var upd = function () { var n = document.querySelectorAll('.pick:checked').length; btn.textContent = n ? '🪪 Cetak Kartu (' + n + ')' : '🪪 Cetak Kartu'; };
+    var upd = function () { var n = document.querySelectorAll('.pick:checked').length; btn.textContent = n ? 'Cetak Kartu (' + n + ')' : 'Cetak Kartu'; };
     all && all.addEventListener('change', function () { picks().forEach(function (c) { c.checked = all.checked; }); upd(); });
     picks().forEach(function (c) { c.addEventListener('change', upd); });
 })();

@@ -1,7 +1,7 @@
 @php($m = $card['member'])
 <div class="kartu">
     <div class="k-head">
-        @if ($logo = logo_url())<div class="k-logo has-img"><img src="{{ $logo }}" alt=""></div>@else<div class="k-logo">🤝</div>@endif
+        @if ($logo = logo_url())<div class="k-logo has-img"><img src="{{ $logo }}" alt=""></div>@else<div class="k-logo" style="font-weight:800;font-size:3mm;letter-spacing:.02em">{{ inisial_koperasi() }}</div>@endif
         <div style="min-width:0"><div class="k-org">{{ setting('nama_koperasi') }}</div><div class="k-title">KARTU ANGGOTA</div></div>
     </div>
     <div class="k-body">

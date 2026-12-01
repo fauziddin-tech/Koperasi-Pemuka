@@ -4,7 +4,9 @@
 <div class="field">
     <label>{{ $label }}</label>
     <select name="{{ $name }}">
-        @foreach ($akunList as $a)<option value="{{ $a->id }}" @selected((int) $terpilih === $a->id)>{{ $a->isBank() ? '🏦' : '💵' }} {{ $a->label() }}</option>@endforeach
+        @foreach ($akunList->groupBy(fn ($a) => $a->isBank() ? 'Bank & e-wallet' : 'Tunai') as $grup => $list)
+            <optgroup label="{{ $grup }}">@foreach ($list as $a)<option value="{{ $a->id }}" @selected((int) $terpilih === $a->id)>{{ $a->label() }}</option>@endforeach</optgroup>
+        @endforeach
     </select>
     @isset($hint)<div class="hint">{{ $hint }}</div>@endisset
 </div>

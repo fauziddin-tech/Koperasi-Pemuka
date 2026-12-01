@@ -4,8 +4,8 @@
 <div class="page-head"><div><h1>Kas &amp; Bank</h1><small>Saldo per akun per {{ tgl(today(), 'd F Y') }}. Klik akun untuk melihat buku kas (cocokkan dengan mutasi rekening / uang fisik).</small></div></div>
 <div class="grid g3" style="margin-bottom:18px">
     <div class="stat brand"><div class="label">Total Kas &amp; Bank</div><div class="value">{{ rp($ringkas['total']) }}</div></div>
-    <div class="stat"><div class="label">💵 Tunai</div><div class="value">{{ rp($ringkas['tunai']) }}</div></div>
-    <div class="stat"><div class="label">🏦 Bank / e-wallet</div><div class="value">{{ rp($ringkas['bank']) }}</div></div>
+    <div class="stat"><div class="label"><x-icon name="cash" /> Tunai</div><div class="value">{{ rp($ringkas['tunai']) }}</div></div>
+    <div class="stat"><div class="label"><x-icon name="bank" /> Bank / e-wallet</div><div class="value">{{ rp($ringkas['bank']) }}</div></div>
 </div>
 <div class="card">
     <h2>Saldo per Akun</h2>
@@ -59,7 +59,7 @@
         <tbody>@foreach ($akun as $a)
             <tr><form method="post" action="{{ route('admin.kas.akun.update', $a) }}">@csrf @method('put')
                 @if ($a->jenis === 'tunai')
-                    <td colspan="4"><input type="text" name="nama" value="{{ $a->nama }}" maxlength="80" required style="max-width:260px"> <small class="muted">(uang tunai di bendahara)</small></td><td>-</td><td>✔</td>
+                    <td colspan="4"><input type="text" name="nama" value="{{ $a->nama }}" maxlength="80" required style="max-width:260px"> <small class="muted">(uang tunai di bendahara)</small></td><td>-</td><td><x-icon name="check" style="color:var(--brand)" /></td>
                 @else
                     <td><small class="muted">#{{ $a->id }}</small></td>
                     <td><input type="text" name="bank" value="{{ $a->bank }}" maxlength="40" required></td>

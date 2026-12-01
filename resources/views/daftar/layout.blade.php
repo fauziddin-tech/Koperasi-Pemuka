@@ -9,7 +9,7 @@
     @include('partials.favicon')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="{{ asset('css/home.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}?v=5">
 </head>
 <body>
 @include('partials.pub-nav', ['anchor' => url('/')])

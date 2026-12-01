@@ -12,7 +12,7 @@
     @include('partials.favicon')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="{{ asset('css/home.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}?v=5">
 </head>
 <body>
 
@@ -40,11 +40,11 @@
             </div>
         </div>
         <div class="mock" aria-hidden="true">
-            <div class="float f1"><span class="dot">✅</span> Setoran wajib tercatat</div>
+            <div class="float f1"><span class="dot"><x-icon name="check" /></span> Setoran wajib tercatat</div>
             <div class="phone">
                 <div class="screen">
                     <span class="muted" style="font-size:12px">Portal anggota</span>
-                    <span class="hi">Halo, Bapak/Ibu 👋</span>
+                    <span class="hi">Halo, Bapak/Ibu</span>
                     <div class="bal"><small>Total simpanan</small><b>Rp 600.000</b></div>
                     <div class="row">
                         <div class="chip">Pokok<b>100rb</b></div>
@@ -55,7 +55,7 @@
                     <div class="pay">Bayar via Transfer</div>
                 </div>
             </div>
-            <div class="float f2"><span class="dot">💬</span> Pengingat WhatsApp otomatis</div>
+            <div class="float f2"><span class="dot"><x-icon name="message" /></span> Pengingat WhatsApp otomatis</div>
         </div>
     </div>
 </section>
@@ -131,12 +131,12 @@
             <h2>Transparan dan mudah, langsung dari HP</h2>
         </div>
         <div class="feats">
-            <div class="feat reveal"><span class="ic">📱</span><div><h3>Cek saldo kapan saja</h3><p>Simpanan, jadwal angsuran, dan riwayat transaksi di portal anggota.</p></div></div>
-            <div class="feat reveal"><span class="ic">📝</span><div><h3>Ajukan pinjaman online</h3><p>Isi pengajuan dari rumah, status persetujuan langsung terlihat.</p></div></div>
-            <div class="feat reveal"><span class="ic">🏦</span><div><h3>Bayar via transfer</h3><p>Transfer ke rekening koperasi lalu unggah foto bukti.</p></div></div>
-            <div class="feat reveal"><span class="ic">💬</span><div><h3>Pengingat WhatsApp</h3><p>Diingatkan sebelum jatuh tempo, tidak ada yang terlewat.</p></div></div>
-            <div class="feat reveal"><span class="ic">🧾</span><div><h3>Slip &amp; kartu ber-QR</h3><p>Setiap transaksi punya bukti resmi yang bisa dicek keasliannya.</p></div></div>
-            <div class="feat reveal"><span class="ic">📊</span><div><h3>Laporan terbuka</h3><p>Laporan bulanan dan RAT tersusun otomatis untuk anggota.</p></div></div>
+            <div class="feat reveal"><span class="ic-box"><x-icon name="phone" size="22" /></span><div><h3>Cek saldo kapan saja</h3><p>Simpanan, jadwal angsuran, dan riwayat transaksi di portal anggota.</p></div></div>
+            <div class="feat reveal"><span class="ic-box"><x-icon name="file-pen" size="22" /></span><div><h3>Ajukan pinjaman online</h3><p>Isi pengajuan dari rumah, status persetujuan langsung terlihat.</p></div></div>
+            <div class="feat reveal"><span class="ic-box"><x-icon name="bank" size="22" /></span><div><h3>Bayar via transfer</h3><p>Transfer ke rekening koperasi lalu unggah foto bukti.</p></div></div>
+            <div class="feat reveal"><span class="ic-box"><x-icon name="message" size="22" /></span><div><h3>Pengingat WhatsApp</h3><p>Diingatkan sebelum jatuh tempo, tidak ada yang terlewat.</p></div></div>
+            <div class="feat reveal"><span class="ic-box"><x-icon name="receipt" size="22" /></span><div><h3>Slip &amp; kartu ber-QR</h3><p>Setiap transaksi punya bukti resmi yang bisa dicek keasliannya.</p></div></div>
+            <div class="feat reveal"><span class="ic-box"><x-icon name="chart" size="22" /></span><div><h3>Laporan terbuka</h3><p>Laporan bulanan dan RAT tersusun otomatis untuk anggota.</p></div></div>
         </div>
     </div>
 </section>

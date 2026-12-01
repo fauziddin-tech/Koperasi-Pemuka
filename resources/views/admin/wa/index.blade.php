@@ -13,7 +13,7 @@
     <div class="stat"><div class="label">Akan dikirim bila dijalankan sekarang</div><div class="value">{{ $preview['nonaktif'] ? '-' : $preview['dilewati'] }}</div>
         <div class="sub">{{ $preview['nonaktif'] ? implode(' ', $preview['detail']) : ($preview['tanpa_hp'] ? $preview['tanpa_hp'].' angsuran dilewati (anggota tanpa no. HP)' : 'pesan pengingat') }}</div></div>
     <div class="stat"><div class="label">Jadwal otomatis</div><div class="value" style="font-size:1rem">Setiap hari 08.00 WIB</div>
-        <div class="sub">{!! $tokenCron ? 'Dipicu GitHub Actions ✔' : '<span style="color:var(--danger)">DEPLOY_TOKEN belum ada di .env server</span>' !!}</div></div>
+        <div class="sub">{!! $tokenCron ? 'Aktif, dipicu GitHub Actions' : '<span style="color:var(--danger)">DEPLOY_TOKEN belum ada di .env server</span>' !!}</div></div>
 </div>
 
 <div class="grid g2">
