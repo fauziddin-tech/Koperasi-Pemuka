@@ -21,7 +21,10 @@
         <div class="field"><label>Tujuan / Keperluan</label><input type="text" name="tujuan" value="{{ old('tujuan') }}" maxlength="255"></div>
         <div class="field"><label>Tanggal Pengajuan</label><input type="date" name="tanggal_pengajuan" value="{{ old('tanggal_pengajuan', today()->toDateString()) }}" max="{{ today()->toDateString() }}" required></div>
         <label class="check"><input type="checkbox" name="langsung_cair" value="1" id="cair" @checked(old('langsung_cair'))> Langsung setujui &amp; cairkan</label>
-        <div class="field" id="cair-wrap"><label>Tanggal Pencairan</label><input type="date" name="tanggal_cair" value="{{ old('tanggal_cair', today()->toDateString()) }}" max="{{ today()->toDateString() }}"></div>
+        <div id="cair-wrap" class="grid g2">
+            <div class="field"><label>Tanggal Pencairan</label><input type="date" name="tanggal_cair" value="{{ old('tanggal_cair', today()->toDateString()) }}" max="{{ today()->toDateString() }}"></div>
+            @include('partials.kas-select', ['name' => 'kas_account_id', 'label' => 'Dicairkan dari'])
+        </div>
         <div class="actions"><button class="btn primary">Simpan</button><a class="btn" href="{{ route('admin.loans.index') }}">Batal</a></div>
     </form>
 </div>

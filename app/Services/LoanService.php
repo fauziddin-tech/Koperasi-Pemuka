@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\ActivityLog;
 use App\Models\Installment;
+use App\Models\KasAccount;
 use App\Models\Loan;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -38,17 +39,18 @@ class LoanService
         return $rows;
     }
 
-    public function setujui(Loan $loan, string $tanggalCair, int $prosesOleh): Loan
+    public function setujui(Loan $loan, string $tanggalCair, int $prosesOleh, ?int $kasId = null): Loan
     {
         if ($loan->status !== 'pengajuan') {
             throw new InvalidArgumentException('Hanya pengajuan yang bisa disetujui.');
         }
 
-        return DB::transaction(function () use ($loan, $tanggalCair, $prosesOleh) {
+        return DB::transaction(function () use ($loan, $tanggalCair, $prosesOleh, $kasId) {
             $loan->fill([
                 'status' => 'aktif',
                 'tanggal_cair' => $tanggalCair,
                 'diproses_oleh' => $prosesOleh,
+                'kas_account_id' => $kasId ?? KasAccount::tunaiId(),
             ]);
             $loan->no_pinjaman = $this->nomorBaru($tanggalCair);
             $loan->save();
@@ -76,13 +78,20 @@ class LoanService
      *
      * @return list<Installment>
      */
-    public function bayar(Loan $loan, int $jumlahAngsuran, string $tanggal, int $denda, int $penerima, string $metode = 'tunai', ?int $konfirmasiId = null): array
+    public function bayar(Loan $loan, int $jumlahAngsuran, string $tanggal, int $denda, int $penerima, string $metode = 'tunai', ?int $konfirmasiId = null, ?int $kasId = null): array
     {
+        if ($kasId) {
+            $metode = KasAccount::find($kasId)?->isBank() ? 'transfer' : 'tunai';
+        } else {
+            $kasId = $metode === 'transfer'
+                ? (KasAccount::aktif()->where('jenis', 'bank')->orderBy('urutan')->orderBy('id')->value('id') ?? KasAccount::tunaiId())
+                : KasAccount::tunaiId();
+        }
         if ($loan->status !== 'aktif') {
             throw new InvalidArgumentException('Pinjaman tidak dalam status berjalan.');
         }
 
-        return DB::transaction(function () use ($loan, $jumlahAngsuran, $tanggal, $denda, $penerima, $metode, $konfirmasiId) {
+        return DB::transaction(function () use ($loan, $jumlahAngsuran, $tanggal, $denda, $penerima, $metode, $konfirmasiId, $kasId) {
             $belum = $loan->installments()->whereNull('tanggal_bayar')->orderBy('angsuran_ke')
                 ->lockForUpdate()->limit($jumlahAngsuran)->get();
             if ($belum->isEmpty()) {
@@ -95,6 +104,7 @@ class LoanService
                     'denda' => $idx === 0 ? $denda : 0,
                     'metode' => $metode,
                     'payment_confirmation_id' => $konfirmasiId,
+                    'kas_account_id' => $kasId,
                     'diterima_oleh' => $penerima,
                 ]);
                 $dibayar[] = $inst;
@@ -118,7 +128,7 @@ class LoanService
             if ($inst->payment_confirmation_id) {
                 throw new InvalidArgumentException('Angsuran ini dibayar lewat konfirmasi transfer yang sudah diterima; tidak bisa dibatalkan dari sini.');
             }
-            $inst->update(['tanggal_bayar' => null, 'denda' => 0, 'metode' => null, 'diterima_oleh' => null]);
+            $inst->update(['tanggal_bayar' => null, 'denda' => 0, 'metode' => null, 'kas_account_id' => null, 'diterima_oleh' => null]);
             if ($loan->status === 'lunas') {
                 $loan->update(['status' => 'aktif', 'tanggal_lunas' => null]);
             }

@@ -15,7 +15,7 @@ class Saving extends Model
 
     public const TIPE = ['setor' => 'Setoran', 'tarik' => 'Penarikan'];
 
-    protected $fillable = ['member_id', 'jenis', 'tipe', 'jumlah', 'tanggal', 'periode', 'keterangan', 'created_by'];
+    protected $fillable = ['member_id', 'jenis', 'tipe', 'jumlah', 'tanggal', 'periode', 'keterangan', 'created_by', 'kas_account_id'];
 
     protected function casts(): array
     {
@@ -35,5 +35,10 @@ class Saving extends Model
     public function jenisLabel(): string
     {
         return self::JENIS[$this->jenis] ?? $this->jenis;
+    }
+
+    public function kas(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(KasAccount::class, 'kas_account_id');
     }
 }

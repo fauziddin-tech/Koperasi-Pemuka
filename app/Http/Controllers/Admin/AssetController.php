@@ -92,6 +92,7 @@ class AssetController extends Controller
             'cara_dilepas' => ['required', Rule::in(array_keys(Asset::CARA_DILEPAS))],
             'nilai_jual' => ['nullable', 'integer', 'min:0'],
             'catatan' => ['nullable', 'string', 'max:255'],
+            'kas_jual_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)],
         ], [], ['tanggal_dilepas' => 'tanggal dilepas', 'cara_dilepas' => 'cara pelepasan', 'nilai_jual' => 'nilai jual']);
         if ($data['cara_dilepas'] !== 'dijual') {
             $data['nilai_jual'] = 0;
@@ -100,6 +101,7 @@ class AssetController extends Controller
         $asset->update([
             'status' => 'dilepas', 'tanggal_dilepas' => $data['tanggal_dilepas'], 'cara_dilepas' => $data['cara_dilepas'],
             'nilai_jual' => $data['nilai_jual'] ?? 0, 'keterangan' => $ket,
+            'kas_jual_id' => $data['cara_dilepas'] === 'dijual' ? ($data['kas_jual_id'] ?? \App\Models\KasAccount::tunaiId()) : null,
         ]);
         $laba = $asset->fresh()->labaPelepasan();
         ActivityLog::catat('inventaris.lepas', "Inventaris {$asset->kode} dilepas ({$data['cara_dilepas']}), ".($laba >= 0 ? 'laba ' : 'rugi ').Rupiah::format(abs($laba)));
@@ -134,11 +136,13 @@ class AssetController extends Controller
             'lokasi' => ['nullable', 'string', 'max:255'],
             'kondisi' => ['required', Rule::in(array_keys(Asset::KONDISI))],
             'keterangan' => ['nullable', 'string', 'max:2000'],
+            'kas_beli_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)],
         ], ['nilai_residu.lte' => 'Nilai residu tidak boleh melebihi harga perolehan.'], [
             'tanggal_perolehan' => 'tanggal perolehan', 'harga_perolehan' => 'harga perolehan', 'umur_tahun' => 'umur ekonomis', 'nilai_residu' => 'nilai residu',
         ]);
         $data['umur_bulan'] = $data['kategori'] === 'tanah' ? 0 : (int) round($data['umur_tahun'] * 12);
         $data['nilai_residu'] = $data['nilai_residu'] ?? 0;
+        $data['kas_beli_id'] = $data['sumber'] === 'beli' ? ($data['kas_beli_id'] ?? \App\Models\KasAccount::tunaiId()) : null;
         unset($data['umur_tahun']);
 
         return $data;

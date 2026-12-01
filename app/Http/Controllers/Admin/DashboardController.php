@@ -24,6 +24,7 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', [
             'saldoKas' => $finance->saldoKas($today),
+            'kasRingkas' => $finance->saldoTunaiBank($today),
             'totalSimpanan' => $finance->totalSimpanan(),
             'piutang' => $finance->piutang(),
             'anggotaAktif' => $anggotaAktif,

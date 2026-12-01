@@ -52,7 +52,9 @@ class SavingController extends Controller
             'tanggal' => ['required', 'date', 'before_or_equal:today'],
             'periode' => ['nullable', 'date_format:Y-m'],
             'keterangan' => ['nullable', 'string', 'max:255'],
+            'kas_account_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)],
         ]);
+        $data['kas_account_id'] = $data['kas_account_id'] ?? \App\Models\KasAccount::tunaiId();
 
         $saving = DB::transaction(function () use ($data, $request) {
             $member = Member::lockForUpdate()->findOrFail($data['member_id']);
@@ -110,16 +112,18 @@ class SavingController extends Controller
             'jumlah' => ['required', 'integer', 'min:1000'],
             'member_ids' => ['required', 'array', 'min:1'],
             'member_ids.*' => ['integer', 'exists:members,id'],
+            'kas_account_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)],
         ], ['member_ids.required' => 'Pilih minimal satu anggota.']);
+        $kasId = $data['kas_account_id'] ?? \App\Models\KasAccount::tunaiId();
 
-        $n = DB::transaction(function () use ($data, $request) {
+        $n = DB::transaction(function () use ($data, $request, $kasId) {
             $sudah = Saving::where('jenis', 'wajib')->where('tipe', 'setor')->where('periode', $data['periode'])->pluck('member_id')->all();
             $ids = Member::aktif()->whereIn('id', $data['member_ids'])->whereNotIn('id', $sudah)->pluck('id');
             foreach ($ids as $id) {
                 Saving::create([
                     'member_id' => $id, 'jenis' => 'wajib', 'tipe' => 'setor', 'jumlah' => $data['jumlah'],
                     'tanggal' => $data['tanggal'], 'periode' => $data['periode'],
-                    'keterangan' => 'Simpanan wajib '.$data['periode'], 'created_by' => $request->user()->id,
+                    'keterangan' => 'Simpanan wajib '.$data['periode'], 'created_by' => $request->user()->id, 'kas_account_id' => $kasId,
                 ]);
             }
             ActivityLog::catat('simpanan.massal', "Setor wajib massal {$data['periode']} untuk {$ids->count()} anggota");

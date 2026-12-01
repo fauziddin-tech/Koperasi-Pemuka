@@ -12,7 +12,8 @@
     <form method="post" action="{{ route('admin.savings.massal.store') }}" class="stack">
         @csrf
         <input type="hidden" name="periode" value="{{ $periode }}">
-        <div class="grid g3">
+        <div class="grid g4">
+            @include('partials.kas-select', ['name' => 'kas_account_id', 'label' => 'Diterima di'])
             <div class="field"><label>Periode</label><input type="text" value="{{ tgl($periode.'-01', 'F Y') }}" disabled></div>
             <div class="field"><label>Tanggal bayar</label><input type="date" name="tanggal" value="{{ today()->toDateString() }}" max="{{ today()->toDateString() }}" required></div>
             <div class="field"><label>Nominal per anggota (Rp)</label><input type="text" name="jumlah" value="{{ $wajib }}" data-rupiah inputmode="numeric" required></div>

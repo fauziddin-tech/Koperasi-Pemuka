@@ -28,6 +28,7 @@
             <div class="field"><label>Nilai sisa di akhir umur (Rp)</label><input type="text" name="nilai_residu" value="{{ old('nilai_residu', $asset->nilai_residu) }}" data-rupiah inputmode="numeric"><div class="hint">Biasanya 0.</div></div>
             <div class="field"><label>Kondisi</label><select name="kondisi">@foreach (\App\Models\Asset::KONDISI as $k => $v)<option value="{{ $k }}" @selected(old('kondisi', $asset->kondisi) === $k)>{{ $v }}</option>@endforeach</select></div>
         </div>
+        <div id="kas-beli-wrap">@include('partials.kas-select', ['name' => 'kas_beli_id', 'label' => 'Dibayar dari (bila dibeli)', 'selected' => $asset->kas_beli_id])</div>
         <div class="field"><label>Lokasi / pemegang</label><input type="text" name="lokasi" value="{{ old('lokasi', $asset->lokasi) }}" maxlength="255" placeholder="mis. Sekretariat Pos RW / dipegang Bendahara"></div>
         <div class="field"><label>Keterangan <small>(opsional)</small></label><textarea name="keterangan" rows="2">{{ old('keterangan', $asset->keterangan) }}</textarea></div>
         <div class="actions"><button class="btn primary">Simpan</button><a class="btn" href="{{ $asset->exists ? route('admin.assets.show', $asset) : route('admin.assets.index') }}">Batal</a></div>
@@ -35,6 +36,8 @@
 </div>
 @push('scripts')
 <script>
+(function () { var s = document.querySelector('select[name=sumber]'), w = document.getElementById('kas-beli-wrap');
+  var f = function () { w.style.display = s.value === 'beli' ? '' : 'none'; }; s.addEventListener('change', f); f(); })();
 document.getElementById('kategori').addEventListener('change', function (e) {
     var o = e.target.selectedOptions[0]; document.getElementById('umur').value = o.dataset.umur;
 });

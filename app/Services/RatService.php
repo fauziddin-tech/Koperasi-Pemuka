@@ -85,10 +85,13 @@ class RatService
         $akumulasi = ($kum['pendapatan'] - $kum['biaya']) - $shuTahunBerjalan - $shuDibagikan;
 
         $aktiva = $kas + $piutang + $aset['nilai_buku'];
+        $kasSplit = $this->finance->saldoTunaiBank($tgl);
         $pasiva = array_sum($simpanan) + $modalHibah + $lainLain + $akumulasi + $shuTahunBerjalan;
 
         return [
             'kas' => $kas,
+            'kas_tunai' => $kasSplit['tunai'],
+            'kas_bank' => $kasSplit['bank'],
             'piutang' => $piutang,
             'aset' => $aset,
             'total_aktiva' => $aktiva,

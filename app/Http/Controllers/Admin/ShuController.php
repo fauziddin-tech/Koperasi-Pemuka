@@ -67,12 +67,13 @@ class ShuController extends Controller
     /** Finalkan SHU: bagikan ke simpanan sukarela anggota, atau catat dibayar tunai. */
     public function finalize(Request $request, ShuPeriod $shuPeriod)
     {
-        $data = $request->validate(['metode' => ['required', Rule::in(['sukarela', 'tunai'])]]);
+        $data = $request->validate(['metode' => ['required', Rule::in(['sukarela', 'tunai'])], 'kas_account_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('kas_accounts', 'id')->where('aktif', true)]]);
+        $kasId = $data['kas_account_id'] ?? \App\Models\KasAccount::tunaiId();
         if ($shuPeriod->status === 'final') {
             return back()->with('error', 'SHU sudah final.');
         }
 
-        DB::transaction(function () use ($shuPeriod, $data, $request) {
+        DB::transaction(function () use ($shuPeriod, $data, $request, $kasId) {
             $tanggal = today()->toDateString();
             $total = (int) $shuPeriod->allocations()->sum('total');
             if ($total > 0) {
@@ -80,14 +81,14 @@ class ShuController extends Controller
                 CashEntry::create([
                     'tipe' => 'keluar', 'kategori' => 'pembagian_shu', 'jumlah' => $total, 'tanggal' => $tanggal,
                     'keterangan' => "Pembagian SHU tahun {$shuPeriod->tahun} (".($data['metode'] === 'sukarela' ? 'ke simpanan sukarela' : 'tunai').')',
-                    'created_by' => $request->user()->id,
+                    'created_by' => $request->user()->id, 'kas_account_id' => $kasId,
                 ]);
                 // ...dan bila metode sukarela, langsung masuk lagi sebagai simpanan sukarela tiap anggota.
                 if ($data['metode'] === 'sukarela') {
                     foreach ($shuPeriod->allocations()->where('total', '>', 0)->get() as $a) {
                         Saving::create([
                             'member_id' => $a->member_id, 'jenis' => 'sukarela', 'tipe' => 'setor', 'jumlah' => $a->total,
-                            'tanggal' => $tanggal, 'keterangan' => "SHU tahun {$shuPeriod->tahun}", 'created_by' => $request->user()->id,
+                            'tanggal' => $tanggal, 'keterangan' => "SHU tahun {$shuPeriod->tahun}", 'created_by' => $request->user()->id, 'kas_account_id' => $kasId,
                         ]);
                     }
                 }

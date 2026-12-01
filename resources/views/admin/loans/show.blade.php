@@ -46,6 +46,7 @@
             <form method="post" action="{{ route('admin.loans.approve', $loan) }}" class="stack" data-confirm="Setujui dan cairkan pinjaman {{ rp($loan->pokok) }}?">
                 @csrf
                 <div class="field"><label>Tanggal pencairan</label><input type="date" name="tanggal_cair" value="{{ today()->toDateString() }}" max="{{ today()->toDateString() }}" required></div>
+                @include('partials.kas-select', ['name' => 'kas_account_id', 'label' => 'Dicairkan dari'])
                 <button class="btn primary">Setujui &amp; Cairkan</button>
             </form>
             <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
@@ -66,7 +67,7 @@
                     <div class="field"><label>Tanggal bayar</label><input type="date" name="tanggal" value="{{ today()->toDateString() }}" max="{{ today()->toDateString() }}" required></div>
                     <div class="field"><label>Denda (Rp)</label><input type="text" name="denda" value="0" data-rupiah inputmode="numeric"></div>
                 </div>
-                <div class="field"><label>Metode</label><select name="metode" style="max-width:220px"><option value="tunai">Tunai</option><option value="transfer">Transfer bank</option></select></div>
+                @include('partials.kas-select', ['name' => 'kas_account_id', 'label' => 'Diterima di', 'hint' => 'Pilih rekening bank bila angsuran dibayar lewat transfer.'])
                 <button class="btn primary">Catat Pembayaran</button>
             </form>
         @else

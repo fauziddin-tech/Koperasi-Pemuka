@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Installment extends Model
 {
-    protected $fillable = ['loan_id', 'angsuran_ke', 'jatuh_tempo', 'pokok', 'bunga', 'denda', 'tanggal_bayar', 'metode', 'payment_confirmation_id', 'diterima_oleh'];
+    protected $fillable = ['loan_id', 'angsuran_ke', 'jatuh_tempo', 'pokok', 'bunga', 'denda', 'tanggal_bayar', 'metode', 'payment_confirmation_id', 'diterima_oleh', 'kas_account_id'];
 
     protected function casts(): array
     {
@@ -38,5 +38,10 @@ class Installment extends Model
     public function isTerlambat(): bool
     {
         return ! $this->isLunas() && $this->jatuh_tempo->lt(today());
+    }
+
+    public function kas(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(KasAccount::class, 'kas_account_id');
     }
 }

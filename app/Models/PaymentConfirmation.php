@@ -63,12 +63,24 @@ class PaymentConfirmation extends Model
         return self::STATUS[$this->status] ?? $this->status;
     }
 
-    /** Daftar rekening koperasi dari Pengaturan: [['bank'=>..,'nomor'=>..,'nama'=>..], ...] */
+    /** Rekening koperasi untuk pembayaran transfer: [['id'=>..,'bank'=>..,'nomor'=>..,'nama'=>..], ...] */
     public static function rekeningKoperasi(): array
     {
-        $list = json_decode((string) Setting::get('rekening'), true);
+        return KasAccount::aktif()->where('jenis', 'bank')->where('tampil_transfer', true)->orderBy('urutan')->orderBy('id')->get()
+            ->map(fn ($a) => ['id' => $a->id, 'bank' => $a->bank ?: $a->nama, 'nomor' => (string) $a->nomor, 'nama' => (string) $a->atas_nama])
+            ->filter(fn ($r) => $r['nomor'] !== '')->values()->all();
+    }
 
-        return array_values(array_filter(is_array($list) ? $list : [], fn ($r) => ! empty($r['bank']) && ! empty($r['nomor'])));
+    /** Akun bank yang dituju anggota (dicocokkan dari label rekening), fallback bank pertama. */
+    public function kasTujuanId(): int
+    {
+        foreach (self::rekeningKoperasi() as $r) {
+            if (self::rekeningLabel($r) === $this->rekening_tujuan) {
+                return $r['id'];
+            }
+        }
+
+        return KasAccount::aktif()->where('jenis', 'bank')->orderBy('urutan')->orderBy('id')->value('id') ?? KasAccount::tunaiId();
     }
 
     public static function rekeningLabel(array $r): string

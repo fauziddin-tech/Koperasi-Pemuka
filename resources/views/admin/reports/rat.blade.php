@@ -83,7 +83,8 @@
             <thead><tr><th>Pos</th><th class="num">{{ $tahun }}</th><th class="num">{{ $tahun - 1 }}</th></tr></thead>
             <tbody>
                 <tr><td colspan="3"><strong>AKTIVA</strong></td></tr>
-                <tr class="sub"><td>Kas &amp; Bank</td><td class="num">{{ rp($n['kas']) }}</td><td class="num">{{ rp($nl['kas']) }}</td></tr>
+                <tr class="sub"><td>Kas Tunai</td><td class="num">{{ rp($n['kas_tunai']) }}</td><td class="num">{{ rp($nl['kas_tunai']) }}</td></tr>
+                <tr class="sub"><td>Bank / e-wallet</td><td class="num">{{ rp($n['kas_bank']) }}</td><td class="num">{{ rp($nl['kas_bank']) }}</td></tr>
                 <tr class="sub"><td>Piutang Pinjaman Anggota</td><td class="num">{{ rp($n['piutang']) }}</td><td class="num">{{ rp($nl['piutang']) }}</td></tr>
                 @if ($n['aset']['harga'] || $nl['aset']['harga'])
                     <tr class="sub"><td>Inventaris (harga perolehan)</td><td class="num">{{ rp($n['aset']['harga']) }}</td><td class="num">{{ rp($nl['aset']['harga']) }}</td></tr>
