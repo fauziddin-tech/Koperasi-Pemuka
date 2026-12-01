@@ -81,7 +81,7 @@ class KoperasiTest extends TestCase
     public function test_semua_halaman_portal_anggota_tampil(): void
     {
         $this->seed(DemoSeeder::class);
-        $user = User::where('username', 'kp-0001')->first();
+        $user = User::where('username', '081234567801')->first();
         $loan = $user->member->loans()->first();
         foreach ([route('anggota.dashboard'), route('anggota.simpanan'), route('anggota.pinjaman'), route('anggota.pinjaman.show', $loan), route('anggota.pinjaman.ajukan'), route('anggota.shu')] as $url) {
             $this->actingAs($user)->get($url)->assertOk();
@@ -91,7 +91,7 @@ class KoperasiTest extends TestCase
     public function test_hak_akses_per_peran(): void
     {
         $this->seed(DemoSeeder::class);
-        $anggota = User::where('username', 'kp-0001')->first();
+        $anggota = User::where('username', '081234567801')->first();
         $bendahara = User::where('username', 'bendahara')->first();
 
         $this->actingAs($anggota)->get(route('admin.dashboard'))->assertForbidden();

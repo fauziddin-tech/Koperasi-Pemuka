@@ -122,7 +122,7 @@ class MemberImportTest extends TestCase
         $this->assertSame('KP-0002', $eko->no_anggota);
         $this->assertSame('2025-06-01', $eko->tanggal_masuk->toDateString());
         $this->assertSame(['pokok' => 100000, 'wajib' => 300000, 'sukarela' => 0, 'total' => 400000], $eko->saldoSimpanan());
-        $this->assertSame('kp-0002', $eko->user->username);
+        $this->assertSame('081311112222', $eko->user->username);
         $fitri = Member::firstWhere('nama', 'Fitri');
         $this->assertSame('KP-0003', $fitri->no_anggota);
         $this->assertSame(150000, $fitri->saldoSimpanan()['pokok']);

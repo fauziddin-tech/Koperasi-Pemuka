@@ -12,7 +12,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * Data contoh untuk mencoba aplikasi (JANGAN dijalankan di server produksi).
- * Login: admin / password123, bendahara / password123, kp-0001 / password123
+ * Login: admin / password123, bendahara / password123, anggota: 081234567801 / PIN 482916
  */
 class DemoSeeder extends Seeder
 {
@@ -33,7 +33,7 @@ class DemoSeeder extends Seeder
                 'no_hp' => $hp, 'tanggal_masuk' => $mulai, 'status' => 'aktif',
             ]);
             if ($i === 0) {
-                $u = User::create(['name' => $nama, 'username' => 'kp-0001', 'role' => 'anggota', 'password' => 'password123']);
+                $u = User::create(['name' => $nama, 'username' => '081234567801', 'role' => 'anggota', 'password' => '482916']);
                 $m->update(['user_id' => $u->id]);
             }
             Saving::create(['member_id' => $m->id, 'jenis' => 'pokok', 'tipe' => 'setor', 'jumlah' => (int) Setting::get('simpanan_pokok'), 'tanggal' => $mulai, 'created_by' => $admin->id]);

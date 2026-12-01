@@ -98,10 +98,10 @@ php artisan migrate --seed --seeder=DemoSeeder   # data contoh
 php artisan serve
 ```
 
-Akun contoh dari `DemoSeeder` (password semuanya `password123`):
+Akun contoh dari `DemoSeeder` (pengurus memakai password `password123`):
 - `admin` (Admin)
 - `bendahara` (Bendahara)
-- `kp-0001` (Anggota)
+- `081234567801` dengan PIN `482916` (Anggota)
 
 Menjalankan tes:
 

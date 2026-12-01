@@ -48,7 +48,7 @@
                 <a href="{{ route('anggota.kartu') }}" @class(['on' => request()->routeIs('anggota.kartu')])>Kartu Anggota</a>
             @endif
             <div class="sep">Akun</div>
-            <a href="{{ route('password.edit') }}" @class(['on' => request()->routeIs('password.edit')])>Ganti Password</a>
+            <a href="{{ route('password.edit') }}" @class(['on' => request()->routeIs('password.edit')])>{{ $u->role === 'anggota' ? 'Ganti PIN' : 'Ganti Password' }}</a>
         </nav>
     </aside>
     <div class="main">

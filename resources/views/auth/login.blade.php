@@ -15,17 +15,33 @@
     <form method="post" action="{{ url('/login') }}" class="stack">
         @csrf
         <div class="field">
-            <label for="username">Username / No. Anggota</label>
-            <input type="text" id="username" name="username" value="{{ old('username') }}" autocomplete="username" autocapitalize="none" required autofocus>
+            <label for="username" id="lbl-user">No. HP</label>
+            <input type="text" id="username" name="username" value="{{ old('username') }}" autocomplete="username" autocapitalize="none" inputmode="tel" placeholder="08xxxxxxxxxx" required autofocus>
+
         </div>
         <div class="field">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <label for="password" id="lbl-pass">PIN</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" placeholder="6 angka" inputmode="numeric" required>
         </div>
         <label class="check"><input type="checkbox" name="remember" value="1"> Ingat saya di perangkat ini</label>
         <button class="btn primary" type="submit">Masuk</button>
-        <small>Lupa password? Hubungi pengurus koperasi untuk reset.</small>
+        <small>Lupa PIN? Hubungi pengurus koperasi untuk reset PIN.</small>
+        <small><a href="#" id="mode-pengurus">Masuk sebagai pengurus (username &amp; password) →</a></small>
     </form>
 </div>
+<script>
+(function () {
+    var a = document.getElementById('mode-pengurus'), u = document.getElementById('username'), p = document.getElementById('password'), pengurus = false;
+    a.addEventListener('click', function (e) {
+        e.preventDefault(); pengurus = !pengurus;
+        document.getElementById('lbl-user').textContent = pengurus ? 'Username' : 'No. HP';
+        document.getElementById('lbl-pass').textContent = pengurus ? 'Password' : 'PIN';
+        u.inputMode = pengurus ? 'text' : 'tel'; u.placeholder = pengurus ? 'username pengurus' : '08xxxxxxxxxx';
+        p.inputMode = pengurus ? 'text' : 'numeric'; p.placeholder = pengurus ? '' : '6 angka';
+        a.innerHTML = pengurus ? '← Masuk sebagai anggota (No. HP &amp; PIN)' : 'Masuk sebagai pengurus (username &amp; password) →';
+        u.focus();
+    });
+})();
+</script>
 </body>
 </html>

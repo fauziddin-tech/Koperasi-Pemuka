@@ -103,7 +103,7 @@ class RatReportTest extends TestCase
         $this->actingAs($admin)->get(route('admin.reports.rat'))->assertOk();
         $this->actingAs($admin)->get(route('admin.reports.rat', ['tahun' => 1900]))->assertOk();
 
-        $anggota = User::where('username', 'kp-0001')->first();
+        $anggota = User::where('username', '081234567801')->first();
         $this->actingAs($anggota)->get(route('admin.reports.rat'))->assertForbidden();
     }
 }

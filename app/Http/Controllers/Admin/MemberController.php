@@ -7,7 +7,7 @@ use App\Models\ActivityLog;
 use App\Models\Member;
 use App\Models\Saving;
 use App\Models\Setting;
-use App\Models\User;
+use App\Services\MemberAccountService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -62,7 +62,7 @@ class MemberController extends Controller
 
         return redirect()->route('admin.members.show', $member)
             ->with('success', 'Anggota berhasil ditambahkan.')
-            ->with('akun_baru', $password ? ['username' => $member->user->username, 'password' => $password] : null);
+            ->with('akun_baru', $password ? $this->infoAkun($member, $password) : null);
     }
 
     public function show(Member $member)
@@ -85,6 +85,7 @@ class MemberController extends Controller
     {
         $member->update($this->validated($request, $member));
         $member->user?->update(['name' => $member->nama]);
+        app(MemberAccountService::class)->sinkronUsername($member->fresh('user'));
         ActivityLog::catat('anggota.ubah', "Data anggota {$member->no_anggota} diubah");
 
         return redirect()->route('admin.members.show', $member)->with('success', 'Data anggota disimpan.');
@@ -96,8 +97,8 @@ class MemberController extends Controller
         $password = $this->buatAkun($member);
         ActivityLog::catat('anggota.akun', "Akun portal {$member->no_anggota} dibuat/direset");
 
-        return back()->with('success', 'Akun portal anggota siap.')
-            ->with('akun_baru', ['username' => $member->fresh()->user->username, 'password' => $password]);
+        return back()->with('success', 'Akun portal anggota siap. Kirim No. HP & PIN berikut ke anggota.')
+            ->with('akun_baru', $this->infoAkun($member->fresh('user'), $password));
     }
 
     public function keluar(Request $request, Member $member)
@@ -112,23 +113,18 @@ class MemberController extends Controller
         return back()->with('success', 'Anggota ditandai keluar. Silakan proses penarikan simpanan pokok & wajib di menu Simpanan.');
     }
 
+    private function infoAkun(Member $member, string $pin): array
+    {
+        return [
+            'username' => $member->user->username,
+            'password' => $pin,
+            'wa' => wa_link($member->no_hp, MemberAccountService::pesanLogin($member, $pin)),
+        ];
+    }
+
     private function buatAkun(Member $member): string
     {
-        $password = Str::lower(Str::random(4)).random_int(1000, 9999);
-        if ($member->user) {
-            $member->user->update(['password' => $password, 'is_active' => $member->status === 'aktif']);
-        } else {
-            $user = User::create([
-                'name' => $member->nama,
-                'username' => Str::lower($member->no_anggota),
-                'role' => 'anggota',
-                'password' => $password,
-            ]);
-            $member->update(['user_id' => $user->id]);
-            $member->setRelation('user', $user);
-        }
-
-        return $password;
+        return app(MemberAccountService::class)->buatAtauReset($member);
     }
 
     private function validated(Request $request, ?Member $member = null): array
