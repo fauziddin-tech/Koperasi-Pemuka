@@ -511,6 +511,7 @@ class ComposerStaticInita3c81f406daea94d6523d3d70544141d
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
         'App\\Http\\Controllers\\CronController' => __DIR__ . '/../..' . '/app/Http/Controllers/CronController.php',
         'App\\Http\\Controllers\\DeployController' => __DIR__ . '/../..' . '/app/Http/Controllers/DeployController.php',
+        'App\\Http\\Controllers\\HomeController' => __DIR__ . '/../..' . '/app/Http/Controllers/HomeController.php',
         'App\\Http\\Controllers\\InstallController' => __DIR__ . '/../..' . '/app/Http/Controllers/InstallController.php',
         'App\\Http\\Controllers\\MemberPhotoController' => __DIR__ . '/../..' . '/app/Http/Controllers/MemberPhotoController.php',
         'App\\Http\\Controllers\\SlipController' => __DIR__ . '/../..' . '/app/Http/Controllers/SlipController.php',

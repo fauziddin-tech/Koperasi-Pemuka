@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Anggota;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\MemberPhotoController;
 use App\Http\Controllers\SlipController;
@@ -19,8 +20,10 @@ Route::get('/verifikasi/{kode}', [CardController::class, 'verify'])->name('kartu
 Route::get('/verifikasi-slip/{kode}', [SlipController::class, 'verifikasi'])->name('slip.verifikasi')->middleware('throttle:30,1');
 Route::get('/verifikasi/{kode}/foto', [MemberPhotoController::class, 'verify'])->name('kartu.verifikasi.foto')->middleware('throttle:60,1');
 
+// Halaman depan publik; pengguna yang sudah login langsung diarahkan ke berandanya
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
 Route::middleware('auth')->group(function () {
-    Route::get('/', [AuthController::class, 'home'])->name('home');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/password', [AuthController::class, 'editPassword'])->name('password.edit');
     Route::put('/password', [AuthController::class, 'updatePassword'])->name('password.update');

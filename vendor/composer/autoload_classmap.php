@@ -26,6 +26,7 @@ return array(
     'App\\Http\\Controllers\\Controller' => $baseDir . '/app/Http/Controllers/Controller.php',
     'App\\Http\\Controllers\\CronController' => $baseDir . '/app/Http/Controllers/CronController.php',
     'App\\Http\\Controllers\\DeployController' => $baseDir . '/app/Http/Controllers/DeployController.php',
+    'App\\Http\\Controllers\\HomeController' => $baseDir . '/app/Http/Controllers/HomeController.php',
     'App\\Http\\Controllers\\InstallController' => $baseDir . '/app/Http/Controllers/InstallController.php',
     'App\\Http\\Controllers\\MemberPhotoController' => $baseDir . '/app/Http/Controllers/MemberPhotoController.php',
     'App\\Http\\Controllers\\SlipController' => $baseDir . '/app/Http/Controllers/SlipController.php',
