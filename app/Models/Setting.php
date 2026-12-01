@@ -19,6 +19,8 @@ class Setting extends Model
         'nama_koperasi' => 'Koperasi Simpan Pinjam Warga Pemuka',
         'alamat_koperasi' => '',
         'no_wa_koperasi' => '',
+        'nama_ketua' => '',
+        'jabatan_ttd' => 'Ketua',
         'simpanan_pokok' => 100000,
         'simpanan_wajib' => 50000,
         'bunga_pinjaman' => 1.5,
