@@ -1,0 +1,22 @@
+name: Pengingat WhatsApp Harian
+
+# Memicu pengingat jatuh tempo angsuran di server setiap hari pukul 08.00 WIB (01.00 UTC).
+# Membutuhkan secret DEPLOY_TOKEN (sama dengan di .env server). Bisa juga dijalankan manual dari tab Actions.
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+jobs:
+  pengingat:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+      APP_URL: ${{ vars.APP_URL || 'https://koperasi.pemuka.my.id' }}
+    steps:
+      - name: Jalankan pengingat
+        if: env.DEPLOY_TOKEN != ''
+        run: |
+          RESP=$(curl -sS -m 300 -X POST -H "X-Deploy-Token: ${DEPLOY_TOKEN}" "${APP_URL%/}/_cron/pengingat" -w '\nHTTP %{http_code}') || true
+          echo "$RESP"
+          echo "$RESP" | tail -1 | grep -q 'HTTP 200'

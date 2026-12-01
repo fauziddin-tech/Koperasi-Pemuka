@@ -27,3 +27,16 @@ Artisan::command('koperasi:install {--username=} {--password=} {--name=Administr
 
     return 0;
 })->purpose('Buat akun admin pertama koperasi');
+
+Artisan::command('koperasi:pengingat-wa {--dry-run : Hanya tampilkan, tidak mengirim}', function (\App\Services\ReminderService $svc) {
+    $h = $svc->jalankan((bool) $this->option('dry-run'));
+    foreach ($h['detail'] as $d) {
+        $this->line($d);
+    }
+    $this->info("Terkirim: {$h['terkirim']}, gagal: {$h['gagal']}, tanpa no. HP: {$h['tanpa_hp']}");
+
+    return 0;
+})->purpose('Kirim pengingat jatuh tempo angsuran via WhatsApp');
+
+// Untuk hosting yang memakai cron cPanel: "* * * * * php /home/AKUN/koperasi/artisan schedule:run"
+\Illuminate\Support\Facades\Schedule::command('koperasi:pengingat-wa')->dailyAt('08:00')->withoutOverlapping();

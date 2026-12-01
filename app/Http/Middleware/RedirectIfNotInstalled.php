@@ -12,7 +12,7 @@ class RedirectIfNotInstalled
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! Installer::installed() && ! $request->is('install', '_deploy', 'up')) {
+        if (! Installer::installed() && ! $request->is('install', '_deploy', '_cron/*', 'up')) {
             return redirect('/install');
         }
 

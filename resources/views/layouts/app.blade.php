@@ -33,6 +33,7 @@
                 @if ($u->isAdmin())
                     <div class="sep">Admin</div>
                     <a href="{{ route('admin.settings.edit') }}" @class(['on' => request()->routeIs('admin.settings.*')])>Pengaturan</a>
+                    <a href="{{ route('admin.wa.index') }}" @class(['on' => request()->routeIs('admin.wa.*')])>WhatsApp Otomatis</a>
                     <a href="{{ route('admin.users.index') }}" @class(['on' => request()->routeIs('admin.users.*')])>Akun Pengurus</a>
                     <a href="{{ route('admin.logs') }}" @class(['on' => request()->routeIs('admin.logs')])>Log Aktivitas</a>
                 @endif

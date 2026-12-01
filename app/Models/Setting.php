@@ -31,6 +31,13 @@ class Setting extends Model
         'shu_jasa_usaha' => 25,
         'shu_cadangan' => 30,
         'shu_lainnya' => 20,
+        'wa_aktif' => 0,
+        'wa_provider' => 'uji',
+        'wa_token' => '',
+        'wa_url' => '',
+        'wa_hari' => '3,0',
+        'wa_ulang' => 7,
+        'wa_template' => '',
     ];
 
     public static function get(string $key, mixed $default = null): mixed
