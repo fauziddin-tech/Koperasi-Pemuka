@@ -93,6 +93,7 @@ Route::middleware('auth')->group(function () {
             Route::get('log-aktivitas', [Admin\UserController::class, 'logs'])->name('logs');
             Route::get('whatsapp', [Admin\WhatsAppController::class, 'index'])->name('wa.index');
             Route::put('whatsapp', [Admin\WhatsAppController::class, 'update'])->name('wa.update');
+            Route::put('whatsapp/wajib', [Admin\WhatsAppController::class, 'updateWajib'])->name('wa.wajib.update');
             Route::post('whatsapp/uji', [Admin\WhatsAppController::class, 'test'])->name('wa.test')->middleware('throttle:10,1');
             Route::post('whatsapp/jalankan', [Admin\WhatsAppController::class, 'run'])->name('wa.run')->middleware('throttle:5,1');
         });
