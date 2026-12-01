@@ -1,5 +1,5 @@
 <div class="table-wrap"><table>
-    <thead><tr><th>Tanggal</th>@if ($showMember ?? true)<th>Anggota</th>@endif<th>Jenis</th><th>Tipe</th><th class="num">Jumlah</th><th>Keterangan</th><th>Petugas</th>@if (auth()->user()->isAdmin())<th></th>@endif</tr></thead>
+    <thead><tr><th>Tanggal</th>@if ($showMember ?? true)<th>Anggota</th>@endif<th>Jenis</th><th>Tipe</th><th class="num">Jumlah</th><th>Keterangan</th><th>Petugas</th><th></th>@if (auth()->user()->isAdmin())<th></th>@endif</tr></thead>
     <tbody>
     @forelse ($savings as $s)
         <tr>
@@ -10,12 +10,13 @@
             <td class="num">{{ $s->tipe === 'tarik' ? '-' : '' }}{{ rp($s->jumlah) }}</td>
             <td>{{ $s->keterangan }}</td>
             <td><small>{{ $s->petugas?->name ?? '-' }}</small></td>
+            <td><a class="btn sm" href="{{ route('slip.simpanan', $s) }}" target="_blank" rel="noopener" title="Cetak slip">🧾</a></td>
             @if (auth()->user()->isAdmin())
                 <td><form method="post" action="{{ route('admin.savings.destroy', $s) }}" data-confirm="Hapus transaksi ini? Tindakan tercatat di log.">@csrf @method('delete')<button class="btn link danger sm">Hapus</button></form></td>
             @endif
         </tr>
     @empty
-        <tr><td colspan="8" class="empty">Belum ada transaksi.</td></tr>
+        <tr><td colspan="9" class="empty">Belum ada transaksi.</td></tr>
     @endforelse
     </tbody>
 </table></div>

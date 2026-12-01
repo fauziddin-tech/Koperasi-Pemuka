@@ -31,7 +31,8 @@
                 @if ($c->status !== 'menunggu')
                     <dt>Diproses</dt><dd>{{ $c->diproses_at?->format('d/m/Y H:i') }} oleh {{ $c->pemroses?->name ?? '-' }}</dd>
                     @if ($c->status === 'ditolak')<dt>Alasan</dt><dd class="err">{{ $c->alasan_tolak }}</dd>@endif
-                    @if ($c->status === 'diterima')<dt>Angsuran</dt><dd>ke-{{ $c->installments->pluck('angsuran_ke')->implode(', ') }}{{ $c->denda ? ' + denda '.rp($c->denda) : '' }}</dd>@endif
+                    @if ($c->status === 'diterima')<dt>Angsuran</dt><dd>ke-{{ $c->installments->pluck('angsuran_ke')->implode(', ') }}{{ $c->denda ? ' + denda '.rp($c->denda) : '' }}
+                        <a class="btn sm" href="{{ route('slip.angsuran', ['ids' => $c->installments->pluck('id')->all()]) }}" target="_blank" rel="noopener">🧾 Slip</a></dd>@endif
                 @endif
             </dl>
             @if ($c->status !== 'menunggu' && ($link = wa_link($c->member->no_hp, \App\Services\PaymentService::pesanStatus($c))))

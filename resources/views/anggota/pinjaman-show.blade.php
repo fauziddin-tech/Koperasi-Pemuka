@@ -27,7 +27,7 @@
     <thead><tr><th>Ke</th><th>Jatuh Tempo</th><th class="num">Pokok</th><th class="num">Bunga</th><th class="num">Jumlah</th><th>Status</th></tr></thead>
     <tbody>@foreach ($loan->installments as $i)
         <tr><td>{{ $i->angsuran_ke }}</td><td>{{ tgl($i->jatuh_tempo) }}</td><td class="num">{{ rp($i->pokok) }}</td><td class="num">{{ rp($i->bunga) }}</td><td class="num">{{ rp($i->jumlah()) }}</td>
-            <td>@if ($i->isLunas())<span class="badge ok">Dibayar {{ tgl($i->tanggal_bayar) }}{{ $i->metode === 'transfer' ? ' (transfer)' : '' }}</span>@elseif ($i->isTerlambat())<span class="badge bad">Terlambat</span>@else<span class="badge">Belum</span>@endif</td></tr>
+            <td>@if ($i->isLunas())<span class="badge ok">Dibayar {{ tgl($i->tanggal_bayar) }}{{ $i->metode === 'transfer' ? ' (transfer)' : '' }}</span> <a href="{{ route('slip.angsuran', ['ids' => [$i->id]]) }}" target="_blank" rel="noopener" title="Slip">🧾</a>@elseif ($i->isTerlambat())<span class="badge bad">Terlambat</span>@else<span class="badge">Belum</span>@endif</td></tr>
     @endforeach</tbody>
 </table></div></div>
 @endif

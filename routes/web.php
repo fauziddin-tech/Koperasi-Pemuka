@@ -5,6 +5,7 @@ use App\Http\Controllers\Anggota;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\MemberPhotoController;
+use App\Http\Controllers\SlipController;
 use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +16,7 @@ Route::middleware('guest')->group(function () {
 
 // Verifikasi kartu anggota (hasil pindai QR) — publik
 Route::get('/verifikasi/{kode}', [CardController::class, 'verify'])->name('kartu.verifikasi')->middleware('throttle:30,1');
+Route::get('/verifikasi-slip/{kode}', [SlipController::class, 'verifikasi'])->name('slip.verifikasi')->middleware('throttle:30,1');
 Route::get('/verifikasi/{kode}/foto', [MemberPhotoController::class, 'verify'])->name('kartu.verifikasi.foto')->middleware('throttle:60,1');
 
 Route::middleware('auth')->group(function () {
@@ -23,6 +25,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/password', [AuthController::class, 'editPassword'])->name('password.edit');
     Route::put('/password', [AuthController::class, 'updatePassword'])->name('password.update');
 
+    Route::get('/slip/simpanan/{saving}', [SlipController::class, 'simpanan'])->name('slip.simpanan');
+    Route::get('/slip/angsuran', [SlipController::class, 'angsuran'])->name('slip.angsuran');
     Route::get('/bukti-transfer/{paymentConfirmation}', [TransferController::class, 'bukti'])->name('transfer.bukti');
 
     // Foto anggota: pengurus untuk semua anggota, anggota hanya untuk dirinya sendiri
