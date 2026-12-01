@@ -26,6 +26,33 @@
         </div>
     </div>
     <div class="card">
+        <h2>Tanda Tangan di Kartu Anggota</h2>
+        <div class="grid g2">
+            <div class="field"><label>Nama penanda tangan</label><input type="text" name="nama_ketua" value="{{ old('nama_ketua', $values['nama_ketua']) }}" maxlength="100" placeholder="mis. H. Ahmad Fauzi, S.E."></div>
+            <div class="field"><label>Jabatan</label><input type="text" name="jabatan_ttd" value="{{ old('jabatan_ttd', $values['jabatan_ttd']) }}" maxlength="50" placeholder="Ketua"></div>
+        </div>
+        <div class="field" style="margin-top:12px">
+            <label>Tanda tangan</label>
+            <div class="ttd-current">
+                @if ($ttd = ttd_url())<img src="{{ $ttd }}" alt="Tanda tangan saat ini">@else<span class="muted">Belum ada tanda tangan.</span>@endif
+            </div>
+            <div class="tabs" style="margin:10px 0 8px">
+                <a href="#" class="on" data-ttd-tab="gambar">✍️ Gambar di layar</a>
+                <a href="#" data-ttd-tab="unggah">⬆ Unggah gambar</a>
+            </div>
+            <div data-ttd-pane="gambar">
+                <canvas id="ttd-pad" class="ttd-pad" width="900" height="300" aria-label="Area tanda tangan"></canvas>
+                <input type="hidden" name="ttd_gambar" id="ttd-gambar">
+                <div class="actions" style="margin-top:6px"><button type="button" class="btn sm" id="ttd-clear">Ulangi</button><span class="hint">Tanda tangani di kotak dengan jari (HP/tablet) atau mouse, lalu klik Simpan Pengaturan.</span></div>
+            </div>
+            <div data-ttd-pane="unggah" style="display:none">
+                <input type="file" name="ttd" accept="image/png,image/jpeg,image/webp">
+                <div class="hint">PNG transparan paling bagus. Hasil scan/foto di kertas putih juga bisa (maks. 256 KB).</div>
+            </div>
+            @if (ttd_url())<label class="check" style="margin-top:8px"><input type="checkbox" name="hapus_ttd" value="1"> Hapus tanda tangan dari kartu</label>@endif
+        </div>
+    </div>
+    <div class="card">
         <h2>Simpanan</h2>
         <div class="grid g2">
             <div class="field"><label>Simpanan Pokok (sekali saat masuk)</label><input type="text" name="simpanan_pokok" value="{{ old('simpanan_pokok', $values['simpanan_pokok']) }}" data-rupiah required></div>
@@ -55,6 +82,38 @@
     <div><button class="btn primary">Simpan Pengaturan</button></div>
 </form>
 @push('scripts')
+<script>
+(function () {
+    // Tab gambar / unggah
+    document.querySelectorAll('[data-ttd-tab]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelectorAll('[data-ttd-tab]').forEach(function (x) { x.classList.toggle('on', x === a); });
+            document.querySelectorAll('[data-ttd-pane]').forEach(function (p) { p.style.display = p.dataset.ttdPane === a.dataset.ttdTab ? '' : 'none'; });
+        });
+    });
+    // Pad tanda tangan
+    var c = document.getElementById('ttd-pad'), ctx = c.getContext('2d'), out = document.getElementById('ttd-gambar');
+    var drawing = false, dirty = false, last = null;
+    ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0d2a6b';
+    var pos = function (e) { var r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * c.width / r.width, y: (e.clientY - r.top) * c.height / r.height }; };
+    c.addEventListener('pointerdown', function (e) { drawing = true; last = pos(e); c.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last.x, last.y, 2.2, 0, 7); ctx.fillStyle = ctx.strokeStyle; ctx.fill(); dirty = true; });
+    c.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; dirty = true; });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { c.addEventListener(ev, function () { drawing = false; }); });
+    document.getElementById('ttd-clear').addEventListener('click', function () { ctx.clearRect(0, 0, c.width, c.height); dirty = false; out.value = ''; });
+    // Saat simpan: potong ke area goresan, kirim sebagai PNG transparan
+    c.closest('form').addEventListener('submit', function () {
+        if (!dirty) { out.value = ''; return; }
+        var d = ctx.getImageData(0, 0, c.width, c.height).data, x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+        for (var y = 0; y < c.height; y++) for (var x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        if (x1 <= x0) { out.value = ''; return; }
+        var pad = 8; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(c.width, x1 + pad); y1 = Math.min(c.height, y1 + pad);
+        var t = document.createElement('canvas'); t.width = x1 - x0; t.height = y1 - y0;
+        t.getContext('2d').drawImage(c, x0, y0, t.width, t.height, 0, 0, t.width, t.height);
+        out.value = t.toDataURL('image/png');
+    });
+})();
+</script>
 <script>
 document.getElementById('logo-input').addEventListener('change', function (e) {
     var f = e.target.files[0], img = document.getElementById('logo-preview'), empty = document.getElementById('logo-empty');

@@ -41,3 +41,13 @@ if (! function_exists('logo_url')) {
         return str_starts_with($logo, 'data:image/') ? $logo : null;
     }
 }
+
+if (! function_exists('ttd_url')) {
+    /** Gambar tanda tangan ketua (data URI), atau null. */
+    function ttd_url(): ?string
+    {
+        $ttd = (string) Setting::get('ttd');
+
+        return str_starts_with($ttd, 'data:image/') ? $ttd : null;
+    }
+}

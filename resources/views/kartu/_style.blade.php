@@ -21,6 +21,15 @@
 .kartu .k-qr { width: 17mm; flex: none; text-align: center; }
 .kartu .k-qr svg { width: 17mm; height: 17mm; display: block; }
 .kartu .k-qr small { display: block; font-size: 4.6pt; color: #6b7872; margin-top: .3mm; line-height: 1.1; }
+.kartu .k-side { width: 21mm; flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-bottom: .4mm; }
+.kartu .k-qr-sm { width: 14mm; }
+.kartu .k-qr-sm svg { width: 14mm; height: 14mm; }
+.kartu .k-qr-sm small { font-size: 4.2pt; margin-top: .1mm; white-space: nowrap; }
+.kartu .k-ttd { width: 21mm; text-align: center; line-height: 1.1; }
+.kartu .k-ttd-jab { font-size: 4.6pt; color: #4a5751; }
+.kartu .k-ttd-img { height: 6.6mm; display: flex; align-items: center; justify-content: center; }
+.kartu .k-ttd-img img { max-height: 6.6mm; max-width: 21mm; object-fit: contain; display: block; }
+.kartu .k-ttd-nama { font-size: 4.8pt; font-weight: 700; border-top: .2mm solid #8a9a92; padding-top: .3mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kartu .k-foot { font-size: 5pt; color: #6b7872; padding: 1mm 3.4mm 1.8mm; border-top: .2mm solid #e3e9e6; margin-top: 1.2mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kartu .k-stamp { position: absolute; right: 22mm; top: 21mm; transform: rotate(-14deg); border: .6mm solid #b4321f; color: #b4321f; font-weight: 800; font-size: 9pt; padding: .4mm 2mm; border-radius: 1mm; opacity: .85; }
 </style>

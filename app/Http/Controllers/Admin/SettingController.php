@@ -40,25 +40,77 @@ class SettingController extends Controller
             'shu_cadangan' => ['required', 'numeric', 'min:0', 'max:100'],
             'shu_lainnya' => ['required', 'numeric', 'min:0', 'max:100'],
             'logo' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp', 'max:512'],
-        ], ['logo.mimes' => 'Logo harus berupa gambar PNG, JPG, atau WEBP.', 'logo.max' => 'Ukuran logo maksimal 512 KB.']);
+            'nama_ketua' => ['nullable', 'string', 'max:100'],
+            'jabatan_ttd' => ['nullable', 'string', 'max:50'],
+            'ttd' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp', 'max:256'],
+            'ttd_gambar' => ['nullable', 'string', 'max:400000'],
+        ], [
+            'logo.mimes' => 'Logo harus berupa gambar PNG, JPG, atau WEBP.', 'logo.max' => 'Ukuran logo maksimal 512 KB.',
+            'ttd.mimes' => 'Tanda tangan harus berupa gambar PNG, JPG, atau WEBP.', 'ttd.max' => 'Ukuran gambar tanda tangan maksimal 256 KB.',
+        ]);
         $totalShu = $data['shu_jasa_modal'] + $data['shu_jasa_usaha'] + $data['shu_cadangan'] + $data['shu_lainnya'];
         if (abs($totalShu - 100) > 0.001) {
             return back()->withInput()->withErrors(['shu_jasa_modal' => 'Total persentase SHU harus 100% (sekarang '.$totalShu.'%).']);
         }
-        unset($data['logo']);
+        unset($data['logo'], $data['ttd'], $data['ttd_gambar']);
+        $data['nama_ketua'] = $data['nama_ketua'] ?? '';
+        $data['jabatan_ttd'] = $data['jabatan_ttd'] ?? '';
+
         if ($request->hasFile('logo')) {
-            $file = $request->file('logo');
-            $mime = $file->getMimeType();
-            if (! in_array($mime, ['image/png', 'image/jpeg', 'image/webp'], true) || @getimagesize($file->getRealPath()) === false) {
+            if (! $uri = $this->fileToDataUri($request->file('logo'))) {
                 return back()->withInput()->withErrors(['logo' => 'File logo bukan gambar yang valid.']);
             }
-            $data['logo'] = 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($file->getRealPath()));
+            $data['logo'] = $uri;
         } elseif ($request->boolean('hapus_logo')) {
             $data['logo'] = '';
         }
+
+        // Tanda tangan: unggahan file, atau goresan dari kanvas (data URI PNG)
+        if ($request->hasFile('ttd')) {
+            if (! $uri = $this->fileToDataUri($request->file('ttd'))) {
+                return back()->withInput()->withErrors(['ttd' => 'File tanda tangan bukan gambar yang valid.']);
+            }
+            $data['ttd'] = $uri;
+        } elseif (filled($request->input('ttd_gambar'))) {
+            if (! $uri = $this->canvasToDataUri((string) $request->input('ttd_gambar'))) {
+                return back()->withInput()->withErrors(['ttd' => 'Gambar tanda tangan tidak valid. Silakan ulangi.']);
+            }
+            $data['ttd'] = $uri;
+        } elseif ($request->boolean('hapus_ttd')) {
+            $data['ttd'] = '';
+        }
+
         Setting::put($data);
         ActivityLog::catat('pengaturan', 'Pengaturan koperasi diubah');
 
         return back()->with('success', 'Pengaturan disimpan.');
+    }
+
+    private function fileToDataUri(\Illuminate\Http\UploadedFile $file): ?string
+    {
+        $mime = $file->getMimeType();
+        if (! in_array($mime, ['image/png', 'image/jpeg', 'image/webp'], true) || @getimagesize($file->getRealPath()) === false) {
+            return null;
+        }
+
+        return 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($file->getRealPath()));
+    }
+
+    /** Hanya menerima data URI PNG yang benar-benar gambar PNG valid (maks. 256 KB). */
+    private function canvasToDataUri(string $uri): ?string
+    {
+        if (! preg_match('#^data:image/png;base64,([A-Za-z0-9+/=]+)$#', $uri, $m)) {
+            return null;
+        }
+        $bin = base64_decode($m[1], true);
+        if ($bin === false || strlen($bin) > 256 * 1024) {
+            return null;
+        }
+        $info = @getimagesizefromstring($bin);
+        if ($info === false || $info[2] !== IMAGETYPE_PNG) {
+            return null;
+        }
+
+        return 'data:image/png;base64,'.base64_encode($bin);
     }
 }
