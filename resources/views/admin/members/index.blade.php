@@ -3,7 +3,10 @@
 @section('content')
 <div class="page-head">
     <h1>Anggota</h1>
-    <a class="btn primary" href="{{ route('admin.members.create') }}">+ Tambah Anggota</a>
+    <div class="actions">
+        <a class="btn" href="{{ route('admin.members.import') }}">⬆ Impor dari Excel</a>
+        <a class="btn primary" href="{{ route('admin.members.create') }}">+ Tambah Anggota</a>
+    </div>
 </div>
 <div class="card">
     <form class="filters" method="get">

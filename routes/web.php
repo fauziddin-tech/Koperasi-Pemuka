@@ -20,6 +20,13 @@ Route::middleware('auth')->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin,bendahara')->group(function () {
         Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
+        Route::get('anggota/impor', [Admin\MemberImportController::class, 'form'])->name('members.import');
+        Route::get('anggota/impor/template', [Admin\MemberImportController::class, 'template'])->name('members.import.template');
+        Route::post('anggota/impor', [Admin\MemberImportController::class, 'preview'])->name('members.import.upload');
+        Route::get('anggota/impor/pratinjau', [Admin\MemberImportController::class, 'showPreview'])->name('members.import.preview');
+        Route::post('anggota/impor/simpan', [Admin\MemberImportController::class, 'store'])->name('members.import.store');
+        Route::get('anggota/impor/hasil', [Admin\MemberImportController::class, 'result'])->name('members.import.result');
+
         Route::resource('anggota', Admin\MemberController::class)
             ->parameters(['anggota' => 'member'])->except('destroy')->names('members');
         Route::post('anggota/{member}/akun', [Admin\MemberController::class, 'akun'])->name('members.akun');
