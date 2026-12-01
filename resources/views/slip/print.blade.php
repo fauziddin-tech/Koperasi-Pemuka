@@ -59,7 +59,7 @@
         <a href="{{ request()->fullUrlWithQuery(['ukuran' => $k, 'print' => null]) }}" @class(['on' => $ukuran === $k])>{{ $v }}</a>
     @endforeach
     <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('home') }}">Kembali</a>
-    <button class="primary" onclick="window.print()">🖨 Cetak</button>
+    <button class="primary" data-print>🖨 Cetak</button>
 </div>
 
 @if ($ukuran === 'a5')
@@ -124,6 +124,7 @@
     <div class="c small">{{ now()->format('d/m/Y H:i') }}</div>
 </div>
 @endif
-@if (request()->boolean('print'))<script>window.addEventListener('load', function () { setTimeout(function () { window.print(); }, 300); });</script>@endif
+@if (request()->boolean('print'))<script nonce="{{ csp_nonce() }}">window.addEventListener('load', function () { setTimeout(function () { window.print(); }, 300); });</script>@endif
+<script src="{{ asset('js/ui.js') }}?v=1"></script>
 </body>
 </html>

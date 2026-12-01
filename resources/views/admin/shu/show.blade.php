@@ -3,7 +3,7 @@
 @section('content')
 <div class="page-head">
     <div><h1>SHU Tahun {{ $period->tahun }}</h1><small><span class="badge {{ $period->status }}">{{ ucfirst($period->status) }}</span></small></div>
-    <button class="btn no-print" onclick="window.print()">Cetak</button>
+    <button class="btn no-print" data-print>Cetak</button>
 </div>
 <div class="grid g4" style="margin-bottom:18px">
     <div class="stat"><div class="label">Pendapatan</div><div class="value">{{ rp($period->pendapatan) }}</div></div>

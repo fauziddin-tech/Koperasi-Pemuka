@@ -87,7 +87,7 @@
     <div><button class="btn primary">Simpan Pengaturan</button></div>
 </form>
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     // Tab gambar / unggah
     document.querySelectorAll('[data-ttd-tab]').forEach(function (a) {
@@ -119,7 +119,7 @@
     });
 })();
 </script>
-<script>
+<script nonce="{{ csp_nonce() }}">
 document.getElementById('logo-input').addEventListener('change', function (e) {
     var f = e.target.files[0], img = document.getElementById('logo-preview'), empty = document.getElementById('logo-empty');
     if (!f) return;

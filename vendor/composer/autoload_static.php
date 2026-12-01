@@ -549,6 +549,7 @@ class ComposerStaticInita3c81f406daea94d6523d3d70544141d
         'App\\Services\\ReminderService' => __DIR__ . '/../..' . '/app/Services/ReminderService.php',
         'App\\Services\\ShuService' => __DIR__ . '/../..' . '/app/Services/ShuService.php',
         'App\\Services\\WhatsAppGateway' => __DIR__ . '/../..' . '/app/Services/WhatsAppGateway.php',
+        'App\\Support\\ImageGuard' => __DIR__ . '/../..' . '/app/Support/ImageGuard.php',
         'App\\Support\\Installer' => __DIR__ . '/../..' . '/app/Support/Installer.php',
         'App\\Support\\LoginGuard' => __DIR__ . '/../..' . '/app/Support/LoginGuard.php',
         'App\\Support\\MemberCard' => __DIR__ . '/../..' . '/app/Support/MemberCard.php',

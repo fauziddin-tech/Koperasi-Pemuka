@@ -34,7 +34,7 @@
     </form>
 </div>
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     var jenis = document.getElementById('jenis'), wrap = document.getElementById('periode-wrap'), jml = document.getElementById('jumlah');
     var nominal = { pokok: {{ $pokok }}, wajib: {{ $wajib }} };

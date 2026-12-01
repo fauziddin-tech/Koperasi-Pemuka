@@ -42,7 +42,7 @@
     </form>
 </div>
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 document.getElementById('all')?.addEventListener('change', function (e) {
     document.querySelectorAll('.pick').forEach(function (c) { c.checked = e.target.checked; });
 });

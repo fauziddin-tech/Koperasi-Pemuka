@@ -7,14 +7,15 @@ set -euo pipefail
 BUILD_DIR="${1:?folder build}"
 REMOTE_DIR="${FTP_SERVER_DIR:-koperasi/}"; REMOTE_DIR="${REMOTE_DIR%/}"
 PROTO="${FTP_PROTOCOL:-ftps}"
+VERIFY="${FTP_VERIFY_CERT:-false}"   # set variable repo FTP_VERIFY_CERT=true setelah cek sertifikat di log lulus
 cd "$BUILD_DIR"
 HEAD_REV="$(git rev-parse HEAD)"
 
 SETTINGS="set net:max-retries 4; set net:timeout 40; set net:reconnect-interval-base 10; set net:reconnect-interval-max 60; set ftp:passive-mode true; set cmd:fail-exit true;"
 if [ "$PROTO" = "ftps" ]; then
-  # Data terenkripsi. Sertifikat tidak diverifikasi karena host FTP shared hosting
-  # sering memakai sertifikat atas nama server, bukan nama domain Anda.
-  SETTINGS="$SETTINGS set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:ssl-protect-list true; set ssl:verify-certificate false;"
+  # Data terenkripsi. Verifikasi sertifikat (mencegah penyadapan password FTP) aktif bila FTP_VERIFY_CERT=true.
+  # Default belum aktif karena host FTP shared hosting kadang memakai sertifikat atas nama server lain.
+  SETTINGS="$SETTINGS set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:ssl-protect-list true; set ssl:verify-certificate $VERIFY;"
 else
   SETTINGS="$SETTINGS set ftp:ssl-allow false;"
 fi
@@ -37,6 +38,15 @@ diagnosa() {
     | grep -vi 'PASS ' | head -40 || true
   echo "=== Kemungkinan penyebab: IP GitHub diblokir firewall hosting (cPHulk/CSF), password FTP berubah, atau FTPS ditolak (coba variable FTP_PROTOCOL=ftp) ==="
 }
+# Cek apakah sertifikat FTPS server valid untuk nama host ini (hanya laporan, tidak menggagalkan deploy)
+if [ "$PROTO" = "ftps" ] && [ "$VERIFY" != "true" ]; then
+  if timeout 60 lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set net:max-retries 1; set net:timeout 20; set ftp:ssl-force true; set ssl:verify-certificate true; cls -1 . >/dev/null; bye" "$FTP_SERVER" >/dev/null 2>&1; then
+    echo "CEK SERTIFIKAT FTPS: VALID -> aman mengaktifkan verifikasi (variable repo FTP_VERIFY_CERT=true)."
+  else
+    echo "CEK SERTIFIKAT FTPS: TIDAK VALID untuk host '$FTP_SERVER' -> verifikasi belum bisa diaktifkan (coba isi FTP_SERVER dengan nama host server cPanel)."
+  fi
+fi
+
 retry ftp_run "cls -1 . >/dev/null" || { echo "Server FTP tidak bisa dihubungi. Upload dibatalkan (tidak ada file yang berubah)."; diagnosa; exit 1; }
 
 # Revisi yang terakhir ter-upload (file tidak ada = belum pernah deploy)

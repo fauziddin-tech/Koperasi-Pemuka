@@ -64,6 +64,7 @@ return array(
     'App\\Services\\ReminderService' => $baseDir . '/app/Services/ReminderService.php',
     'App\\Services\\ShuService' => $baseDir . '/app/Services/ShuService.php',
     'App\\Services\\WhatsAppGateway' => $baseDir . '/app/Services/WhatsAppGateway.php',
+    'App\\Support\\ImageGuard' => $baseDir . '/app/Support/ImageGuard.php',
     'App\\Support\\Installer' => $baseDir . '/app/Support/Installer.php',
     'App\\Support\\LoginGuard' => $baseDir . '/app/Support/LoginGuard.php',
     'App\\Support\\MemberCard' => $baseDir . '/app/Support/MemberCard.php',

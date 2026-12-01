@@ -159,7 +159,7 @@
 
 @include('partials.pub-footer')
 
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     var bunga = {{ $bunga }}, admin = {{ $admin }};
     var jml = document.getElementById('jml'), tenor = document.getElementById('tenor');

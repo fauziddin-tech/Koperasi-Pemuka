@@ -11,7 +11,7 @@
 </style>
 <div class="page-head">
     <div><h1>Kartu Anggota</h1><small>Tunjukkan kartu ini saat bertransaksi. QR bisa dipindai pengurus untuk memastikan keanggotaan.</small></div>
-    <button class="btn primary no-print" onclick="window.print()">🖨 Cetak Kartu</button>
+    <button class="btn primary no-print" data-print>🖨 Cetak Kartu</button>
 </div>
 <div class="card no-print">
     <h2>Foto di Kartu</h2>

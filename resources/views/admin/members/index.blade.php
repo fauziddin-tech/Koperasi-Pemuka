@@ -42,7 +42,7 @@
     <small class="muted">Centang anggota lalu klik <strong>Cetak Kartu</strong>. Tanpa centang, kartu dicetak untuk semua anggota sesuai filter.</small>
 </div>
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     var all = document.getElementById('pick-all'), btn = document.getElementById('cards-btn');
     var picks = function () { return document.querySelectorAll('.pick'); };

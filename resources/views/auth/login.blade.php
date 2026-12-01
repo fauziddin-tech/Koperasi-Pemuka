@@ -30,7 +30,7 @@
         <small><a href="#" id="mode-pengurus">Masuk sebagai pengurus (username &amp; password) →</a></small>
     </form>
 </div>
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     var a = document.getElementById('mode-pengurus'), u = document.getElementById('username'), p = document.getElementById('password'), pengurus = false;
     a.addEventListener('click', function (e) {

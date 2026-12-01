@@ -13,6 +13,13 @@ use ZipArchive;
  */
 class SpreadsheetReader
 {
+    /** Batas aman untuk impor (data anggota satu perumahan jauh di bawah ini). */
+    public const MAKS_BARIS = 5000;
+
+    public const MAKS_KOLOM = 50;
+
+    public const MAKS_ISI = 20 * 1024 * 1024; // ukuran isi XML setelah diekstrak
+
     /** @return list<list<string>> */
     public static function read(string $path, string $extension): array
     {
@@ -57,6 +64,12 @@ class SpreadsheetReader
             throw new RuntimeException('File Excel tidak bisa dibuka. Pastikan formatnya .xlsx (bukan .xls lama).');
         }
         try {
+            // Tolak "zip bomb": file kecil yang mengembang menjadi ratusan MB saat dibuka.
+            foreach ($zip->count() ? range(0, $zip->count() - 1) : [] as $i) {
+                if (($zip->statIndex($i)['size'] ?? 0) > self::MAKS_ISI) {
+                    throw new RuntimeException('Isi file Excel terlalu besar. Pecah menjadi beberapa file (maks. '.self::MAKS_BARIS.' baris).');
+                }
+            }
             $shared = [];
             if (($xml = $zip->getFromName('xl/sharedStrings.xml')) !== false) {
                 foreach (self::xml($xml)->si as $si) {
@@ -71,9 +84,15 @@ class SpreadsheetReader
             $rows = [];
             foreach (self::xml($sheetXml)->sheetData->row as $row) {
                 $r = (int) $row['r'] - 1;
+                if ($r >= self::MAKS_BARIS) {
+                    throw new RuntimeException('File berisi lebih dari '.self::MAKS_BARIS.' baris. Pecah menjadi beberapa file.');
+                }
                 $cells = [];
                 foreach ($row->c as $c) {
                     $col = self::colIndex((string) $c['r']);
+                    if ($col >= self::MAKS_KOLOM) {
+                        continue; // kolom jauh di kanan tidak dipakai
+                    }
                     $type = (string) $c['t'];
                     $value = match ($type) {
                         's' => $shared[(int) $c->v] ?? '',

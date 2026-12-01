@@ -126,8 +126,11 @@ class PaymentService
             if ($info === false || ! in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) {
                 throw new InvalidArgumentException('Bukti transfer harus berupa foto (JPG/PNG/WEBP) atau PDF.');
             }
+            if (\App\Support\ImageGuard::terlaluBesar($info)) {
+                throw new InvalidArgumentException('Resolusi foto bukti transfer terlalu besar. Kirim tangkapan layar atau foto yang lebih kecil.');
+            }
             $ext = $info[2] === IMAGETYPE_PNG ? 'png' : ($info[2] === IMAGETYPE_WEBP ? 'webp' : 'jpg');
-            if (function_exists('imagecreatefromstring') && ($src = @imagecreatefromstring($bytes))) {
+            if (\App\Support\ImageGuard::bolehDiolah($info) && function_exists('imagecreatefromstring') && ($src = @imagecreatefromstring($bytes))) {
                 [$w, $h] = [imagesx($src), imagesy($src)];
                 $scale = min(1, 1600 / max($w, $h));
                 $dst = imagecreatetruecolor(max(1, (int) round($w * $scale)), max(1, (int) round($h * $scale)));

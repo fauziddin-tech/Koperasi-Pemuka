@@ -5,7 +5,7 @@
 <div class="page-head">
     <div><h1>{{ $loan->no_pinjaman ?? 'Pengajuan Pinjaman #'.$loan->id }}</h1>
         <small><a href="{{ route('admin.members.show', $m) }}">{{ $m->nama }}</a> · {{ $m->no_anggota }} · {{ $m->rumah() }} · <span class="badge {{ $loan->status }}">{{ $loan->statusLabel() }}</span></small></div>
-    <button class="btn no-print" onclick="window.print()">Cetak</button>
+    <button class="btn no-print" data-print>Cetak</button>
 </div>
 
 @if (session('bukti_angsuran'))

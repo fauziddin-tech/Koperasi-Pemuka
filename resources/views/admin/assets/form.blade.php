@@ -35,7 +35,7 @@
     </form>
 </div>
 @push('scripts')
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () { var s = document.querySelector('select[name=sumber]'), w = document.getElementById('kas-beli-wrap');
   var f = function () { w.style.display = s.value === 'beli' ? '' : 'none'; }; s.addEventListener('change', f); f(); })();
 document.getElementById('kategori').addEventListener('change', function (e) {
