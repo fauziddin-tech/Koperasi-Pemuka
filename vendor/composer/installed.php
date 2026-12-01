@@ -3,7 +3,7 @@
         'name' => 'pemuka/koperasi-simpan-pinjam',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '8f0a18223fb17385de60e8df1c986322271968fd',
+        'reference' => '9896e69c8b81b0030b8506b46cbf3e08d850f44d',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -523,7 +523,7 @@
         'pemuka/koperasi-simpan-pinjam' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '8f0a18223fb17385de60e8df1c986322271968fd',
+            'reference' => '9896e69c8b81b0030b8506b46cbf3e08d850f44d',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
