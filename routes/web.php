@@ -66,6 +66,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('kas/{cashEntry}', [Admin\CashController::class, 'destroy'])->name('cash.destroy')->middleware('role:admin');
 
         Route::get('laporan', [Admin\ReportController::class, 'bulanan'])->name('reports.bulanan');
+        Route::get('laporan/rat', [Admin\ReportController::class, 'rat'])->name('reports.rat');
         Route::get('laporan/saldo-anggota', [Admin\ReportController::class, 'saldoAnggota'])->name('reports.saldo');
         Route::get('laporan/saldo-anggota.csv', [Admin\ReportController::class, 'saldoAnggotaCsv'])->name('reports.saldo.csv');
 

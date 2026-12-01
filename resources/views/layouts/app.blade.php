@@ -26,6 +26,7 @@
                 <a href="{{ route('admin.cash.index') }}" @class(['on' => request()->routeIs('admin.cash.*')])>Kas Umum</a>
                 <div class="sep">Laporan</div>
                 <a href="{{ route('admin.reports.bulanan') }}" @class(['on' => request()->routeIs('admin.reports.bulanan')])>Laporan Bulanan</a>
+                <a href="{{ route('admin.reports.rat') }}" @class(['on' => request()->routeIs('admin.reports.rat')])>Laporan RAT</a>
                 <a href="{{ route('admin.reports.saldo') }}" @class(['on' => request()->routeIs('admin.reports.saldo')])>Saldo Anggota</a>
                 <a href="{{ route('admin.shu.index') }}" @class(['on' => request()->routeIs('admin.shu.*')])>SHU</a>
                 @if ($u->isAdmin())

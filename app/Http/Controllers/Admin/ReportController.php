@@ -39,6 +39,19 @@ class ReportController extends Controller
         ]);
     }
 
+    /** Laporan Pertanggungjawaban Pengurus untuk Rapat Anggota Tahunan. */
+    public function rat(Request $request, \App\Services\RatService $rat)
+    {
+        $tahunIni = (int) today()->format('Y');
+        $tahun = (int) $request->query('tahun', today()->month === 12 ? $tahunIni : $tahunIni - 1);
+        $tahun = max(2000, min($tahunIni, $tahun));
+        $pertama = \App\Models\Member::min('tanggal_masuk');
+
+        return view('admin.reports.rat', $rat->build($tahun) + [
+            'tahunPilihan' => range($tahunIni, max(2000, $pertama ? (int) substr($pertama, 0, 4) : $tahunIni)),
+        ]);
+    }
+
     public function saldoAnggota()
     {
         return view('admin.reports.saldo', ['rows' => $this->rows()]);

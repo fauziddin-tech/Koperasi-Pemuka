@@ -40,6 +40,7 @@ return array(
     'App\\Services\\FinanceService' => $baseDir . '/app/Services/FinanceService.php',
     'App\\Services\\LoanService' => $baseDir . '/app/Services/LoanService.php',
     'App\\Services\\MemberImportService' => $baseDir . '/app/Services/MemberImportService.php',
+    'App\\Services\\RatService' => $baseDir . '/app/Services/RatService.php',
     'App\\Services\\ShuService' => $baseDir . '/app/Services/ShuService.php',
     'App\\Support\\Installer' => $baseDir . '/app/Support/Installer.php',
     'App\\Support\\MemberCard' => $baseDir . '/app/Support/MemberCard.php',
