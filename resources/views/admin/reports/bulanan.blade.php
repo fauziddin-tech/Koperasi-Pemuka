@@ -24,6 +24,7 @@
             <tr><td>Biaya admin pinjaman</td><td class="num">{{ rp($rekap['admin']) }}</td></tr>
             <tr><td>Denda</td><td class="num">{{ rp($rekap['denda']) }}</td></tr>
             @foreach ($rekap['kas_lain'] as $k => $v)@if ((\App\Models\CashEntry::KATEGORI[$k][0] ?? '') === 'masuk')<tr><td>{{ \App\Models\CashEntry::KATEGORI[$k][1] }}</td><td class="num">{{ rp($v) }}</td></tr>@endif @endforeach
+            @if ($rekap['aset']['penjualan'])<tr><td>Penjualan inventaris</td><td class="num">{{ rp($rekap['aset']['penjualan']) }}</td></tr>@endif
         </tbody><tfoot><tr><td>Total masuk</td><td class="num">{{ rp($rekap['masuk']) }}</td></tr></tfoot></table>
     </div>
     <div class="card">
@@ -32,12 +33,13 @@
             @foreach (\App\Models\Saving::JENIS as $k => $v)<tr><td>Penarikan {{ $v }}</td><td class="num">{{ rp($rekap['tarik'][$k]) }}</td></tr>@endforeach
             <tr><td>Pencairan pinjaman</td><td class="num">{{ rp($rekap['pencairan']) }}</td></tr>
             @foreach ($rekap['kas_lain'] as $k => $v)@if ((\App\Models\CashEntry::KATEGORI[$k][0] ?? '') === 'keluar')<tr><td>{{ \App\Models\CashEntry::KATEGORI[$k][1] }}</td><td class="num">{{ rp($v) }}</td></tr>@endif @endforeach
+            @if ($rekap['aset']['pembelian'])<tr><td>Pembelian inventaris</td><td class="num">{{ rp($rekap['aset']['pembelian']) }}</td></tr>@endif
         </tbody><tfoot><tr><td>Total keluar</td><td class="num">{{ rp($rekap['keluar']) }}</td></tr></tfoot></table>
     </div>
 </div>
 <div class="card">
     <h2>Hasil Usaha Bulan Ini</h2>
-    <dl class="kv"><dt>Pendapatan (bunga + admin + denda + lain-lain)</dt><dd>{{ rp($rekap['pendapatan']) }}</dd><dt>Biaya operasional</dt><dd>{{ rp($rekap['biaya']) }}</dd><dt><strong>Sisa hasil usaha</strong></dt><dd><strong>{{ rp($rekap['pendapatan'] - $rekap['biaya']) }}</strong></dd></dl>
+    <dl class="kv"><dt>Pendapatan (bunga + admin + denda + lain-lain)</dt><dd>{{ rp($rekap['pendapatan']) }}</dd><dt>Biaya (operasional{{ $rekap['aset']['penyusutan'] ? ' + penyusutan '.rp($rekap['aset']['penyusutan']) : '' }})</dt><dd>{{ rp($rekap['biaya']) }}</dd><dt><strong>Sisa hasil usaha</strong></dt><dd><strong>{{ rp($rekap['pendapatan'] - $rekap['biaya']) }}</strong></dd></dl>
 </div>
 <div class="card">
     <h2>Pinjaman Dicairkan</h2>

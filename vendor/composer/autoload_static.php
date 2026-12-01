@@ -491,6 +491,7 @@ class ComposerStaticInita3c81f406daea94d6523d3d70544141d
     );
 
     public static $classMap = array (
+        'App\\Http\\Controllers\\Admin\\AssetController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/AssetController.php',
         'App\\Http\\Controllers\\Admin\\CashController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/CashController.php',
         'App\\Http\\Controllers\\Admin\\DashboardController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/DashboardController.php',
         'App\\Http\\Controllers\\Admin\\LoanController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/LoanController.php',
@@ -512,6 +513,7 @@ class ComposerStaticInita3c81f406daea94d6523d3d70544141d
         'App\\Http\\Middleware\\RedirectIfNotInstalled' => __DIR__ . '/../..' . '/app/Http/Middleware/RedirectIfNotInstalled.php',
         'App\\Http\\Middleware\\SecurityHeaders' => __DIR__ . '/../..' . '/app/Http/Middleware/SecurityHeaders.php',
         'App\\Models\\ActivityLog' => __DIR__ . '/../..' . '/app/Models/ActivityLog.php',
+        'App\\Models\\Asset' => __DIR__ . '/../..' . '/app/Models/Asset.php',
         'App\\Models\\CashEntry' => __DIR__ . '/../..' . '/app/Models/CashEntry.php',
         'App\\Models\\Installment' => __DIR__ . '/../..' . '/app/Models/Installment.php',
         'App\\Models\\Loan' => __DIR__ . '/../..' . '/app/Models/Loan.php',

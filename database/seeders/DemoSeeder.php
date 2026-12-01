@@ -57,6 +57,10 @@ class DemoSeeder extends Seeder
         $m3->loans()->create(['pokok' => 1500000, 'bunga_persen' => 1.5, 'tenor' => 6, 'biaya_admin' => 15000,
             'tujuan' => 'Renovasi dapur', 'status' => 'pengajuan', 'tanggal_pengajuan' => today()]);
 
+        \App\Models\Asset::create(['kode' => 'INV-0001', 'nama' => 'Lemari arsip besi 4 laci', 'kategori' => 'furnitur', 'jumlah' => 1, 'satuan' => 'unit',
+            'tanggal_perolehan' => $mulai, 'harga_perolehan' => 2400000, 'sumber' => 'beli', 'umur_bulan' => 48, 'lokasi' => 'Pos RW', 'created_by' => $admin->id]);
+        \App\Models\Asset::create(['kode' => 'INV-0002', 'nama' => 'Brankas uang', 'kategori' => 'peralatan', 'jumlah' => 1, 'satuan' => 'unit',
+            'tanggal_perolehan' => $mulai, 'harga_perolehan' => 1500000, 'sumber' => 'hibah', 'umur_bulan' => 96, 'lokasi' => 'Rumah Bendahara', 'created_by' => $admin->id]);
         CashEntry::create(['tipe' => 'keluar', 'kategori' => 'biaya_operasional', 'jumlah' => 75000, 'tanggal' => $mulai->copy()->addDays(2), 'keterangan' => 'Buku kas & ATK', 'created_by' => $admin->id]);
     }
 }

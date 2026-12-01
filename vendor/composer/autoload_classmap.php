@@ -6,6 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'App\\Http\\Controllers\\Admin\\AssetController' => $baseDir . '/app/Http/Controllers/Admin/AssetController.php',
     'App\\Http\\Controllers\\Admin\\CashController' => $baseDir . '/app/Http/Controllers/Admin/CashController.php',
     'App\\Http\\Controllers\\Admin\\DashboardController' => $baseDir . '/app/Http/Controllers/Admin/DashboardController.php',
     'App\\Http\\Controllers\\Admin\\LoanController' => $baseDir . '/app/Http/Controllers/Admin/LoanController.php',
@@ -27,6 +28,7 @@ return array(
     'App\\Http\\Middleware\\RedirectIfNotInstalled' => $baseDir . '/app/Http/Middleware/RedirectIfNotInstalled.php',
     'App\\Http\\Middleware\\SecurityHeaders' => $baseDir . '/app/Http/Middleware/SecurityHeaders.php',
     'App\\Models\\ActivityLog' => $baseDir . '/app/Models/ActivityLog.php',
+    'App\\Models\\Asset' => $baseDir . '/app/Models/Asset.php',
     'App\\Models\\CashEntry' => $baseDir . '/app/Models/CashEntry.php',
     'App\\Models\\Installment' => $baseDir . '/app/Models/Installment.php',
     'App\\Models\\Loan' => $baseDir . '/app/Models/Loan.php',

@@ -85,13 +85,17 @@
                 <tr><td colspan="3"><strong>AKTIVA</strong></td></tr>
                 <tr class="sub"><td>Kas &amp; Bank</td><td class="num">{{ rp($n['kas']) }}</td><td class="num">{{ rp($nl['kas']) }}</td></tr>
                 <tr class="sub"><td>Piutang Pinjaman Anggota</td><td class="num">{{ rp($n['piutang']) }}</td><td class="num">{{ rp($nl['piutang']) }}</td></tr>
+                @if ($n['aset']['harga'] || $nl['aset']['harga'])
+                    <tr class="sub"><td>Inventaris (harga perolehan)</td><td class="num">{{ rp($n['aset']['harga']) }}</td><td class="num">{{ rp($nl['aset']['harga']) }}</td></tr>
+                    <tr class="sub"><td>Akumulasi penyusutan inventaris</td><td class="num">({{ rp($n['aset']['akumulasi']) }})</td><td class="num">({{ rp($nl['aset']['akumulasi']) }})</td></tr>
+                @endif
                 <tr class="total"><td>Jumlah Aktiva</td><td class="num">{{ rp($n['total_aktiva']) }}</td><td class="num">{{ rp($nl['total_aktiva']) }}</td></tr>
                 <tr><td colspan="3"><strong>KEWAJIBAN</strong></td></tr>
                 <tr class="sub"><td>Simpanan Sukarela</td><td class="num">{{ rp($n['simpanan']['sukarela']) }}</td><td class="num">{{ rp($nl['simpanan']['sukarela']) }}</td></tr>
                 <tr><td colspan="3"><strong>EKUITAS</strong></td></tr>
                 <tr class="sub"><td>Simpanan Pokok</td><td class="num">{{ rp($n['simpanan']['pokok']) }}</td><td class="num">{{ rp($nl['simpanan']['pokok']) }}</td></tr>
                 <tr class="sub"><td>Simpanan Wajib</td><td class="num">{{ rp($n['simpanan']['wajib']) }}</td><td class="num">{{ rp($nl['simpanan']['wajib']) }}</td></tr>
-                <tr class="sub"><td>Modal Hibah / Donasi</td><td class="num">{{ rp($n['modal_hibah']) }}</td><td class="num">{{ rp($nl['modal_hibah']) }}</td></tr>
+                <tr class="sub"><td>Modal Hibah / Donasi{{ ($n['aset']['hibah'] || $nl['aset']['hibah']) ? ' (termasuk inventaris hibah & aset awal)' : '' }}</td><td class="num">{{ rp($n['modal_hibah']) }}</td><td class="num">{{ rp($nl['modal_hibah']) }}</td></tr>
                 <tr class="sub"><td>Cadangan &amp; SHU Tahun Lalu yang Tidak Dibagikan</td><td class="num">{{ rp($n['akumulasi']) }}</td><td class="num">{{ rp($nl['akumulasi']) }}</td></tr>
                 @if ($n['lain_lain'] || $nl['lain_lain'])<tr class="sub"><td>Penerimaan/Pengeluaran Lain-lain (bersih)</td><td class="num">{{ rp($n['lain_lain']) }}</td><td class="num">{{ rp($nl['lain_lain']) }}</td></tr>@endif
                 <tr class="sub"><td>SHU Tahun Berjalan</td><td class="num">{{ rp($n['shu_berjalan']) }}</td><td class="num">{{ rp($nl['shu_berjalan']) }}</td></tr>
@@ -111,9 +115,13 @@
                 <tr class="sub"><td>Biaya administrasi pinjaman</td><td class="num">{{ rp($hu['admin']) }}</td><td class="num">{{ rp($hl['admin']) }}</td></tr>
                 <tr class="sub"><td>Denda keterlambatan</td><td class="num">{{ rp($hu['denda']) }}</td><td class="num">{{ rp($hl['denda']) }}</td></tr>
                 <tr class="sub"><td>Pendapatan lain-lain</td><td class="num">{{ rp($hu['pendapatan_lain']) }}</td><td class="num">{{ rp($hl['pendapatan_lain']) }}</td></tr>
+                @if ($hu['laba_aset'] || $hl['laba_aset'])<tr class="sub"><td>Laba pelepasan inventaris</td><td class="num">{{ rp($hu['laba_aset']) }}</td><td class="num">{{ rp($hl['laba_aset']) }}</td></tr>@endif
                 <tr class="total"><td>Jumlah Pendapatan</td><td class="num">{{ rp($hu['pendapatan']) }}</td><td class="num">{{ rp($hl['pendapatan']) }}</td></tr>
                 <tr><td colspan="3"><strong>BIAYA</strong></td></tr>
-                <tr class="sub"><td>Biaya operasional</td><td class="num">{{ rp($hu['biaya']) }}</td><td class="num">{{ rp($hl['biaya']) }}</td></tr>
+                <tr class="sub"><td>Biaya operasional</td><td class="num">{{ rp($hu['biaya_operasional']) }}</td><td class="num">{{ rp($hl['biaya_operasional']) }}</td></tr>
+                @if ($hu['penyusutan'] || $hl['penyusutan'])<tr class="sub"><td>Biaya penyusutan inventaris</td><td class="num">{{ rp($hu['penyusutan']) }}</td><td class="num">{{ rp($hl['penyusutan']) }}</td></tr>@endif
+                @if ($hu['rugi_aset'] || $hl['rugi_aset'])<tr class="sub"><td>Rugi pelepasan inventaris</td><td class="num">{{ rp($hu['rugi_aset']) }}</td><td class="num">{{ rp($hl['rugi_aset']) }}</td></tr>@endif
+                <tr class="total"><td>Jumlah Biaya</td><td class="num">{{ rp($hu['biaya']) }}</td><td class="num">{{ rp($hl['biaya']) }}</td></tr>
                 <tr class="total"><td>SISA HASIL USAHA (SHU)</td><td class="num">{{ rp($hu['shu']) }}</td><td class="num">{{ rp($hl['shu']) }}</td></tr>
             </tbody>
         </table>
@@ -128,11 +136,13 @@
             <tr class="sub"><td>Angsuran pokok pinjaman</td><td class="num">{{ rp($arus_kas['angsuran_pokok']) }}</td></tr>
             <tr class="sub"><td>Bunga, administrasi &amp; denda</td><td class="num">{{ rp($arus_kas['angsuran_bunga'] + $arus_kas['admin'] + $arus_kas['denda']) }}</td></tr>
             @foreach ($arus_kas['kas_lain'] as $k => $v)@if ((\App\Models\CashEntry::KATEGORI[$k][0] ?? '') === 'masuk')<tr class="sub"><td>{{ \App\Models\CashEntry::KATEGORI[$k][1] }}</td><td class="num">{{ rp($v) }}</td></tr>@endif @endforeach
+            @if ($arus_kas['aset']['penjualan'])<tr class="sub"><td>Penjualan inventaris</td><td class="num">{{ rp($arus_kas['aset']['penjualan']) }}</td></tr>@endif
             <tr><td>Jumlah kas masuk</td><td class="num">{{ rp($arus_kas['masuk']) }}</td></tr>
             <tr><td colspan="2"><strong>Kas keluar</strong></td></tr>
             @foreach (\App\Models\Saving::JENIS as $k => $v)<tr class="sub"><td>Penarikan {{ $v }}</td><td class="num">{{ rp($arus_kas['tarik'][$k]) }}</td></tr>@endforeach
             <tr class="sub"><td>Pencairan pinjaman</td><td class="num">{{ rp($arus_kas['pencairan']) }}</td></tr>
             @foreach ($arus_kas['kas_lain'] as $k => $v)@if ((\App\Models\CashEntry::KATEGORI[$k][0] ?? '') === 'keluar')<tr class="sub"><td>{{ \App\Models\CashEntry::KATEGORI[$k][1] }}</td><td class="num">{{ rp($v) }}</td></tr>@endif @endforeach
+            @if ($arus_kas['aset']['pembelian'])<tr class="sub"><td>Pembelian inventaris</td><td class="num">{{ rp($arus_kas['aset']['pembelian']) }}</td></tr>@endif
             <tr><td>Jumlah kas keluar</td><td class="num">{{ rp($arus_kas['keluar']) }}</td></tr>
             <tr class="total"><td>Saldo kas 31 Desember {{ $tahun }}</td><td class="num">{{ rp($arus_kas['saldo_akhir']) }}</td></tr>
         </tbody></table>
